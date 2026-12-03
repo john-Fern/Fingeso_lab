@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "fixture_version": "p3-02-v1",
+  "case": "02_intermedio",
+  "description": "Tres filas; incluye centros sobre el límite de propiedad x=480.",
+  "image": "02_intermedio.png",
+  "image_sha256": "1a6e2ade81f05515a3f0862ac010815f03319f4919642dddc0efa7b6f479190b",
+  "width": 960,
+  "height": 720,
+  "coordinate_system": "stored raster pixels; top-left origin; x right, y down; bbox xyxy; x/y is bbox center",
+  "reference_method": "Deterministic placement coordinates recorded before any inference; no model-derived labels",
+  "expected_counts": {
+    "luminaria": 5,
+    "enchufe": 4,
+    "interruptor": 3
+  },
+  "expected_total": 12,
+  "symbols": [
+    {
+      "reference_id": "GT01",
+      "type": "luminaria",
+      "x": 120.0,
+      "y": 130.0,
+      "bbox": [
+        99,
+        109,
+        141,
+        151
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference_id": "GT02",
+      "type": "luminaria",
+      "x": 350.0,
+      "y": 130.0,
+      "bbox": [
+        332,
+        112,
+        368,
+        148
+      ],
+      "rotation_deg": 90
+    },
+    {
+      "reference_id": "GT03",
+      "type": "luminaria",
+      "x": 480.0,
+      "y": 130.0,
+      "bbox": [
+        459,
+        109,
+        501,
+        151
+      ],
+      "rotation_deg": 180
+    },
+    {
+      "reference_id": "GT04",
+      "type": "luminaria",
+      "x": 800.0,
+      "y": 130.0,
+      "bbox": [
+        782,
+        112,
+        818,
+        148
+      ],
+      "rotation_deg": 270
+    },
+    {
+      "reference_id": "GT05",
+      "type": "luminaria",
+      "x": 120.0,
+      "y": 350.0,
+      "bbox": [
+        99,
+        329,
+        141,
+        371
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference_id": "GT06",
+      "type": "enchufe",
+      "x": 349.5,
+      "y": 350.0,
+      "bbox": [
+        338,
+        332,
+        361,
+        368
+      ],
+      "rotation_deg": 90
+    },
+    {
+      "reference_id": "GT07",
+      "type": "enchufe",
+      "x": 480.0,
+      "y": 349.5,
+      "bbox": [
+        459,
+        336,
+        501,
+        363
+      ],
+      "rotation_deg": 180
+    },
+    {
+      "reference_id": "GT08",
+      "type": "enchufe",
+      "x": 799.5,
+      "y": 350.0,
+      "bbox": [
+        788,
+        332,
+        811,
+        368
+      ],
+      "rotation_deg": 270
+    },
+    {
+      "reference_id": "GT09",
+      "type": "enchufe",
+      "x": 120.0,
+      "y": 579.5,
+      "bbox": [
+        99,
+        566,
+        141,
+        593
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference_id": "GT10",
+      "type": "interruptor",
+      "x": 350.0,
+      "y": 580.0,
+      "bbox": [
+        332,
+        565,
+        368,
+        595
+      ],
+      "rotation_deg": 90
+    },
+    {
+      "reference_id": "GT11",
+      "type": "interruptor",
+      "x": 479.5,
+      "y": 580.0,
+      "bbox": [
+        462,
+        559,
+        497,
+        601
+      ],
+      "rotation_deg": 180
+    },
+    {
+      "reference_id": "GT12",
+      "type": "interruptor",
+      "x": 800.0,
+      "y": 580.0,
+      "bbox": [
+        782,
+        565,
+        818,
+        595
+      ],
+      "rotation_deg": 270
+    }
+  ],
+  "distractors": []
+}

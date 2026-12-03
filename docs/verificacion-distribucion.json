@@ -1,0 +1,11 @@
+{
+  "wheel": "lab5_p3_detector_ml-0.1.0-py3-none-any.whl",
+  "sha256": "897da47e93f094acb012fa4c42a35d5fa5f8090259ba7fe13b2ba75576c15e20",
+  "bytes": 4959591,
+  "installed_to_separate_target": true,
+  "invoked_from_unrelated_directory": true,
+  "bundled_weights_and_license": true,
+  "cpu_detection_count": 12,
+  "stdout_valid_json": true,
+  "invalid_format_exit_code": 2
+}

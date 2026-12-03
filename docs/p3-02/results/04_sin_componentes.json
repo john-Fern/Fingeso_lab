@@ -1,0 +1,59 @@
+{
+  "case": "04_sin_componentes",
+  "image_sha256": "cb7f6fecac5bdfccd87cc0a834f7f78dd8b28385808ec3e9ed58b0f22438ff77",
+  "cpu_seconds": 0.01941489998716861,
+  "expected_counts": {
+    "luminaria": 0,
+    "enchufe": 0,
+    "interruptor": 0
+  },
+  "detected_counts": {
+    "luminaria": 0,
+    "enchufe": 0,
+    "interruptor": 0
+  },
+  "metrics": {
+    "luminaria": {
+      "expected": 0,
+      "detected": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "enchufe": {
+      "expected": 0,
+      "detected": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "interruptor": {
+      "expected": 0,
+      "detected": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    }
+  },
+  "total": {
+    "expected": 0,
+    "detected": 0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": null,
+    "recall": null,
+    "f1": null
+  },
+  "predictions": [],
+  "matches": []
+}

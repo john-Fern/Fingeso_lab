@@ -1,0 +1,71 @@
+{
+  "version": "p3-02-v1",
+  "source": "Original procedural drawings; no PDF crops, training images or predictions used",
+  "matching": {
+    "same_category": true,
+    "one_to_one": true,
+    "iou_min": 0.3
+  },
+  "cases": [
+    {
+      "case": "01_sencillo",
+      "image": "01_sencillo.png",
+      "reference": "01_sencillo.json",
+      "sha256": "27e58ce351e29a1550093df25017a2c134ca661522fd64d4bbe79492f471053d",
+      "expected_counts": {
+        "luminaria": 2,
+        "enchufe": 2,
+        "interruptor": 2
+      },
+      "expected_total": 6
+    },
+    {
+      "case": "02_intermedio",
+      "image": "02_intermedio.png",
+      "reference": "02_intermedio.json",
+      "sha256": "1a6e2ade81f05515a3f0862ac010815f03319f4919642dddc0efa7b6f479190b",
+      "expected_counts": {
+        "luminaria": 5,
+        "enchufe": 4,
+        "interruptor": 3
+      },
+      "expected_total": 12
+    },
+    {
+      "case": "03_muchos_componentes",
+      "image": "03_muchos_componentes.png",
+      "reference": "03_muchos_componentes.json",
+      "sha256": "71111c3abafbc73edab158806fbc4bd3298799480e8455ebd0fb0c52361541f4",
+      "expected_counts": {
+        "luminaria": 10,
+        "enchufe": 8,
+        "interruptor": 6
+      },
+      "expected_total": 24
+    },
+    {
+      "case": "04_sin_componentes",
+      "image": "04_sin_componentes.png",
+      "reference": "04_sin_componentes.json",
+      "sha256": "cb7f6fecac5bdfccd87cc0a834f7f78dd8b28385808ec3e9ed58b0f22438ff77",
+      "expected_counts": {
+        "luminaria": 0,
+        "enchufe": 0,
+        "interruptor": 0
+      },
+      "expected_total": 0
+    },
+    {
+      "case": "05_distractores",
+      "image": "05_distractores.png",
+      "reference": "05_distractores.json",
+      "sha256": "2d229ca4a230c2c6eada4a0947bcf49bd390af1d79d6b40e6f2cbb0fa4adcb34",
+      "expected_counts": {
+        "luminaria": 2,
+        "enchufe": 2,
+        "interruptor": 2
+      },
+      "expected_total": 6
+    }
+  ]
+}

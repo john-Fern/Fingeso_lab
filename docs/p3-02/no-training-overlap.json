@@ -1,0 +1,38 @@
+{
+  "compared_training_files": 720,
+  "unique_training_rasters": 420,
+  "comparison": "SHA-256 of dimensions + decoded RGB bytes, independent of PNG metadata",
+  "sources": [
+    "yolo-transfer/dataset/images/train",
+    "yolo-mejora/dataset/images/train"
+  ],
+  "checks": [
+    {
+      "image": "01_sencillo.png",
+      "pixel_sha256": "f763e376cbd76d658900448c92fd48f0db96642f9721317e3cf476d04e8ca368",
+      "found_in_training": false
+    },
+    {
+      "image": "02_intermedio.png",
+      "pixel_sha256": "d0ccb4f299419da38b55420714d156a25488aae87d63cf5e6554ea06f1098885",
+      "found_in_training": false
+    },
+    {
+      "image": "03_muchos_componentes.png",
+      "pixel_sha256": "8b8c5ab74f7e136a2a1132376409cf721531a659ccceac9d28c218ef68d8aa1b",
+      "found_in_training": false
+    },
+    {
+      "image": "04_sin_componentes.png",
+      "pixel_sha256": "ff03094eb92a1797dd693ad03c29964da0df550e6f6f51c6e785f5b9ac699af2",
+      "found_in_training": false
+    },
+    {
+      "image": "05_distractores.png",
+      "pixel_sha256": "47927cbdf8852c514f8443ade4968070a31a6ab1d24fda1c94336dd7c8ddd64d",
+      "found_in_training": false
+    }
+  ],
+  "manifest_sha256_before_inference": "b100607d8448598dbd2f7183ac8a1530536958a33c769ba8709d62b85a048fc6",
+  "reference_note": "New layouts and procedural glyph drawings; same symbol families, not independent evidence of generalization across real buildings."
+}

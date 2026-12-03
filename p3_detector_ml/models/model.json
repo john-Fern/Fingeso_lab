@@ -1,0 +1,63 @@
+{
+  "id": "yolo11n-electrico-cl-v1",
+  "file": "yolo11n-electrico-cl-v1.pt",
+  "sha256": "48881e9266bda42244ebb418cce1618c13d1a1bc85441e7fe71100ff5f3e1ebe",
+  "bytes": 5486527,
+  "architecture": "YOLO11n detection",
+  "classes": {
+    "0": "luminaria",
+    "1": "enchufe",
+    "2": "interruptor"
+  },
+  "license": "AGPL-3.0; Ultralytics also offers Enterprise licensing",
+  "license_url": "https://www.ultralytics.com/license",
+  "upstream_weights_url": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo11n.pt",
+  "upstream_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+  "lineage": [
+    {
+      "stage": "transfer learning from pretrained COCO",
+      "data": "300 synthetic scenes generated from 11 Casa Tipo C legend references; no real floor pixels in train",
+      "epochs": 12,
+      "output_sha256": "17f2c77eff6a8a7d61b57aa16748bd6a42d4a9efd1d62c870a89718786762b2c"
+    },
+    {
+      "stage": "single hard-negative continuation",
+      "data": "420 synthetic scenes (original 300 plus 120), including 120 pure negatives",
+      "epochs": 6,
+      "selected_checkpoint": "last.pt",
+      "output_sha256": "7016d11c691c8c85cd45407cc1967e130a6f0a1d7bbe0549f417b8e3af736411"
+    }
+  ],
+  "selection": "Selected by Bryan for first LAB5 delivery on 2026-11-30. Previous experimental non-promotion recommendation superseded by user decision; historical results preserved.",
+  "configuration": {
+    "confidence": {
+      "luminaria": 0.35,
+      "enchufe": 0.35,
+      "interruptor": 0.25
+    },
+    "pdf_render_dpi_if_preprocessed": 300,
+    "tile": 640,
+    "overlap": 128,
+    "imgsz": 640,
+    "exclusive_tile_ownership": true,
+    "global_nms_class_agnostic": true,
+    "iou": 0.45,
+    "proposal_confidence": 0.01,
+    "max_det_per_tile": 300,
+    "device": "cpu"
+  },
+  "limitations": [
+    "Poor switch recall: 1/5 on tuning floor 1; improvement deferred.",
+    "Casa Tipo E not evaluated: PDF was not provided. Experimental stage closed by user.",
+    "No PDF/DXF parsing, no units conversion, no automatic exclusion of legends.",
+    "Source drawing rights are not established by the Ultralytics license; original PDFs and training scenes are not bundled."
+  ],
+  "distribution": {
+    "source_sha256": "7016d11c691c8c85cd45407cc1967e130a6f0a1d7bbe0549f417b8e3af736411",
+    "metadata_paths_removed": 6,
+    "tensor_values_changed": false,
+    "original_preserved": true,
+    "verification": "docs/integracion/modelo-distribucion.json",
+    "procedure": "tools/prepare_model_distribution.py"
+  }
+}

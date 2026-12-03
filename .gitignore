@@ -1,27 +1,34 @@
-# Variables de entorno
+# Local configuration (keep distributable examples)
 .env
-.env.local
+.env.*
 *.local
+!.env.example
 
-# Python
+# Python environments and caches
 __pycache__/
 *.py[cod]
-.pytest_cache/
 .venv/
 venv/
 env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
 
-# Node
+# Build outputs and local runs
 node_modules/
+build/
 dist/
-
-# Planos temporales subidos por los usuarios
+*.egg-info/
+*.tsbuildinfo
+.runtime/
 backend/planos_temporales/
 planos_temporales/
 
-# Editores y sistema
+# Editors and operating system
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
-*.tsbuildinfo

@@ -1,0 +1,62 @@
+{
+  "source": "Casa Tipo C, first floor, existing experimental evidence and P3-03 CPU regression",
+  "status": "Additional evidence reused; no new model optimization or training",
+  "privacy": "No source PDF, real render or crop is distributed in this fixture set",
+  "source_pdf_sha256": "351adf7c8b08bd8ff74692f031198a557a9dd6665a6bb4c91cfd8466ac10b84d",
+  "matching": "Original experiment: same category, one-to-one center distance <= max(8 px, 0.35 GT-box diagonal), coordinates at 100 dpi; not the new synthetic IoU metric",
+  "metrics": {
+    "luminaria": {
+      "real": 9,
+      "detected": 10,
+      "tp": 9,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.9,
+      "recall": 1.0,
+      "f1": 0.9473684210526315
+    },
+    "enchufe": {
+      "real": 9,
+      "detected": 9,
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "interruptor": {
+      "real": 5,
+      "detected": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.2,
+      "f1": 0.3333333333333333
+    }
+  },
+  "total": {
+    "real": 23,
+    "detected": 20,
+    "tp": 19,
+    "fp": 1,
+    "fn": 4,
+    "precision": 0.95,
+    "recall": 0.8260869565217391,
+    "f1": 0.8837209302325582
+  },
+  "cpu_regression_evidence": "../verificacion-cpu.json",
+  "cpu_detection_counts": {
+    "enchufes-p1-300dpi.png": {
+      "enchufe": 9,
+      "luminaria": 2,
+      "interruptor": 1
+    },
+    "iluminacion-p1-300dpi.png": {
+      "luminaria": 8
+    }
+  },
+  "reference_annotation_sha256": "f6b0a1657d57766ba3e890821973ae811bd07c9912c2f226b051474f302ad255",
+  "limitation": "First floor was used for tuning; this is functional regression evidence, not an unseen holdout."
+}
