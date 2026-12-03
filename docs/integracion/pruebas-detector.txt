@@ -1,0 +1,21 @@
+test_category_mapping_and_thresholds (test_detector.DetectorTests.test_category_mapping_and_thresholds) ... ok
+test_exclusive_coverage_including_last_tile (test_detector.DetectorTests.test_exclusive_coverage_including_last_tile) ... ok
+test_global_nms_between_categories_and_nearby_distinct_symbols (test_detector.DetectorTests.test_global_nms_between_categories_and_nearby_distinct_symbols) ... ok
+test_invalid_empty_missing_and_disguised_files (test_detector.DetectorTests.test_invalid_empty_missing_and_disguised_files) ... ok
+test_jpeg_and_transparent_png (test_detector.DetectorTests.test_jpeg_and_transparent_png) ... ok
+test_missing_and_wrong_weights_never_call_loader (test_detector.DetectorTests.test_missing_and_wrong_weights_never_call_loader) ... ok
+test_model_is_loaded_once_even_with_concurrent_calls (test_detector.DetectorTests.test_model_is_loaded_once_even_with_concurrent_calls) ... ok
+test_overlapping_tiles_restore_coordinates_and_remove_duplicate (test_detector.DetectorTests.test_overlapping_tiles_restore_coordinates_and_remove_duplicate) ... ok
+test_padding_does_not_emit_outside_image_and_boxes_are_clipped (test_detector.DetectorTests.test_padding_does_not_emit_outside_image_and_boxes_are_clipped) ... ok
+test_pdf_dxf_and_animated_png_are_not_claimed_as_supported (test_detector.DetectorTests.test_pdf_dxf_and_animated_png_are_not_claimed_as_supported) ... ok
+test_pixel_limit_prevents_large_decode (test_detector.DetectorTests.test_pixel_limit_prevents_large_decode) ... ok
+test_singleton_contract_reuses_instance (test_detector.DetectorTests.test_singleton_contract_reuses_instance) ... ok
+test_duplicate_and_wrong_class_are_not_counted_as_extra_true_positives (test_ml_fixtures.MLFixtureTests.test_duplicate_and_wrong_class_are_not_counted_as_extra_true_positives) ... ok
+test_five_cases_have_exact_ground_truth_and_readable_images (test_ml_fixtures.MLFixtureTests.test_five_cases_have_exact_ground_truth_and_readable_images) ... ok
+test_generator_is_reproducible_without_external_assets (test_ml_fixtures.MLFixtureTests.test_generator_is_reproducible_without_external_assets) ... ok
+test_saved_results_match_ground_truth_contract_and_summary (test_ml_fixtures.MLFixtureTests.test_saved_results_match_ground_truth_contract_and_summary) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.232s
+
+OK
