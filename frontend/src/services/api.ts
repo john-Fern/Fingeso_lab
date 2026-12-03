@@ -89,7 +89,7 @@ const clienteSimulado: ClienteApi = {
       throw { status: 413, detail: `El archivo supera el máximo de ${MAX_UPLOAD_MB} MiB.` } satisfies ErrorApi;
     }
     if (!EXTENSIONES_PERMITIDAS.some((ext) => nombreArchivo.endsWith(ext))) {
-      throw { status: 422, detail: 'Formato no soportado. En esta versión solo se admite DXF.' } satisfies ErrorApi;
+      throw { status: 422, detail: 'Formato no soportado. En esta versión se admiten PNG y JPG/JPEG.' } satisfies ErrorApi;
     }
     return { project_id: 1, status: 'uploaded' };
   },

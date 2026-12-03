@@ -1,5 +1,52 @@
-"""Funcionalidad Analizar (Persona 3). POST /api/projects/{id}/analyze: P3-04."""
+"""P3-04: análisis CPU real; contrato REST acordado, sin simulaciones."""
+from contextlib import AbstractContextManager
+from typing import Protocol
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends, HTTPException
+from app.dependencies import obtener_repositorio
+from p3_detector_ml import (
+    detect, PlanoIlegibleError, ModeloNoDisponibleError,
+    DependenciaNoDisponibleError, InferenciaError,
+)
 
 router = APIRouter(prefix="/api/projects", tags=["analisis"])
+
+
+class RepositorioAnalisis(Protocol):
+    """Puerto provisional; acordar su adaptación al repositorio real de Boris."""
+    def transaccion(self) -> AbstractContextManager: ...
+    def buscar_cubicacion(self, project_id: int) -> dict | None: ...
+    def reemplazar_detecciones(self, project_id: int, detecciones: list[dict]) -> None: ...
+    def marcar_fallida(self, project_id: int, motivo: str) -> None: ...
+    def armar_respuesta(self, project_id: int) -> dict: ...
+
+
+@router.post("/{project_id}/analyze")
+def analizar_proyecto(
+    project_id: int,
+    repositorio: RepositorioAnalisis = Depends(obtener_repositorio),
+) -> dict:
+    # Ruta síncrona: FastAPI la ejecuta en su pool; no bloquea el bucle async.
+    failure = None
+    with repositorio.transaccion():
+        proyecto = repositorio.buscar_cubicacion(project_id)
+        if proyecto is None:
+            raise HTTPException(404, "El proyecto no existe.")
+        try:
+            detecciones = detect(proyecto["ruta_temporal"])
+        except PlanoIlegibleError as error:
+            repositorio.marcar_fallida(project_id, str(error))
+            failure = HTTPException(422, str(error))
+        except (ModeloNoDisponibleError, DependenciaNoDisponibleError) as error:
+            repositorio.marcar_fallida(project_id, str(error))
+            failure = HTTPException(503, "El modelo de análisis no está disponible.")
+        except InferenciaError as error:
+            repositorio.marcar_fallida(project_id, str(error))
+            failure = HTTPException(500, "No se pudo completar el análisis.")
+        else:
+            repositorio.reemplazar_detecciones(project_id, detecciones)
+            resultado = repositorio.armar_respuesta(project_id)
+    # El estado FALLIDA debe persistir antes de propagar el error HTTP.
+    if failure is not None:
+        raise failure
+    return resultado

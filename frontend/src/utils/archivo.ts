@@ -20,7 +20,7 @@ export function revisarArchivo(archivo: File): string | null {
   }
   const nombre = archivo.name.toLowerCase();
   if (!EXTENSIONES_PERMITIDAS.some((ext) => nombre.endsWith(ext))) {
-    return 'Formato no soportado. En esta versión solo se admite DXF.';
+    return 'Formato no soportado. En esta versión se admiten PNG y JPG/JPEG.';
   }
   return null;
 }

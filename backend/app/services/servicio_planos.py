@@ -66,15 +66,24 @@ def validar_tamano(n_bytes: int, max_bytes: int) -> None:
         )
 
 
-def validar_extension(nombre: str) -> str:
+def validar_extension(nombre: str, *, raster: bool = False) -> str:
     extension = Path(nombre or "").suffix.lower()
-    if extension not in EXTENSIONES_PERMITIDAS:
-        raise FormatoNoSoportado()
+    permitidas = {".png", ".jpg", ".jpeg"} if raster else EXTENSIONES_PERMITIDAS
+    if extension not in permitidas:
+        raise FormatoNoSoportado("Se requiere un plano PNG o JPG/JPEG." if raster else None)
     return extension
 
 
-def validar_legibilidad(ruta: Path) -> None:
+def validar_legibilidad(ruta: Path, *, raster: bool = False) -> None:
     """Abre el archivo con ezdxf; si no se puede leer, el plano es ilegible."""
+    if raster:
+        from p3_detector_ml.detector import read_image
+        from p3_detector_ml import PlanoIlegibleError
+        try:
+            read_image(ruta).close()
+        except PlanoIlegibleError as error:
+            raise ArchivoIlegible(str(error)) from error
+        return
     try:
         ezdxf.readfile(ruta)
     except (IOError, OSError, ezdxf.DXFError, UnicodeDecodeError, ValueError) as error:
@@ -84,19 +93,20 @@ def validar_legibilidad(ruta: Path) -> None:
 class ServicioPlanos:
     """Recibe, valida y guarda planos en la carpeta temporal."""
 
-    def __init__(self, upload_dir: Path):
+    def __init__(self, upload_dir: Path, *, raster: bool = False):
         self.upload_dir = Path(upload_dir)
+        self.raster = raster
 
     def recibir_plano(self, nombre: str, datos: bytes, max_bytes: int) -> PlanoRecibido:
         validar_tamano(len(datos), max_bytes)
-        extension = validar_extension(nombre)
+        extension = validar_extension(nombre, raster=self.raster)
 
         self.upload_dir.mkdir(parents=True, exist_ok=True)
         ruta = self.upload_dir / f"{uuid4().hex}{extension}"
         ruta.write_bytes(datos)
 
         try:
-            validar_legibilidad(ruta)
+            validar_legibilidad(ruta, raster=self.raster)
         except ArchivoIlegible:
             ruta.unlink(missing_ok=True)
             raise

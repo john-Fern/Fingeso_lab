@@ -4,6 +4,8 @@ La API solo recibe las peticiones y delega en los servicios. Hay un router por
 funcionalidad del LAB5: carga (Persona 1), análisis (Persona 3) y resultados (Persona 2).
 """
 
+import os
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -30,6 +32,9 @@ def crear_app() -> FastAPI:
     app.include_router(carga.router)
     app.include_router(analisis.router)
     app.include_router(resultados.router)
+    if os.getenv("LAB5_LOCAL_ML") == "1":
+        from app.local_demo import router as demo_router
+        app.include_router(demo_router)
 
     @app.get("/api/health", tags=["salud"])
     def health() -> dict[str, str]:

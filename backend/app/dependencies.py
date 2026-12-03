@@ -4,6 +4,7 @@ Los routers no escriben SQL: reciben el repositorio por inyección de dependenci
 (patrón Repository del LAB4). Así las pruebas pueden reemplazarlo por uno en memoria.
 """
 
+import os
 from pathlib import Path
 from typing import Protocol
 
@@ -27,6 +28,9 @@ def obtener_repositorio() -> RepositorioPlanos:
     Pendiente de integrar con P2-01: reemplazar el cuerpo por la creación de
     RepositorioCubicaciones (con su sesión de SQLAlchemy) cuando esté en `lab5`.
     """
+    if os.getenv("LAB5_LOCAL_ML") == "1":
+        from app.local_demo import repositorio_demo
+        return repositorio_demo()
     raise HTTPException(
         status_code=503,
         detail="La persistencia aún no está disponible: falta integrar el repositorio (P2-01).",
@@ -34,4 +38,4 @@ def obtener_repositorio() -> RepositorioPlanos:
 
 
 def obtener_servicio_planos(config: Config = Depends(obtener_config)) -> ServicioPlanos:
-    return ServicioPlanos(Path(config.upload_dir))
+    return ServicioPlanos(Path(config.upload_dir), raster=os.getenv("LAB5_LOCAL_ML") == "1")

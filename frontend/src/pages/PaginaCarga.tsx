@@ -9,7 +9,7 @@ import './PaginaCarga.css';
 /**
  * Pantalla 01 · Cargar plano (wireframe LAB4). RF-01, RF-02 y RF-03.
  *
- * Flujo: nombre del proyecto → seleccionar o arrastrar un .dxf → Subir.
+ * Flujo: nombre del proyecto → seleccionar o arrastrar un PNG o JPG → Subir.
  * La revisión del navegador solo avisa; quien decide es el backend (ServicioPlanos).
  * Un 201 lleva a /proyectos/:id; un 422 o 413 muestra el `detail` junto al campo.
  */
@@ -61,7 +61,7 @@ export function PaginaCarga() {
     const nombreLimpio = nombre.trim();
     const faltaNombre = !nombreLimpio;
     setErrorNombre(faltaNombre ? 'Ingresa un nombre para el proyecto.' : null);
-    setErrorArchivo(archivo ? null : 'Selecciona un plano DXF.');
+    setErrorArchivo(archivo ? null : 'Selecciona un plano PNG o JPG.');
     if (faltaNombre || !archivo) return;
 
     setEnviando(true);
@@ -143,11 +143,11 @@ export function PaginaCarga() {
                 <Boton variante="secundario" disabled={enviando} onClick={() => selectorRef.current?.click()}>
                   Seleccionar archivo
                 </Boton>
-                <p className="zona-arrastre__ayuda">En esta versión solo se admite DXF, máximo {MAX_UPLOAD_MB} MiB</p>
+                <p className="zona-arrastre__ayuda">En esta versión se admiten PNG y JPG/JPEG, máximo {MAX_UPLOAD_MB} MiB</p>
                 <input
                   ref={selectorRef}
                   type="file"
-                  accept=".dxf"
+                  accept=".png,.jpg,.jpeg"
                   hidden
                   data-testid="selector-archivo"
                   onChange={alSeleccionar}
@@ -187,10 +187,9 @@ export function PaginaCarga() {
               <div className="metodo">
                 <span className="metodo__radio" aria-hidden="true" />
                 <div>
-                  <p className="metodo__nombre">Lectura de bloques DXF</p>
+                  <p className="metodo__nombre">Reconocimiento de símbolos eléctricos</p>
                   <p className="metodo__detalle">
-                    Cuenta los bloques del plano según el catálogo. El reconocimiento con modelo ML queda para una
-                    versión posterior.
+                    Detecta luminarias, enchufes e interruptores mediante el modelo ML seleccionado.
                   </p>
                 </div>
               </div>
@@ -200,9 +199,9 @@ export function PaginaCarga() {
           <aside className="tarjeta carga__lateral">
             <h2 className="carga__subtitulo">Antes de subir</h2>
             <ul className="carga__reglas">
-              <li>Formato: DXF exportado desde el software CAD.</li>
+              <li>Formato: planta PNG o JPG/JPEG, sin leyendas ni tablas.</li>
               <li>Tamaño máximo: {MAX_UPLOAD_MB} MiB.</li>
-              <li>Los símbolos se reconocen por el nombre de sus bloques (luminaria, enchufe, interruptor).</li>
+              <li>Usa una imagen nítida y revisa las detecciones antes de utilizar las cantidades.</li>
             </ul>
             <Mensaje tipo="info">
               El archivo se guarda como copia temporal para analizarlo. El original nunca se modifica.
