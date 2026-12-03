@@ -1,0 +1,113 @@
+"""ServicioPlanos (LAB4, §3): recibe el plano, lo valida y lo guarda como copia temporal.
+
+Cubre RF-01 (cargar plano), RF-02 (validar archivo) y RF-03 (el plano queda disponible
+para la vista y el análisis). Según RNF-02 el original del usuario nunca se modifica:
+el sistema trabaja sobre una copia con nombre UUID dentro de UPLOAD_DIR.
+
+Orden de validación: vacío, tamaño, extensión y legibilidad.
+"""
+
+from dataclasses import dataclass
+from pathlib import Path
+from uuid import uuid4
+
+import ezdxf
+
+EXTENSIONES_PERMITIDAS = {".dxf"}
+
+
+class ErrorPlano(Exception):
+    """Error de validación del plano, con un mensaje pensado para el usuario."""
+
+    mensaje = "El plano no es válido."
+
+    def __init__(self, mensaje: str | None = None):
+        super().__init__(mensaje or self.mensaje)
+        self.mensaje = mensaje or self.mensaje
+
+
+class ArchivoVacio(ErrorPlano):
+    mensaje = "El archivo está vacío."
+
+
+class ArchivoDemasiadoGrande(ErrorPlano):
+    mensaje = "El archivo supera el tamaño máximo permitido."
+
+
+class FormatoNoSoportado(ErrorPlano):
+    mensaje = "Formato no soportado. En esta versión solo se admite DXF."
+
+
+class ArchivoIlegible(ErrorPlano):
+    mensaje = "No se pudo leer el plano. Revisa que sea un DXF válido y no esté dañado."
+
+
+@dataclass(frozen=True)
+class PlanoRecibido:
+    """Plano validado y guardado como copia temporal."""
+
+    nombre_original: str
+    ruta_temporal: Path
+    n_bytes: int
+
+
+def validar_tamano(n_bytes: int, max_bytes: int) -> None:
+    """Revisa el tamaño sin necesidad de crear archivos (sirve para probar los límites).
+
+    0 bytes es inválido (ArchivoVacio); de 1 a max_bytes es válido; max_bytes + 1
+    o más es inválido (ArchivoDemasiadoGrande).
+    """
+    if n_bytes <= 0:
+        raise ArchivoVacio()
+    if n_bytes > max_bytes:
+        max_mib = max_bytes / (1024 * 1024)
+        raise ArchivoDemasiadoGrande(
+            f"El archivo supera el máximo de {max_mib:g} MiB."
+        )
+
+
+def validar_extension(nombre: str) -> str:
+    extension = Path(nombre or "").suffix.lower()
+    if extension not in EXTENSIONES_PERMITIDAS:
+        raise FormatoNoSoportado()
+    return extension
+
+
+def validar_legibilidad(ruta: Path) -> None:
+    """Abre el archivo con ezdxf; si no se puede leer, el plano es ilegible."""
+    try:
+        ezdxf.readfile(ruta)
+    except (IOError, OSError, ezdxf.DXFError, UnicodeDecodeError, ValueError) as error:
+        raise ArchivoIlegible() from error
+
+
+class ServicioPlanos:
+    """Recibe, valida y guarda planos en la carpeta temporal."""
+
+    def __init__(self, upload_dir: Path):
+        self.upload_dir = Path(upload_dir)
+
+    def recibir_plano(self, nombre: str, datos: bytes, max_bytes: int) -> PlanoRecibido:
+        validar_tamano(len(datos), max_bytes)
+        extension = validar_extension(nombre)
+
+        self.upload_dir.mkdir(parents=True, exist_ok=True)
+        ruta = self.upload_dir / f"{uuid4().hex}{extension}"
+        ruta.write_bytes(datos)
+
+        try:
+            validar_legibilidad(ruta)
+        except ArchivoIlegible:
+            ruta.unlink(missing_ok=True)
+            raise
+
+        return PlanoRecibido(nombre_original=Path(nombre).name, ruta_temporal=ruta, n_bytes=len(datos))
+
+    def eliminar_temporal(self, ruta: Path) -> None:
+        """Borra la copia temporal (por ejemplo, si falla el registro en la base de datos)."""
+        Path(ruta).unlink(missing_ok=True)
+
+
+def recibir_plano(nombre: str, datos: bytes, max_bytes: int, upload_dir: Path) -> PlanoRecibido:
+    """Atajo funcional de ServicioPlanos.recibir_plano."""
+    return ServicioPlanos(upload_dir).recibir_plano(nombre, datos, max_bytes)
