@@ -24,3 +24,4 @@ planos_temporales/
 .idea/
 .DS_Store
 Thumbs.db
+*.tsbuildinfo
