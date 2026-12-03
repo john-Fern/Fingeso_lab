@@ -1,0 +1,26 @@
+# Variables de entorno
+.env
+.env.local
+*.local
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Node
+node_modules/
+dist/
+
+# Planos temporales subidos por los usuarios
+backend/planos_temporales/
+planos_temporales/
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
