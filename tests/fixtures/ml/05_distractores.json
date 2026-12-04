@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "fixture_version": "p3-02-v1",
+  "case": "05_distractores",
+  "description": "Seis componentes con círculos, ventanas, puertas, números, letras y flechas.",
+  "image": "05_distractores.png",
+  "image_sha256": "2d229ca4a230c2c6eada4a0947bcf49bd390af1d79d6b40e6f2cbb0fa4adcb34",
+  "width": 960,
+  "height": 640,
+  "coordinate_system": "stored raster pixels; top-left origin; x right, y down; bbox xyxy; x/y is bbox center",
+  "reference_method": "Deterministic placement coordinates recorded before any inference; no model-derived labels",
+  "expected_counts": {
+    "luminaria": 2,
+    "enchufe": 2,
+    "interruptor": 2
+  },
+  "expected_total": 6,
+  "symbols": [
+    {
+      "reference_id": "GT01",
+      "type": "luminaria",
+      "x": 140.0,
+      "y": 150.0,
+      "bbox": [
+        122,
+        132,
+        158,
+        168
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference_id": "GT02",
+      "type": "luminaria",
+      "x": 780.0,
+      "y": 160.0,
+      "bbox": [
+        759,
+        139,
+        801,
+        181
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference_id": "GT03",
+      "type": "enchufe",
+      "x": 140.0,
+      "y": 470.5,
+      "bbox": [
+        120,
+        458,
+        160,
+        483
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference_id": "GT04",
+      "type": "enchufe",
+      "x": 780.0,
+      "y": 469.5,
+      "bbox": [
+        762,
+        458,
+        798,
+        481
+      ],
+      "rotation_deg": 180
+    },
+    {
+      "reference_id": "GT05",
+      "type": "interruptor",
+      "x": 360.0,
+      "y": 320.0,
+      "bbox": [
+        345,
+        302,
+        375,
+        338
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference_id": "GT06",
+      "type": "interruptor",
+      "x": 600.0,
+      "y": 320.5,
+      "bbox": [
+        580,
+        304,
+        620,
+        337
+      ],
+      "rotation_deg": 270
+    }
+  ],
+  "distractors": [
+    {
+      "kind": "circle_next_to_line",
+      "x": 60,
+      "y": 90
+    },
+    {
+      "kind": "circle_next_to_line",
+      "x": 450,
+      "y": 100
+    },
+    {
+      "kind": "circle_next_to_line",
+      "x": 880,
+      "y": 550
+    },
+    {
+      "kind": "circle_next_to_line",
+      "x": 500,
+      "y": 520
+    },
+    {
+      "kind": "text",
+      "text": "S",
+      "x": 270,
+      "y": 120
+    },
+    {
+      "kind": "text",
+      "text": "6",
+      "x": 600,
+      "y": 110
+    },
+    {
+      "kind": "text",
+      "text": "+2.80",
+      "x": 480,
+      "y": 400
+    },
+    {
+      "kind": "text",
+      "text": "13",
+      "x": 300,
+      "y": 530
+    },
+    {
+      "kind": "arrow",
+      "x": 220,
+      "y": 390
+    },
+    {
+      "kind": "arrow",
+      "x": 680,
+      "y": 560
+    }
+  ]
+}

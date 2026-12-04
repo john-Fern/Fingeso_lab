@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-30",
+  "repository": "https://github.com/john-Fern/Fingeso_lab",
+  "remote_branches": [
+    "main"
+  ],
+  "remote_head": "99a7ac8df7f60d46cd2c774e102449f0a9ef8763",
+  "remote_files": [
+    "README.md"
+  ],
+  "pull_requests_found": 0,
+  "worktree": "Fingeso_lab-p3-03",
+  "original_main_clean": true,
+  "colleague_code_available": false,
+  "experimental_baseline_files_verified": 690,
+  "experimental_baseline_changed": [],
+  "commit_created": false,
+  "push_performed": false,
+  "training_performed": false,
+  "shared_api_modified": false,
+  "local_work_scope": "P3-03 / P3-02: detector y planos de prueba locales"
+}

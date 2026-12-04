@@ -1,0 +1,5 @@
+# Instalar antes del paquete: python -m pip install -r requirements-cpu.txt
+# Solo runtime CPU, probado con Python 3.12. No requiere CUDA ni toolkit NVIDIA.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+torchvision==0.29.2+cpu

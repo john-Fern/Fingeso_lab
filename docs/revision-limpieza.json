@@ -1,0 +1,649 @@
+{
+  "date": "2026-11-30",
+  "before_files": {
+    ".gitignore": {
+      "bytes": 85,
+      "sha256": "f3337eadd086707a6026d2b5494398186577744507d088fc7885731048a0ec87"
+    },
+    "pyproject.toml": {
+      "bytes": 534,
+      "sha256": "d46044e38d25165db57a21b31525ea0d5240927b322743eb2139e182ffa2e8ef"
+    },
+    "README.md": {
+      "bytes": 32,
+      "sha256": "da24b64edb26a0604f6a26a13cfe79770a66d2ba4e347e2ecabc09a899b0b7fc"
+    },
+    "requirements-cpu.txt": {
+      "bytes": 254,
+      "sha256": "b000c3349f87f22fa5a907182d94da2018f2126151dbcd287dcfa5ee9e315436"
+    },
+    ".runtime/p302-model-before.json": {
+      "bytes": 971,
+      "sha256": "19aa65ac94cebfceaf1aa77ff98bb2d3050ba3c986627c12f3629dbff054da89"
+    },
+    "docs/estado-entrega.json": {
+      "bytes": 632,
+      "sha256": "161e09bcc6d364e6b0c81657d6cbd0cc6edff1c0b82a7e358c1a85501e013ce7"
+    },
+    "docs/P3-03.md": {
+      "bytes": 13312,
+      "sha256": "12cf0f85471ebee270dc1d5450f63a2c9e0e6073872aa915dc46f3e937594376"
+    },
+    "docs/verificacion-cpu.json": {
+      "bytes": 7957,
+      "sha256": "b2bb1e76f8297ba53097ec2c12634e56a4d935a0777e1193801be2b43cd8e852"
+    },
+    "docs/verificacion-distribucion.json": {
+      "bytes": 383,
+      "sha256": "f5bc49e32a8843de5684837c00f27a3a6e919fcd35c8734434ae05fd35170b55"
+    },
+    "lab5_p3_detector_ml.egg-info/dependency_links.txt": {
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    "lab5_p3_detector_ml.egg-info/entry_points.txt": {
+      "bytes": 61,
+      "sha256": "2d2b94949b5b56ed1c07c49c453b607b8dd86ed833c92826c3e7d7603ea60f2a"
+    },
+    "lab5_p3_detector_ml.egg-info/PKG-INFO": {
+      "bytes": 234,
+      "sha256": "bf4e2d43cb36628ef942ccc79da5db95326cbb42203a206bd29379ab01b17ac5"
+    },
+    "lab5_p3_detector_ml.egg-info/requires.txt": {
+      "bytes": 36,
+      "sha256": "81b1005b0bfc26d0cd41e393e81529ae17accca34c09a7ac3dc55fea80746350"
+    },
+    "lab5_p3_detector_ml.egg-info/SOURCES.txt": {
+      "bytes": 597,
+      "sha256": "748ea22856deff7365c5f3588c2fd9de8b7f5598730092edbd2aa397c5e38686"
+    },
+    "lab5_p3_detector_ml.egg-info/top_level.txt": {
+      "bytes": 15,
+      "sha256": "5d1fab6f9439fd28c1a504fa4bcc9cd90c72a37868e90b5727a8b6c23057f10c"
+    },
+    "p3_detector_ml/classifier.py": {
+      "bytes": 379,
+      "sha256": "66f5d3bb78274ab28a9ea8614607970837e64dd5b8ce7cffd9528b5ffd208721"
+    },
+    "p3_detector_ml/detector.py": {
+      "bytes": 8151,
+      "sha256": "40c5e451ee657491ee8a56a2a7d62de7ba88269088a693bc9b9b34aa10015d1a"
+    },
+    "p3_detector_ml/errors.py": {
+      "bytes": 689,
+      "sha256": "47f6399911c5b3742e429372b621d93375d09ca41d2fe37c262bf43331822608"
+    },
+    "p3_detector_ml/geometry.py": {
+      "bytes": 1773,
+      "sha256": "4adbb7c228e3c5e937f6db592734daf143c8434d74875ae442a7ed64e53fc3d5"
+    },
+    "p3_detector_ml/__init__.py": {
+      "bytes": 594,
+      "sha256": "31e89bae298d067e172aafae6bd0f50305063d649683adf3c24b1a07f80c39b7"
+    },
+    "p3_detector_ml/__main__.py": {
+      "bytes": 1394,
+      "sha256": "7ef310128ff010681500cd5750255bffa243c5253098c3eec92a253711da7990"
+    },
+    "tests/test_detector.py": {
+      "bytes": 6908,
+      "sha256": "170e4e2b681df96a7d86feb0533f8df7ec1c5f6b6848d23fa582d0229dc9ec6c"
+    },
+    "tests/test_ml_fixtures.py": {
+      "bytes": 3877,
+      "sha256": "cd3fe2d360005db9abb81ddfd45419f49687023faa8244bf70693fc0d7c79d4c"
+    },
+    "tools/evaluate_ml_fixtures.py": {
+      "bytes": 6428,
+      "sha256": "554fae134fe552f07c21f97bfc6ac5b0628c162365b235e5327c3d52cbe71811"
+    },
+    "tools/generate_ml_fixtures.py": {
+      "bytes": 7558,
+      "sha256": "ff577522caf81d48ba95230468a1b36f467dcdfdc7dd7b62a37133dd66ddc233"
+    },
+    "tools/report_ml_fixtures.py": {
+      "bytes": 4760,
+      "sha256": "a7963d9e04e80b8c9015b32a9f5e1d15c5347aa9c6ed50c85c70dec4e8ff2f38"
+    },
+    "tools/verify_prototype.py": {
+      "bytes": 3988,
+      "sha256": "5a56228d467b32b7f09c002d7f93fafdba70cb6ec14fd6dd2507298d892e9edc"
+    },
+    ".runtime/dist/lab5_p3_detector_ml-0.1.0-py3-none-any.whl": {
+      "bytes": 4959591,
+      "sha256": "897da47e93f094acb012fa4c42a35d5fa5f8090259ba7fe13b2ba75576c15e20"
+    },
+    ".runtime/Ultralytics/settings.json": {
+      "bytes": 614,
+      "sha256": "4786993aed5aa3c2ffe633336fc151099a436164266fe51c0b2a7e256e1ae292"
+    },
+    ".runtime/distribution-config/Ultralytics/settings.json": {
+      "bytes": 614,
+      "sha256": "4786993aed5aa3c2ffe633336fc151099a436164266fe51c0b2a7e256e1ae292"
+    },
+    ".runtime/package-check/bin/lab5-detect.exe": {
+      "bytes": 108467,
+      "sha256": "571ede7db4d9a92a26f5170f714593c5c6529060c8656932f726a53db16b511c"
+    },
+    ".runtime/package-check/lab5_p3_detector_ml-0.1.0.dist-info/direct_url.json": {
+      "bytes": 338,
+      "sha256": "b73e8993955d4dfa2d5923daf58616659ca706707fed35e1df080eaef9cadd88"
+    },
+    ".runtime/package-check/lab5_p3_detector_ml-0.1.0.dist-info/entry_points.txt": {
+      "bytes": 61,
+      "sha256": "2d2b94949b5b56ed1c07c49c453b607b8dd86ed833c92826c3e7d7603ea60f2a"
+    },
+    ".runtime/package-check/lab5_p3_detector_ml-0.1.0.dist-info/INSTALLER": {
+      "bytes": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+    },
+    ".runtime/package-check/lab5_p3_detector_ml-0.1.0.dist-info/METADATA": {
+      "bytes": 234,
+      "sha256": "bf4e2d43cb36628ef942ccc79da5db95326cbb42203a206bd29379ab01b17ac5"
+    },
+    ".runtime/package-check/lab5_p3_detector_ml-0.1.0.dist-info/RECORD": {
+      "bytes": 1984,
+      "sha256": "37d4056d7f3a02c20e98d432c4ae177c61a874bbe68abf3a0cccc569f50626ae"
+    },
+    ".runtime/package-check/lab5_p3_detector_ml-0.1.0.dist-info/REQUESTED": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".runtime/package-check/lab5_p3_detector_ml-0.1.0.dist-info/top_level.txt": {
+      "bytes": 15,
+      "sha256": "5d1fab6f9439fd28c1a504fa4bcc9cd90c72a37868e90b5727a8b6c23057f10c"
+    },
+    ".runtime/package-check/lab5_p3_detector_ml-0.1.0.dist-info/WHEEL": {
+      "bytes": 91,
+      "sha256": "0a6c85234931e5c7443132e238d4116c64308c8a11d5a21807b782010e0a3c9d"
+    },
+    ".runtime/package-check/p3_detector_ml/classifier.py": {
+      "bytes": 379,
+      "sha256": "66f5d3bb78274ab28a9ea8614607970837e64dd5b8ce7cffd9528b5ffd208721"
+    },
+    ".runtime/package-check/p3_detector_ml/detector.py": {
+      "bytes": 8151,
+      "sha256": "40c5e451ee657491ee8a56a2a7d62de7ba88269088a693bc9b9b34aa10015d1a"
+    },
+    ".runtime/package-check/p3_detector_ml/errors.py": {
+      "bytes": 689,
+      "sha256": "47f6399911c5b3742e429372b621d93375d09ca41d2fe37c262bf43331822608"
+    },
+    ".runtime/package-check/p3_detector_ml/geometry.py": {
+      "bytes": 1773,
+      "sha256": "4adbb7c228e3c5e937f6db592734daf143c8434d74875ae442a7ed64e53fc3d5"
+    },
+    ".runtime/package-check/p3_detector_ml/__init__.py": {
+      "bytes": 594,
+      "sha256": "31e89bae298d067e172aafae6bd0f50305063d649683adf3c24b1a07f80c39b7"
+    },
+    ".runtime/package-check/p3_detector_ml/__main__.py": {
+      "bytes": 1394,
+      "sha256": "7ef310128ff010681500cd5750255bffa243c5253098c3eec92a253711da7990"
+    },
+    ".runtime/package-check/p3_detector_ml/models/LICENSE-ultralytics.txt": {
+      "bytes": 34523,
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    ".runtime/package-check/p3_detector_ml/models/model.json": {
+      "bytes": 2279,
+      "sha256": "e57bea9bc6b87514500d77b5db7ba9ac4eff545e6c3daec9b6758ab61bbbbe89"
+    },
+    ".runtime/package-check/p3_detector_ml/models/yolo11n-electrico-cl-v1.pt": {
+      "bytes": 5505114,
+      "sha256": "7016d11c691c8c85cd45407cc1967e130a6f0a1d7bbe0549f417b8e3af736411"
+    },
+    ".runtime/package-check/p3_detector_ml/__pycache__/classifier.cpython-312.pyc": {
+      "bytes": 831,
+      "sha256": "83d11469f5debe3828a29ae348d356378c26d4cbb90980bebb3d14cf725a733a"
+    },
+    ".runtime/package-check/p3_detector_ml/__pycache__/detector.cpython-312.pyc": {
+      "bytes": 13589,
+      "sha256": "a01ec06fbe8e6bd1eaa9252bcf627b9f5017e31cec7f6c6c395f98f2ddd4dff2"
+    },
+    ".runtime/package-check/p3_detector_ml/__pycache__/errors.cpython-312.pyc": {
+      "bytes": 1670,
+      "sha256": "f4750844c925db7f8711cab5f158e463c3d8e7988b7aeaa4318cecf68fc2bccf"
+    },
+    ".runtime/package-check/p3_detector_ml/__pycache__/geometry.cpython-312.pyc": {
+      "bytes": 4159,
+      "sha256": "930e3fa8dc4ce2022c23671e137e94980d7c3bcd9a875430259e8d7d0c55e0a8"
+    },
+    ".runtime/package-check/p3_detector_ml/__pycache__/__init__.cpython-312.pyc": {
+      "bytes": 808,
+      "sha256": "a7254907e52f112aafc921865cb72035a53dc52f4ee20072b8e1a2ad8ac2ae0d"
+    },
+    ".runtime/package-check/p3_detector_ml/__pycache__/__main__.cpython-312.pyc": {
+      "bytes": 2676,
+      "sha256": "70f3a82b12a89dd18eda5cc8cb36e1d0a026084e23f2768b78e19982daa476af"
+    },
+    "build/lib/p3_detector_ml/classifier.py": {
+      "bytes": 379,
+      "sha256": "66f5d3bb78274ab28a9ea8614607970837e64dd5b8ce7cffd9528b5ffd208721"
+    },
+    "build/lib/p3_detector_ml/detector.py": {
+      "bytes": 8151,
+      "sha256": "40c5e451ee657491ee8a56a2a7d62de7ba88269088a693bc9b9b34aa10015d1a"
+    },
+    "build/lib/p3_detector_ml/errors.py": {
+      "bytes": 689,
+      "sha256": "47f6399911c5b3742e429372b621d93375d09ca41d2fe37c262bf43331822608"
+    },
+    "build/lib/p3_detector_ml/geometry.py": {
+      "bytes": 1773,
+      "sha256": "4adbb7c228e3c5e937f6db592734daf143c8434d74875ae442a7ed64e53fc3d5"
+    },
+    "build/lib/p3_detector_ml/__init__.py": {
+      "bytes": 594,
+      "sha256": "31e89bae298d067e172aafae6bd0f50305063d649683adf3c24b1a07f80c39b7"
+    },
+    "build/lib/p3_detector_ml/__main__.py": {
+      "bytes": 1394,
+      "sha256": "7ef310128ff010681500cd5750255bffa243c5253098c3eec92a253711da7990"
+    },
+    "build/lib/p3_detector_ml/models/LICENSE-ultralytics.txt": {
+      "bytes": 34523,
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    "build/lib/p3_detector_ml/models/model.json": {
+      "bytes": 2279,
+      "sha256": "e57bea9bc6b87514500d77b5db7ba9ac4eff545e6c3daec9b6758ab61bbbbe89"
+    },
+    "build/lib/p3_detector_ml/models/yolo11n-electrico-cl-v1.pt": {
+      "bytes": 5505114,
+      "sha256": "7016d11c691c8c85cd45407cc1967e130a6f0a1d7bbe0549f417b8e3af736411"
+    },
+    "docs/p3-02/casa-tipo-c-evidencia.json": {
+      "bytes": 1803,
+      "sha256": "52386d7cc757eed51ae4d18d3e5003592a6cc95e4332d87d6ff4cb82613ed635"
+    },
+    "docs/p3-02/cierre-pruebas.txt": {
+      "bytes": 2242,
+      "sha256": "243acbb5516b45ccfa8d782f74047d601f9d57c517e1b297be09bf7a95b680e4"
+    },
+    "docs/p3-02/cierre-verificacion.json": {
+      "bytes": 5506,
+      "sha256": "aa18d177932e788f0f29b31cc39cf6f8e6c09b45b7691c945e0b6a4bb2fbe23b"
+    },
+    "docs/p3-02/dependencias-p3-04.md": {
+      "bytes": 4171,
+      "sha256": "3bacc1158d6c6a9367ac0808d02c9f9694c04d0564a8598a06c787cdfc107141"
+    },
+    "docs/p3-02/informe.html": {
+      "bytes": 7673,
+      "sha256": "335fefc2b9f3c172f3460886844b52d1cb0e9f98f93495092e27122ebc7a1a17"
+    },
+    "docs/p3-02/integridad-entrega.json": {
+      "bytes": 444,
+      "sha256": "248679a30aeba31c4052ccc078916d3013d7448eac8287975812b40153db5ef4"
+    },
+    "docs/p3-02/no-training-overlap.json": {
+      "bytes": 1449,
+      "sha256": "444fba6968b8011f8e65ab506b84c1ddde12b2bc071bee38f06deb368868482f"
+    },
+    "docs/p3-02/README.md": {
+      "bytes": 10220,
+      "sha256": "f4334deeee2a48f5d82c737e7e1dd7f425661372fb85cac2c676cd65dc345506"
+    },
+    "docs/p3-02/results/01_sencillo.anotado.png": {
+      "bytes": 18676,
+      "sha256": "7d08ce894d86e4000088df1ed6dc81a6b4a8b2607fd1900c1ff1bc246c17f29c"
+    },
+    "docs/p3-02/results/01_sencillo.contract.json": {
+      "bytes": 570,
+      "sha256": "cd1cde394928e87926cb04c0688e3fb52259b38ee27a293a96745dbed4ef5260"
+    },
+    "docs/p3-02/results/01_sencillo.json": {
+      "bytes": 3482,
+      "sha256": "ee87fac0f71fed081a9048e9e40381af05bb3c516122e615a0e30ef19efc66d2"
+    },
+    "docs/p3-02/results/02_intermedio.anotado.png": {
+      "bytes": 30944,
+      "sha256": "2666c3c7ace3ce48bdb58dde0a58c06bce370697541fd9cc8554f5d3e48c00e2"
+    },
+    "docs/p3-02/results/02_intermedio.contract.json": {
+      "bytes": 1037,
+      "sha256": "4ce015d2cb5c714bb9cffc32a814cf5103c0a556668044ac4740c6ff28b76d61"
+    },
+    "docs/p3-02/results/02_intermedio.json": {
+      "bytes": 5479,
+      "sha256": "0c197260fa5c7a2a71617a3645c9580dbc40cc42c42b086f16a7b62404329819"
+    },
+    "docs/p3-02/results/03_muchos_componentes.anotado.png": {
+      "bytes": 46744,
+      "sha256": "2e414093a8162d73ad5dca5d2f4ac6422c629d9418acab04dfa4cdebf01d78b9"
+    },
+    "docs/p3-02/results/03_muchos_componentes.contract.json": {
+      "bytes": 2260,
+      "sha256": "e2a18cec984517cbec3ffedf8191040a28dcb7b1de14e7f75dd27658f4f6b425"
+    },
+    "docs/p3-02/results/03_muchos_componentes.json": {
+      "bytes": 10576,
+      "sha256": "5462e7c6471fc4ff4a173bd20e0d75f63bc8a0c6d1044afd2d08e259b35b0d37"
+    },
+    "docs/p3-02/results/04_sin_componentes.anotado.png": {
+      "bytes": 8839,
+      "sha256": "4966357d7fdc7cd3db901424b76ca1da3c1895c426f72a544bed68af1df5ef9d"
+    },
+    "docs/p3-02/results/04_sin_componentes.contract.json": {
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "docs/p3-02/results/04_sin_componentes.json": {
+      "bytes": 1131,
+      "sha256": "50562401abbebb9b7c502b882b0fe136591ccffada86d90d889c2da4ea9aa59e"
+    },
+    "docs/p3-02/results/05_distractores.anotado.png": {
+      "bytes": 23727,
+      "sha256": "ad963749be20cd6571b883526cf82b1c87b66e9085336cf5060ad52ef16d6c7f"
+    },
+    "docs/p3-02/results/05_distractores.contract.json": {
+      "bytes": 571,
+      "sha256": "d19f9de4e0d3ed7d5e8228b53fd58bd6adda83847ddf5c857513838b87228141"
+    },
+    "docs/p3-02/results/05_distractores.json": {
+      "bytes": 3482,
+      "sha256": "49d1d05de5cec4235aedad4e48da612bce803ef5d053e7e1e25d5ce6af067e5c"
+    },
+    "docs/p3-02/results/metrics.csv": {
+      "bytes": 1120,
+      "sha256": "b09423272090ddbe1d4053e12a8488f6043f7ba7ff6e1ea7f07f2c6ab383cfe2"
+    },
+    "docs/p3-02/results/summary.json": {
+      "bytes": 7188,
+      "sha256": "65c10d03b44add7a5b8b42d09e2d1edd8e37a404d59b9424f4d5ac01f2870c65"
+    },
+    "p3_detector_ml/models/LICENSE-ultralytics.txt": {
+      "bytes": 34523,
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    "p3_detector_ml/models/model.json": {
+      "bytes": 2279,
+      "sha256": "e57bea9bc6b87514500d77b5db7ba9ac4eff545e6c3daec9b6758ab61bbbbe89"
+    },
+    "p3_detector_ml/models/yolo11n-electrico-cl-v1.pt": {
+      "bytes": 5505114,
+      "sha256": "7016d11c691c8c85cd45407cc1967e130a6f0a1d7bbe0549f417b8e3af736411"
+    },
+    "p3_detector_ml/__pycache__/classifier.cpython-312.pyc": {
+      "bytes": 750,
+      "sha256": "c77bf4545b9d2666cbd1b8e1b56d450704afef7bce1c079c4e3fa262a54315a9"
+    },
+    "p3_detector_ml/__pycache__/detector.cpython-312.pyc": {
+      "bytes": 13508,
+      "sha256": "9ca684d12d9d2ffbfee935d16bcdb7aa846afdf9426ebd3b23e060cf1070d954"
+    },
+    "p3_detector_ml/__pycache__/errors.cpython-312.pyc": {
+      "bytes": 1589,
+      "sha256": "facde9b11fba224d10c1554275d32df246ddaedfe648025d7de33650f7d3c09b"
+    },
+    "p3_detector_ml/__pycache__/geometry.cpython-312.pyc": {
+      "bytes": 4078,
+      "sha256": "7cd123b112772eb26de3301705f8a2e22f571b12daa44f7851a8bd87b606863d"
+    },
+    "p3_detector_ml/__pycache__/__init__.cpython-312.pyc": {
+      "bytes": 727,
+      "sha256": "d8696193e4388c21b1d8cf5b29cf0d79c40ad252655a3dee0a2ce58c6870af60"
+    },
+    "tests/__pycache__/test_detector.cpython-312.pyc": {
+      "bytes": 16173,
+      "sha256": "349d91bd7799faf0df8779ae043cc63b3ceba06cdcd1cb2b1273349332e974be"
+    },
+    "tests/__pycache__/test_ml_fixtures.cpython-312.pyc": {
+      "bytes": 7757,
+      "sha256": "a4f9757103e91fb5a6b5075d23585e0e1e9fd97d49da66bc293177eabd45cf75"
+    },
+    "tests/fixtures/ml/01_sencillo.json": {
+      "bytes": 2016,
+      "sha256": "2db760a33afc9de52a1dd1e3a1f42c1edfb76633f582222fbdd956e5f8216115"
+    },
+    "tests/fixtures/ml/01_sencillo.png": {
+      "bytes": 9914,
+      "sha256": "27e58ce351e29a1550093df25017a2c134ca661522fd64d4bbe79492f471053d"
+    },
+    "tests/fixtures/ml/02_intermedio.json": {
+      "bytes": 3360,
+      "sha256": "8a8819c76f9a07722463b4ea28e4105f3c21dab51d28afaad6d414696859740b"
+    },
+    "tests/fixtures/ml/02_intermedio.png": {
+      "bytes": 18813,
+      "sha256": "1a6e2ade81f05515a3f0862ac010815f03319f4919642dddc0efa7b6f479190b"
+    },
+    "tests/fixtures/ml/03_muchos_componentes.json": {
+      "bytes": 6031,
+      "sha256": "77cf52f949a9d3305ed4de6b4a499d98f7c12661d59c3abba4fa9d120b056340"
+    },
+    "tests/fixtures/ml/03_muchos_componentes.png": {
+      "bytes": 31881,
+      "sha256": "71111c3abafbc73edab158806fbc4bd3298799480e8455ebd0fb0c52361541f4"
+    },
+    "tests/fixtures/ml/04_sin_componentes.json": {
+      "bytes": 712,
+      "sha256": "753e1d287e2140627e73dc85c79ce55f6e838626bcb07cbda33c5e6825531e9b"
+    },
+    "tests/fixtures/ml/04_sin_componentes.png": {
+      "bytes": 2439,
+      "sha256": "cb7f6fecac5bdfccd87cc0a834f7f78dd8b28385808ec3e9ed58b0f22438ff77"
+    },
+    "tests/fixtures/ml/05_distractores.json": {
+      "bytes": 2915,
+      "sha256": "05f1f2345f88e92d2c83d8db968ae26fc83b7a9f0879253f15cc27167417eb0d"
+    },
+    "tests/fixtures/ml/05_distractores.png": {
+      "bytes": 14859,
+      "sha256": "2d229ca4a230c2c6eada4a0947bcf49bd390af1d79d6b40e6f2cbb0fa4adcb34"
+    },
+    "tests/fixtures/ml/manifest.json": {
+      "bytes": 2034,
+      "sha256": "b100607d8448598dbd2f7183ac8a1530536958a33c769ba8709d62b85a048fc6"
+    },
+    "tests/fixtures/ml/vista-conjunto.png": {
+      "bytes": 43527,
+      "sha256": "743ecaf0b12bc19bb7a6c4e499fdbf3806ecb289fbf90e9673200ff34f13b1d8"
+    },
+    "tools/__pycache__/evaluate_ml_fixtures.cpython-312.pyc": {
+      "bytes": 13054,
+      "sha256": "e66e2284a7ea1e61f9db5e5b5a4507d74be10670bbd1e699219aceeedc4ebd95"
+    },
+    "tools/__pycache__/generate_ml_fixtures.cpython-312.pyc": {
+      "bytes": 13927,
+      "sha256": "321ae9d405c5b58823dcbda119063a75919c40f62f96d5d06c5f1dda39a35608"
+    }
+  },
+  "weights_path_audit": [
+    {
+      "file": ".runtime/package-check/p3_detector_ml/models/yolo11n-electrico-cl-v1.pt",
+      "embedded_absolute_path_strings": 6
+    },
+    {
+      "file": "build/lib/p3_detector_ml/models/yolo11n-electrico-cl-v1.pt",
+      "embedded_absolute_path_strings": 6
+    },
+    {
+      "file": "p3_detector_ml/models/yolo11n-electrico-cl-v1.pt",
+      "embedded_absolute_path_strings": 6
+    }
+  ],
+  "unit_tests": {
+    "run": 16,
+    "failures": 0,
+    "errors": 0,
+    "metrics_import_without_torch": true
+  },
+  "cpu_regression": {
+    "device": "cpu",
+    "torch": "2.15.0+cpu",
+    "cuda_available": false,
+    "plans": [
+      {
+        "case": "01_sencillo",
+        "predictions_exactly_equal": true,
+        "detections": 6,
+        "cpu_seconds": 0.02019569999538362
+      },
+      {
+        "case": "02_intermedio",
+        "predictions_exactly_equal": true,
+        "detections": 11,
+        "cpu_seconds": 0.07735229999525473
+      },
+      {
+        "case": "03_muchos_componentes",
+        "predictions_exactly_equal": true,
+        "detections": 24,
+        "cpu_seconds": 0.10669539999798872
+      },
+      {
+        "case": "04_sin_componentes",
+        "predictions_exactly_equal": true,
+        "detections": 0,
+        "cpu_seconds": 0.027420800004620105
+      },
+      {
+        "case": "05_distractores",
+        "predictions_exactly_equal": true,
+        "detections": 6,
+        "cpu_seconds": 0.042466700018849224
+      }
+    ],
+    "html_report_byte_identical": true,
+    "original_evidence_overwritten": false
+  },
+  "deleted_files": [
+    {
+      "file": "lab5_p3_detector_ml.egg-info/dependency_links.txt",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "file": "lab5_p3_detector_ml.egg-info/entry_points.txt",
+      "bytes": 61,
+      "sha256": "2d2b94949b5b56ed1c07c49c453b607b8dd86ed833c92826c3e7d7603ea60f2a"
+    },
+    {
+      "file": "lab5_p3_detector_ml.egg-info/PKG-INFO",
+      "bytes": 234,
+      "sha256": "bf4e2d43cb36628ef942ccc79da5db95326cbb42203a206bd29379ab01b17ac5"
+    },
+    {
+      "file": "lab5_p3_detector_ml.egg-info/requires.txt",
+      "bytes": 36,
+      "sha256": "81b1005b0bfc26d0cd41e393e81529ae17accca34c09a7ac3dc55fea80746350"
+    },
+    {
+      "file": "lab5_p3_detector_ml.egg-info/SOURCES.txt",
+      "bytes": 597,
+      "sha256": "748ea22856deff7365c5f3588c2fd9de8b7f5598730092edbd2aa397c5e38686"
+    },
+    {
+      "file": "lab5_p3_detector_ml.egg-info/top_level.txt",
+      "bytes": 15,
+      "sha256": "5d1fab6f9439fd28c1a504fa4bcc9cd90c72a37868e90b5727a8b6c23057f10c"
+    },
+    {
+      "file": ".runtime/Ultralytics/settings.json",
+      "bytes": 614,
+      "sha256": "4786993aed5aa3c2ffe633336fc151099a436164266fe51c0b2a7e256e1ae292"
+    },
+    {
+      "file": ".runtime/distribution-config/Ultralytics/settings.json",
+      "bytes": 614,
+      "sha256": "4786993aed5aa3c2ffe633336fc151099a436164266fe51c0b2a7e256e1ae292"
+    },
+    {
+      "file": ".runtime/package-check/p3_detector_ml/__pycache__/classifier.cpython-312.pyc",
+      "bytes": 831,
+      "sha256": "83d11469f5debe3828a29ae348d356378c26d4cbb90980bebb3d14cf725a733a"
+    },
+    {
+      "file": ".runtime/package-check/p3_detector_ml/__pycache__/detector.cpython-312.pyc",
+      "bytes": 13589,
+      "sha256": "a01ec06fbe8e6bd1eaa9252bcf627b9f5017e31cec7f6c6c395f98f2ddd4dff2"
+    },
+    {
+      "file": ".runtime/package-check/p3_detector_ml/__pycache__/errors.cpython-312.pyc",
+      "bytes": 1670,
+      "sha256": "f4750844c925db7f8711cab5f158e463c3d8e7988b7aeaa4318cecf68fc2bccf"
+    },
+    {
+      "file": ".runtime/package-check/p3_detector_ml/__pycache__/geometry.cpython-312.pyc",
+      "bytes": 4159,
+      "sha256": "930e3fa8dc4ce2022c23671e137e94980d7c3bcd9a875430259e8d7d0c55e0a8"
+    },
+    {
+      "file": ".runtime/package-check/p3_detector_ml/__pycache__/__init__.cpython-312.pyc",
+      "bytes": 808,
+      "sha256": "a7254907e52f112aafc921865cb72035a53dc52f4ee20072b8e1a2ad8ac2ae0d"
+    },
+    {
+      "file": ".runtime/package-check/p3_detector_ml/__pycache__/__main__.cpython-312.pyc",
+      "bytes": 2676,
+      "sha256": "70f3a82b12a89dd18eda5cc8cb36e1d0a026084e23f2768b78e19982daa476af"
+    },
+    {
+      "file": "p3_detector_ml/__pycache__/classifier.cpython-312.pyc",
+      "bytes": 750,
+      "sha256": "c77bf4545b9d2666cbd1b8e1b56d450704afef7bce1c079c4e3fa262a54315a9"
+    },
+    {
+      "file": "p3_detector_ml/__pycache__/detector.cpython-312.pyc",
+      "bytes": 13508,
+      "sha256": "9ca684d12d9d2ffbfee935d16bcdb7aa846afdf9426ebd3b23e060cf1070d954"
+    },
+    {
+      "file": "p3_detector_ml/__pycache__/errors.cpython-312.pyc",
+      "bytes": 1589,
+      "sha256": "facde9b11fba224d10c1554275d32df246ddaedfe648025d7de33650f7d3c09b"
+    },
+    {
+      "file": "p3_detector_ml/__pycache__/geometry.cpython-312.pyc",
+      "bytes": 4078,
+      "sha256": "7cd123b112772eb26de3301705f8a2e22f571b12daa44f7851a8bd87b606863d"
+    },
+    {
+      "file": "p3_detector_ml/__pycache__/__init__.cpython-312.pyc",
+      "bytes": 727,
+      "sha256": "d8696193e4388c21b1d8cf5b29cf0d79c40ad252655a3dee0a2ce58c6870af60"
+    },
+    {
+      "file": "tests/__pycache__/test_detector.cpython-312.pyc",
+      "bytes": 16173,
+      "sha256": "349d91bd7799faf0df8779ae043cc63b3ceba06cdcd1cb2b1273349332e974be"
+    },
+    {
+      "file": "tests/__pycache__/test_ml_fixtures.cpython-312.pyc",
+      "bytes": 7757,
+      "sha256": "a4f9757103e91fb5a6b5075d23585e0e1e9fd97d49da66bc293177eabd45cf75"
+    },
+    {
+      "file": "tools/__pycache__/evaluate_ml_fixtures.cpython-312.pyc",
+      "bytes": 13054,
+      "sha256": "e66e2284a7ea1e61f9db5e5b5a4507d74be10670bbd1e699219aceeedc4ebd95"
+    },
+    {
+      "file": "tools/__pycache__/generate_ml_fixtures.cpython-312.pyc",
+      "bytes": 13927,
+      "sha256": "321ae9d405c5b58823dcbda119063a75919c40f62f96d5d06c5f1dda39a35608"
+    }
+  ],
+  "deleted_total_bytes": 97468,
+  "modified_existing_files": [
+    ".gitignore",
+    "tools/evaluate_ml_fixtures.py",
+    "tools/generate_ml_fixtures.py",
+    "tools/report_ml_fixtures.py"
+  ],
+  "absolute_paths_in_deliverable_text": [],
+  "detector_weights_fixtures_and_existing_evidence_unchanged": true,
+  "weight_sha256": "7016d11c691c8c85cd45407cc1967e130a6f0a1d7bbe0549f417b8e3af736411",
+  "remote_branches_checked": [
+    "main"
+  ],
+  "head": "99a7ac8df7f60d46cd2c774e102449f0a9ef8763",
+  "tracked_files": [
+    "README.md"
+  ],
+  "untracked_deliverable_file_count": 62,
+  "commits_push_merges_training": false,
+  "historical_snapshot_preserved": true
+}

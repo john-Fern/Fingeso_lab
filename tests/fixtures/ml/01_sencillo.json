@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "fixture_version": "p3-02-v1",
+  "case": "01_sencillo",
+  "description": "Caso sencillo con dos puntos de cada categoría.",
+  "image": "01_sencillo.png",
+  "image_sha256": "27e58ce351e29a1550093df25017a2c134ca661522fd64d4bbe79492f471053d",
+  "width": 640,
+  "height": 480,
+  "coordinate_system": "stored raster pixels; top-left origin; x right, y down; bbox xyxy; x/y is bbox center",
+  "reference_method": "Deterministic placement coordinates recorded before any inference; no model-derived labels",
+  "expected_counts": {
+    "luminaria": 2,
+    "enchufe": 2,
+    "interruptor": 2
+  },
+  "expected_total": 6,
+  "symbols": [
+    {
+      "reference_id": "GT01",
+      "type": "luminaria",
+      "x": 150.0,
+      "y": 140.0,
+      "bbox": [
+        131,
+        121,
+        169,
+        159
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference_id": "GT02",
+      "type": "luminaria",
+      "x": 420.0,
+      "y": 140.0,
+      "bbox": [
+        404,
+        124,
+        436,
+        156
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference_id": "GT03",
+      "type": "enchufe",
+      "x": 90.0,
+      "y": 330.0,
+      "bbox": [
+        71,
+        318,
+        109,
+        342
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference_id": "GT04",
+      "type": "enchufe",
+      "x": 490.0,
+      "y": 330.0,
+      "bbox": [
+        473,
+        319,
+        507,
+        341
+      ],
+      "rotation_deg": 180
+    },
+    {
+      "reference_id": "GT05",
+      "type": "interruptor",
+      "x": 250.0,
+      "y": 280.0,
+      "bbox": [
+        234,
+        261,
+        266,
+        299
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference_id": "GT06",
+      "type": "interruptor",
+      "x": 390.0,
+      "y": 280.0,
+      "bbox": [
+        373,
+        266,
+        407,
+        294
+      ],
+      "rotation_deg": 90
+    }
+  ],
+  "distractors": []
+}

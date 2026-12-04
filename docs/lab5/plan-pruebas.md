@@ -1,0 +1,69 @@
+# Plan de pruebas · LAB5
+
+Plantilla común del equipo (P2-02). Cada integrante agrega sus casos en la sección de su
+funcionalidad, con las mismas columnas y prefijos, para que el plan se pueda revisar y
+entregar como un solo documento.
+
+## Cómo llenar la tabla
+
+| Columna | Qué va |
+| --- | --- |
+| ID de prueba | Prefijo + número de dos dígitos, sin repetir (ver prefijos). |
+| RF original | Identificador de la ERS del LAB2 (`RF-04`, `RNF-02`…). Varios separados por coma. |
+| Módulo o ruta | Archivo, función o ruta de la API que se prueba (`POST /api/projects`, `count_components`). |
+| Elemento del LAB4 | Clase o componente del diseño (ServicioPlanos, RepositorioCubicaciones, Pantalla 02…). |
+| Precondición | Estado necesario antes de empezar. `—` si no hay. |
+| Entrada | Datos o archivo usados. |
+| Pasos | Acciones, en orden y en pocas palabras. |
+| Resultado esperado | Lo que debe pasar, con códigos HTTP y valores concretos. |
+| Resultado real | Lo que pasó al ejecutarla. Vacío si no se ha ejecutado. |
+| Estado | `Pendiente`, `Aprobado`, `Rechazado` o `Bloqueado` (no se pudo ejecutar). |
+
+**Prefijos del ID**
+
+| Prefijo | Tipo de prueba |
+| --- | --- |
+| PF | Frontend: pantallas y componentes de React |
+| PA | API y backend: rutas, servicios y repositorio |
+| PD | Detección y conteo de símbolos |
+| PP | Particiones y casos límite de una entrada |
+
+Las pruebas automáticas llevan el ID en el nombre de la función (`test_pa11_…`) para
+encontrarlas desde la tabla. Las pruebas manuales indican en Resultado real la fecha y el
+navegador o comando usado.
+
+**Fila de ejemplo (copiar y completar)**
+
+| ID | RF original | Módulo o ruta | Elemento del LAB4 | Precondición | Entrada | Pasos | Resultado esperado | Resultado real | Estado |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| PA-00 | RF-00 | `ruta o función` | Clase del LAB4 | — | Datos de entrada | 1. … 2. … | Código y valores esperados | | Pendiente |
+
+## Funcionalidad Cargar (Persona 1)
+
+Casos PP-01 a PP-09, PA-01 a PA-07 y PI-01 a PI-06 en [casos-carga.md](casos-carga.md),
+con estas mismas columnas.
+
+## Funcionalidad Analizar (Persona 3)
+
+Pendiente de copiar los casos del detector y de `POST /api/projects/{id}/analyze`.
+
+## Funcionalidad Resultados y persistencia (Persona 2)
+
+Pruebas automáticas en `backend/tests/test_repositorio.py`. Se ejecutaron el 03-12-2026 en
+SQLite y en PostgreSQL 16 real (`TEST_DATABASE_URL`).
+
+| ID | RF original | Módulo o ruta | Elemento del LAB4 | Precondición | Entrada | Pasos | Resultado esperado | Resultado real | Estado |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| PA-11 | RF-05 | `app/models` | Plano, Cubicacion, Deteccion | Base vacía | — | Crear las tablas y leer sus columnas | `plano`, `cubicacion` y `deteccion` con las columnas acordadas en T00 | Columnas iguales | Aprobado |
+| PA-12 | RF-01 | `crear_plano` | RepositorioCubicaciones | Base vacía | Nombre, archivo y ruta temporal | Crear el plano; leerlo desde otra sesión | Plano guardado con su cubicación en `PENDIENTE_ANALISIS` y sin motivo | Guardado y confirmado | Aprobado |
+| PA-13 | RF-07 | `buscar_cubicacion`, `listar_detecciones` | RepositorioCubicaciones | Base vacía | `project_id` 999 | Buscar, listar y reemplazar | `None` al buscar; `ProyectoNoEncontrado` al listar y reemplazar | Como se esperaba | Aprobado |
+| PA-14 | RF-05 | `reemplazar_detecciones`, `listar_detecciones` | RepositorioCubicaciones, Deteccion | Plano creado | 3 detecciones (L, E, I) | Reemplazar; listar desde otra sesión | 3 símbolos con IDs crecientes, mismos tipos y coordenadas; estado `PENDIENTE_REVISION` | Como se esperaba | Aprobado |
+| PA-15 | RF-04, RF-05 | `reemplazar_detecciones` | RepositorioCubicaciones | Plano con 3 detecciones | 2 detecciones | Reanalizar | Quedan 2 filas en `deteccion`; no se acumulan | 2 filas | Aprobado |
+| PA-16 | RF-04 | `marcar_fallida` | RepositorioCubicaciones, Cubicacion | Plano con 3 detecciones | Motivo de error | Marcar fallida; luego reanalizar | `FALLIDA`, motivo guardado y sin detecciones; un análisis exitoso borra el motivo | Como se esperaba | Aprobado |
+| PA-17 | RF-05 | `reemplazar_detecciones` | RepositorioCubicaciones | Plano con 3 detecciones | Lista con tipo `mueble` | Reemplazar | `ValueError`; siguen las 3 detecciones anteriores | Como se esperaba | Aprobado |
+| PA-18 | RF-05 | `reemplazar_detecciones` | Deteccion | Plano creado | Detección con `x` e `y` nulas | Reemplazar y listar | Se guarda con `x` e `y` nulas | Nulas | Aprobado |
+| PA-19 | RNF-04 | `transaccion` | RepositorioCubicaciones | Plano creado | 3 detecciones | Reemplazar dentro de una transacción que falla | Se revierte todo: estado `PENDIENTE_ANALISIS` y sin detecciones | Revertido | Aprobado |
+| PA-20 | RF-07 | `RepositorioCubicaciones` | Repositorio central (PostgreSQL) | Plano analizado | — | Cerrar todas las conexiones, como al reiniciar el backend, y consultar de nuevo | Estado y 3 detecciones siguen guardados (CP-11 del informe) | Persisten | Aprobado |
+| PA-21 | RF-04, RNF-04 | `transaccion`, `buscar_cubicacion` | RepositorioCubicaciones | PostgreSQL, plano creado | 2 análisis a la vez | Dos hilos reemplazan las detecciones del mismo plano | 3 filas, no 6: el segundo análisis espera al primero | 3 filas (sin el bloqueo quedan 6) | Aprobado |
+| PA-22 | RF-07 | `ESTADO_API` | Cubicacion | — | Los tres estados | Comparar con el contrato | `uploaded`, `analyzed`, `failed` | Iguales | Aprobado |
+| PA-23 | RF-01 | `POST /api/projects` | ApiRest → RepositorioCubicaciones | API con repositorio real | `plano_conocido.dxf` | Enviar multipart; leer la base | 201 y plano guardado en `PENDIENTE_ANALISIS` | 201 y fila guardada | Aprobado |

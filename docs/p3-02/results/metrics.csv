@@ -1,0 +1,16 @@
+﻿case,category,expected,detected,tp,fp,fn,precision,recall,f1,cpu_seconds_plan
+01_sencillo,luminaria,2,2,2,0,0,1.0,1.0,1.0,0.02312759999767877
+01_sencillo,enchufe,2,2,2,0,0,1.0,1.0,1.0,0.02312759999767877
+01_sencillo,interruptor,2,2,2,0,0,1.0,1.0,1.0,0.02312759999767877
+02_intermedio,luminaria,5,4,4,0,1,1.0,0.8,0.8888888888888888,0.08688870002515614
+02_intermedio,enchufe,4,4,4,0,0,1.0,1.0,1.0,0.08688870002515614
+02_intermedio,interruptor,3,3,3,0,0,1.0,1.0,1.0,0.08688870002515614
+03_muchos_componentes,luminaria,10,10,10,0,0,1.0,1.0,1.0,0.11881739998352714
+03_muchos_componentes,enchufe,8,8,8,0,0,1.0,1.0,1.0,0.11881739998352714
+03_muchos_componentes,interruptor,6,6,6,0,0,1.0,1.0,1.0,0.11881739998352714
+04_sin_componentes,luminaria,0,0,0,0,0,,,,0.01941489998716861
+04_sin_componentes,enchufe,0,0,0,0,0,,,,0.01941489998716861
+04_sin_componentes,interruptor,0,0,0,0,0,,,,0.01941489998716861
+05_distractores,luminaria,2,2,2,0,0,1.0,1.0,1.0,0.043457599997054785
+05_distractores,enchufe,2,2,2,0,0,1.0,1.0,1.0,0.043457599997054785
+05_distractores,interruptor,2,2,2,0,0,1.0,1.0,1.0,0.043457599997054785

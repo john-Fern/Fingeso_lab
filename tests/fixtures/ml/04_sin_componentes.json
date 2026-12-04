@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "fixture_version": "p3-02-v1",
+  "case": "04_sin_componentes",
+  "description": "Arquitectura sencilla sin símbolos eléctricos.",
+  "image": "04_sin_componentes.png",
+  "image_sha256": "cb7f6fecac5bdfccd87cc0a834f7f78dd8b28385808ec3e9ed58b0f22438ff77",
+  "width": 640,
+  "height": 480,
+  "coordinate_system": "stored raster pixels; top-left origin; x right, y down; bbox xyxy; x/y is bbox center",
+  "reference_method": "Deterministic placement coordinates recorded before any inference; no model-derived labels",
+  "expected_counts": {
+    "luminaria": 0,
+    "enchufe": 0,
+    "interruptor": 0
+  },
+  "expected_total": 0,
+  "symbols": [],
+  "distractors": []
+}

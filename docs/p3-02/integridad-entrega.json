@@ -1,0 +1,14 @@
+{
+  "model_and_code_changed": [],
+  "weights_sha256": "7016d11c691c8c85cd45407cc1967e130a6f0a1d7bbe0549f417b8e3af736411",
+  "fixture_and_result_total_bytes": 322718,
+  "fixtures": 5,
+  "ground_truth_symbols": 48,
+  "new_fixture_tests_passed": 3,
+  "source_pdfs_bundled": 0,
+  "real_renders_bundled": 0,
+  "training_performed": false,
+  "commits_or_push": false,
+  "pillow_version": "13.0.0",
+  "local_work_scope": "P3-03 / P3-02: detector y planos de prueba locales"
+}

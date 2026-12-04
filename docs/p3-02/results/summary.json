@@ -1,0 +1,303 @@
+{
+  "fixture_version": "p3-02-v1",
+  "device": "cpu",
+  "torch": "2.15.0+cpu",
+  "cuda_available": false,
+  "cpu_threads": 4,
+  "weights_sha256": "7016d11c691c8c85cd45407cc1967e130a6f0a1d7bbe0549f417b8e3af736411",
+  "model_unchanged": true,
+  "timing": "One timed pass per plan after one shared warmup; includes read/decode, inference and postprocessing, excludes annotation/metrics; not a latency SLA.",
+  "startup_and_warmup_seconds": 2.374147099995753,
+  "matching": {
+    "same_category": true,
+    "one_to_one": true,
+    "iou_min": 0.3
+  },
+  "plans": [
+    {
+      "case": "01_sencillo",
+      "image_sha256": "27e58ce351e29a1550093df25017a2c134ca661522fd64d4bbe79492f471053d",
+      "cpu_seconds": 0.02312759999767877,
+      "expected_counts": {
+        "luminaria": 2,
+        "enchufe": 2,
+        "interruptor": 2
+      },
+      "detected_counts": {
+        "luminaria": 2,
+        "enchufe": 2,
+        "interruptor": 2
+      },
+      "metrics": {
+        "luminaria": {
+          "expected": 2,
+          "detected": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "enchufe": {
+          "expected": 2,
+          "detected": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "interruptor": {
+          "expected": 2,
+          "detected": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "total": {
+        "expected": 6,
+        "detected": 6,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    {
+      "case": "02_intermedio",
+      "image_sha256": "1a6e2ade81f05515a3f0862ac010815f03319f4919642dddc0efa7b6f479190b",
+      "cpu_seconds": 0.08688870002515614,
+      "expected_counts": {
+        "luminaria": 5,
+        "enchufe": 4,
+        "interruptor": 3
+      },
+      "detected_counts": {
+        "luminaria": 4,
+        "enchufe": 4,
+        "interruptor": 3
+      },
+      "metrics": {
+        "luminaria": {
+          "expected": 5,
+          "detected": 4,
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8888888888888888
+        },
+        "enchufe": {
+          "expected": 4,
+          "detected": 4,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "interruptor": {
+          "expected": 3,
+          "detected": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "total": {
+        "expected": 12,
+        "detected": 11,
+        "tp": 11,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9166666666666666,
+        "f1": 0.9565217391304348
+      }
+    },
+    {
+      "case": "03_muchos_componentes",
+      "image_sha256": "71111c3abafbc73edab158806fbc4bd3298799480e8455ebd0fb0c52361541f4",
+      "cpu_seconds": 0.11881739998352714,
+      "expected_counts": {
+        "luminaria": 10,
+        "enchufe": 8,
+        "interruptor": 6
+      },
+      "detected_counts": {
+        "luminaria": 10,
+        "enchufe": 8,
+        "interruptor": 6
+      },
+      "metrics": {
+        "luminaria": {
+          "expected": 10,
+          "detected": 10,
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "enchufe": {
+          "expected": 8,
+          "detected": 8,
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "interruptor": {
+          "expected": 6,
+          "detected": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "total": {
+        "expected": 24,
+        "detected": 24,
+        "tp": 24,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    {
+      "case": "04_sin_componentes",
+      "image_sha256": "cb7f6fecac5bdfccd87cc0a834f7f78dd8b28385808ec3e9ed58b0f22438ff77",
+      "cpu_seconds": 0.01941489998716861,
+      "expected_counts": {
+        "luminaria": 0,
+        "enchufe": 0,
+        "interruptor": 0
+      },
+      "detected_counts": {
+        "luminaria": 0,
+        "enchufe": 0,
+        "interruptor": 0
+      },
+      "metrics": {
+        "luminaria": {
+          "expected": 0,
+          "detected": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "enchufe": {
+          "expected": 0,
+          "detected": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "interruptor": {
+          "expected": 0,
+          "detected": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      },
+      "total": {
+        "expected": 0,
+        "detected": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      }
+    },
+    {
+      "case": "05_distractores",
+      "image_sha256": "2d229ca4a230c2c6eada4a0947bcf49bd390af1d79d6b40e6f2cbb0fa4adcb34",
+      "cpu_seconds": 0.043457599997054785,
+      "expected_counts": {
+        "luminaria": 2,
+        "enchufe": 2,
+        "interruptor": 2
+      },
+      "detected_counts": {
+        "luminaria": 2,
+        "enchufe": 2,
+        "interruptor": 2
+      },
+      "metrics": {
+        "luminaria": {
+          "expected": 2,
+          "detected": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "enchufe": {
+          "expected": 2,
+          "detected": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "interruptor": {
+          "expected": 2,
+          "detected": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "total": {
+        "expected": 6,
+        "detected": 6,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  ]
+}

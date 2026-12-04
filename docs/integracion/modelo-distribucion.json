@@ -1,0 +1,37 @@
+{
+  "source_sha256": "7016d11c691c8c85cd45407cc1967e130a6f0a1d7bbe0549f417b8e3af736411",
+  "distribution_sha256": "48881e9266bda42244ebb418cce1618c13d1a1bc85441e7fe71100ff5f3e1ebe",
+  "metadata_strings_redacted": 6,
+  "other_zip_entries_byte_identical": 508,
+  "state_dict_tensors_identical": 499,
+  "ema_present": false,
+  "model_type_identical": true,
+  "cpu_comparison": [
+    {
+      "case": "01_sencillo",
+      "detections": 6,
+      "exactly_equal": true
+    },
+    {
+      "case": "02_intermedio",
+      "detections": 11,
+      "exactly_equal": true
+    },
+    {
+      "case": "03_muchos_componentes",
+      "detections": 24,
+      "exactly_equal": true
+    },
+    {
+      "case": "04_sin_componentes",
+      "detections": 0,
+      "exactly_equal": true
+    },
+    {
+      "case": "05_distractores",
+      "detections": 6,
+      "exactly_equal": true
+    }
+  ],
+  "original_checkpoint_preserved": true
+}

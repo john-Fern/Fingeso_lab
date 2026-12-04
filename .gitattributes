@@ -1,0 +1,4 @@
+# Preserve reproducible fixture JSON across Windows and Unix checkouts.
+*.json text eol=lf
+*.png binary
+*.pt binary
