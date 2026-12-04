@@ -5,8 +5,8 @@ y trabajan con diccionarios simples, sin conocer SQLAlchemy.
 
 Lo usan las tres funcionalidades:
 - Cargar: crear_plano.
-- Analizar: transaccion, buscar_cubicacion, reemplazar_detecciones y marcar_fallida.
-- Resultados: buscar_cubicacion y listar_detecciones.
+- Analizar: transaccion, buscar_cubicacion, reemplazar_detecciones, marcar_fallida y armar_respuesta.
+- Resultados: buscar_cubicacion y armar_respuesta (que lee listar_detecciones).
 """
 
 from collections.abc import Iterable, Iterator
@@ -16,6 +16,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.models import CATEGORIAS, Cubicacion, Deteccion, EstadoCubicacion, Plano
+from app.services.respuesta import armar_respuesta
 
 
 class ProyectoNoEncontrado(LookupError):
@@ -150,3 +151,14 @@ class RepositorioCubicaciones:
         cubicacion.estado = EstadoCubicacion.FALLIDA
         cubicacion.motivo_error = motivo
         self._guardar()
+
+    def armar_respuesta(self, project_id: int) -> dict:
+        """Respuesta del contrato con las detecciones guardadas (P2-03).
+
+        Es lo que esperan POST /analyze y GET /results: lee la cubicación y sus
+        detecciones desde la base y delega el armado en services/respuesta.py.
+        """
+        cubicacion = self.buscar_cubicacion(project_id)
+        if cubicacion is None:
+            raise ProyectoNoEncontrado(f"No existe el proyecto {project_id}.")
+        return armar_respuesta(cubicacion, self.listar_detecciones(project_id))

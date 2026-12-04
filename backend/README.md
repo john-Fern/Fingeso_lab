@@ -46,7 +46,10 @@ TEST_DATABASE_URL=postgresql+psycopg://fiso:fiso@localhost:5432/fiso_test pytest
 | `app/models/` | Tablas `plano`, `cubicacion` y `deteccion`; estados y su nombre en la API | P2-01 |
 | `../compose.yaml` | PostgreSQL 16 en el puerto 5432 con volumen | P2-01 |
 | `tests/test_carga.py` | Particiones, límites y API de carga | P1-06 |
+| `app/detection/counter.py` | `count_components`: cantidad por categoría, siempre con las tres claves | P2-03 |
+| `app/services/respuesta.py` | `armar_respuesta`: JSON de resultados desde las detecciones guardadas | P2-03 |
 | `tests/test_repositorio.py` | Repositorio, persistencia y concurrencia (PA-11 a PA-23) | P2-01 |
+| `tests/test_respuesta.py` | Conteo y armado de la respuesta (PD-11 a PD-13, PA-24, PA-25) | P2-03 |
 
 ## Base de datos (P2-01)
 

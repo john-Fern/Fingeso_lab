@@ -49,8 +49,9 @@ Pendiente de copiar los casos del detector y de `POST /api/projects/{id}/analyze
 
 ## Funcionalidad Resultados y persistencia (Persona 2)
 
-Pruebas automáticas en `backend/tests/test_repositorio.py`. Se ejecutaron el 03-12-2026 en
-SQLite y en PostgreSQL 16 real (`TEST_DATABASE_URL`).
+Pruebas automáticas en `backend/tests/test_repositorio.py` y `test_respuesta.py`. Se ejecutaron
+el 03-12-2026 en SQLite y en PostgreSQL 16 real (`TEST_DATABASE_URL`). Los casos PD usan las
+predicciones reales del modelo guardadas en `docs/p3-02/results/`.
 
 | ID | RF original | Módulo o ruta | Elemento del LAB4 | Precondición | Entrada | Pasos | Resultado esperado | Resultado real | Estado |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -67,3 +68,8 @@ SQLite y en PostgreSQL 16 real (`TEST_DATABASE_URL`).
 | PA-21 | RF-04, RNF-04 | `transaccion`, `buscar_cubicacion` | RepositorioCubicaciones | PostgreSQL, plano creado | 2 análisis a la vez | Dos hilos reemplazan las detecciones del mismo plano | 3 filas, no 6: el segundo análisis espera al primero | 3 filas (sin el bloqueo quedan 6) | Aprobado |
 | PA-22 | RF-07 | `ESTADO_API` | Cubicacion | — | Los tres estados | Comparar con el contrato | `uploaded`, `analyzed`, `failed` | Iguales | Aprobado |
 | PA-23 | RF-01 | `POST /api/projects` | ApiRest → RepositorioCubicaciones | API con repositorio real | `plano_conocido.dxf` | Enviar multipart; leer la base | 201 y plano guardado en `PENDIENTE_ANALISIS` | 201 y fila guardada | Aprobado |
+| PD-11 | RF-06 | `count_components` | Cubicacion (cálculo de totales) | — | Lista vacía | Contar | `{luminaria: 0, enchufe: 0, interruptor: 0}` | Las tres claves en 0 | Aprobado |
+| PD-12 | RF-06 | `count_components` | Cubicacion (cálculo de totales) | — | Predicciones de `01_sencillo`; 8 luminarias solas | Contar | 2, 2 y 2; con solo luminarias, 8, 0 y 0 | Como se esperaba | Aprobado |
+| PD-13 | RF-06 | `count_components` | Cubicacion | — | Tipo `mueble` | Contar | `ValueError` | `ValueError` | Aprobado |
+| PA-24 | RF-07, RNF-04 | `armar_respuesta` | Cubicacion, contrato REST | — | Cubicación analizada con 6 símbolos; cubicación sin análisis | Armar la respuesta | Solo las claves `project_id`, `status`, `symbols`, `counts`, `total`; total 6 = suma de counts; sin símbolos, todo en 0 | Como se esperaba | Aprobado |
+| PA-25 | RF-07, RNF-04 | `RepositorioCubicaciones.armar_respuesta` | RepositorioCubicaciones | Plano con las 6 detecciones guardadas | `project_id` | Armar la respuesta desde otra sesión | Mismos tipos y coordenadas que lo guardado; total 6 | Como se esperaba | Aprobado |
