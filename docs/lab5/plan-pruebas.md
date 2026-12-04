@@ -82,3 +82,18 @@ cargar YOLO; el análisis con el modelo en vivo lo cubren las pruebas de Persona
 | PA-30 | RF-04, RF-07 | `GET /api/projects/{id}/results` | ApiRest, Cubicacion | Plano analizado con éxito | El detector falla con `PlanoIlegibleError` | Reanalizar; consultar | Análisis 422; consulta 409 con el motivo en `detail`; estado `FALLIDA` y sin detecciones viejas | Como se esperaba | Aprobado |
 | PA-31 | RF-04, RF-05 | `POST /analyze`, `GET /results` | RepositorioCubicaciones | Plano cargado | Predicciones de `01_sencillo` | Analizar dos veces; consultar | La consulta es igual al segundo análisis; 6 símbolos, sin duplicar | 6 símbolos | Aprobado |
 | PA-32 | RF-07 | `GET /api/projects/{id}/results` | Repositorio central (PostgreSQL) | Plano analizado | — | Cerrar todas las conexiones; consultar | 200 con la misma respuesta del análisis (CP-11 del informe) | Igual | Aprobado |
+
+### Pantalla 02 · Tabla de resultados y símbolos (P2-05)
+
+Pruebas manuales del 03-12-2026 en Google Chrome (automatizadas con Playwright), con la API y
+PostgreSQL reales. En el equipo de prueba no había PyTorch, así que `detect()` devolvió las
+predicciones reales guardadas del modelo para cada plano sintético; el resto del flujo es el de la demo.
+
+| ID | RF original | Módulo o ruta | Elemento del LAB4 | Precondición | Entrada | Pasos | Resultado esperado | Resultado real | Estado |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| PF-01 | RF-04, RF-06, RF-07 | `/proyectos/:id` (`PaginaAnalisis`, `TablaResultados`, `ListaSimbolos`) | Pantalla 02 | API, PostgreSQL y frontend activos | `01_sencillo.png` | Cargar; Analizar plano; recargar la página | Estado «Pendiente de análisis» y luego «Pendiente de revisión»; Luminaria 2, Enchufe 2, Interruptor 2, Total 6; 6 símbolos con ID; lo mismo tras recargar | Como se esperaba | Aprobado |
+| PF-02 | RF-06, RF-07 | `TablaResultados`, `ListaSimbolos` | Pantalla 02 | Frontend activo | `04_sin_componentes.png` | Cargar; analizar | Aviso «Sin símbolos»; las tres categorías en 0 y Total 0; lista sin símbolos | Como se esperaba | Aprobado |
+| PF-03 | RF-05 | `ListaSimbolos` | Pantalla 02, Deteccion | Plano de PF-01 analizado | `x` e `y` nulas en un símbolo (cambiadas en la base) | Recargar la página | La fila muestra «—» en X e Y | `#1 Luminaria — —` | Aprobado |
+| PF-04 | RF-04 | `PaginaAnalisis` | Pantalla 02 | Frontend activo | PNG en blanco que el detector no reconoce | Cargar; analizar; recargar | Estado «Fallida» con el motivo y la opción de reintentar; tras recargar sigue «Fallida» (409) | Como se esperaba | Aprobado |
+| PF-05 | RF-07 | `PaginaAnalisis` | Pantalla 02 | Frontend activo | `/proyectos/999` | Abrir la ruta | «El proyecto no existe.» y botón Analizar desactivado | Como se esperaba | Aprobado |
+| PF-06 | RNF-03 | `/proyectos/:id` | Pantalla 02 | Plano de PF-01 analizado | Pantalla de 375 px | Abrir la página | Sin desplazamiento horizontal de la página | Las tablas se desplazan dentro de su tarjeta, pero la página se desborda 122 px por el menú del encabezado (`Encabezado`, compartido con la Pantalla 01) | Rechazado |
