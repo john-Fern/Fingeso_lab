@@ -4,13 +4,19 @@ Los planos se generan aquí con ezdxf para no depender del script de P3-02;
 tienen el mismo contenido que acordamos para plano_conocido.dxf.
 """
 
+import os
 from pathlib import Path
 
 import ezdxf
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import create_engine
+from sqlalchemy.orm import Session
 
+from app import models as _modelos  # noqa: F401  (registra las tablas en Base.metadata)
 from app.config import Config, obtener_config
+from app.database import Base
+from app.database.repositorio import RepositorioCubicaciones
 from app.dependencies import obtener_repositorio
 from app.main import app
 
@@ -86,3 +92,72 @@ def planos(tmp_path_factory) -> dict[str, Path]:
     imagen.write_bytes(b"\x89PNG\r\n\x1a\n" + b"\x00" * 64)
 
     return {"conocido": conocido, "corrupto": corrupto, "vacio": vacio, "imagen": imagen}
+
+
+# ---------- P2: base de datos ----------
+#
+# Las pruebas del repositorio corren siempre sobre SQLite (un archivo temporal) y,
+# si se define TEST_DATABASE_URL, también sobre PostgreSQL real. Ejemplo:
+#   TEST_DATABASE_URL=postgresql+psycopg://fiso:fiso@localhost:5432/fiso_test pytest
+# Usa una base de prueba: sus tablas se borran y se vuelven a crear en cada prueba.
+
+URL_POSTGRES_PRUEBA = os.getenv("TEST_DATABASE_URL")
+
+
+@pytest.fixture(
+    params=[
+        "sqlite",
+        pytest.param(
+            "postgres",
+            marks=pytest.mark.skipif(
+                not URL_POSTGRES_PRUEBA, reason="Define TEST_DATABASE_URL para probar con PostgreSQL."
+            ),
+        ),
+    ]
+)
+def motor_bd(request, tmp_path):
+    """Motor de SQLAlchemy con las tablas recién creadas y vacías."""
+    if request.param == "sqlite":
+        motor = create_engine(f"sqlite:///{tmp_path / 'prueba.db'}")
+    else:
+        motor = create_engine(URL_POSTGRES_PRUEBA)
+    Base.metadata.drop_all(motor)
+    Base.metadata.create_all(motor)
+    yield motor
+    Base.metadata.drop_all(motor)
+    motor.dispose()
+
+
+@pytest.fixture
+def nuevo_repositorio(motor_bd):
+    """Crea repositorios con su propia sesión, como hace la API en cada petición."""
+    sesiones: list[Session] = []
+
+    def crear() -> RepositorioCubicaciones:
+        sesion = Session(motor_bd, expire_on_commit=False)
+        sesiones.append(sesion)
+        return RepositorioCubicaciones(sesion)
+
+    yield crear
+    for sesion in sesiones:
+        sesion.close()
+
+
+@pytest.fixture
+def cliente_bd(carpeta_planos, motor_bd):
+    """Cliente de la API con RepositorioCubicaciones real (una sesión por petición)."""
+    config = Config(
+        database_url="no-se-usa",
+        max_upload_mb=L_PRUEBA / (1024 * 1024),
+        upload_dir=carpeta_planos,
+        cors_origins=["http://localhost:5173"],
+    )
+
+    def repositorio_por_peticion():
+        with Session(motor_bd, expire_on_commit=False) as sesion:
+            yield RepositorioCubicaciones(sesion)
+
+    app.dependency_overrides[obtener_config] = lambda: config
+    app.dependency_overrides[obtener_repositorio] = repositorio_por_peticion
+    yield TestClient(app)
+    app.dependency_overrides.clear()

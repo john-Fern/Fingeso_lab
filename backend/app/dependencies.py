@@ -5,12 +5,16 @@ Los routers no escriben SQL: reciben el repositorio por inyección de dependenci
 """
 
 import os
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Protocol
 
 from fastapi import Depends, HTTPException
+from sqlalchemy.exc import SQLAlchemyError
 
 from app.config import Config, obtener_config
+from app.database import abrir_sesion
+from app.database.repositorio import RepositorioCubicaciones
 from app.services.servicio_planos import ServicioPlanos
 
 
@@ -22,19 +26,32 @@ class RepositorioPlanos(Protocol):
         ...
 
 
-def obtener_repositorio() -> RepositorioPlanos:
-    """Entrega el repositorio de PostgreSQL.
+def repositorio_en_memoria() -> bool:
+    """REPOSITORIO=memoria usa el repositorio temporal de la demo, sin PostgreSQL (un solo worker)."""
+    return os.getenv("REPOSITORIO", "postgres").strip().lower() == "memoria"
 
-    Pendiente de integrar con P2-01: reemplazar el cuerpo por la creación de
-    RepositorioCubicaciones (con su sesión de SQLAlchemy) cuando esté en `lab5`.
+
+def obtener_repositorio(config: Config = Depends(obtener_config)) -> Iterator[RepositorioPlanos]:
+    """Entrega RepositorioCubicaciones con una sesión de PostgreSQL por petición (P2-01).
+
+    Si la base de datos no responde, la API contesta 503 antes de hacer cualquier cambio.
     """
-    if os.getenv("LAB5_LOCAL_ML") == "1":
+    if repositorio_en_memoria():
         from app.local_demo import repositorio_demo
-        return repositorio_demo()
-    raise HTTPException(
-        status_code=503,
-        detail="La persistencia aún no está disponible: falta integrar el repositorio (P2-01).",
-    )
+        yield repositorio_demo()
+        return
+    try:
+        sesion = abrir_sesion(config.database_url)
+    except SQLAlchemyError as error:
+        raise HTTPException(
+            status_code=503,
+            detail="No se pudo conectar con la base de datos. "
+            "Revisa que PostgreSQL esté en ejecución (docker compose up -d db).",
+        ) from error
+    try:
+        yield RepositorioCubicaciones(sesion)
+    finally:
+        sesion.close()
 
 
 def obtener_servicio_planos(config: Config = Depends(obtener_config)) -> ServicioPlanos:

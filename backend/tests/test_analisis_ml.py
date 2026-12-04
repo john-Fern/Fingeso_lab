@@ -144,8 +144,15 @@ def test_missing_weights_is_server_error_not_invalid_upload(demo, monkeypatch, t
 
 
 def test_demo_is_opt_in(monkeypatch):
+    """P2-01: sin REPOSITORIO=memoria se usa PostgreSQL; si no responde, 503 (nunca la memoria de la demo)."""
     monkeypatch.delenv("LAB5_LOCAL_ML", raising=False)
-    app = crear_app()
-    with TestClient(app) as client:
-        assert client.get("/api/projects/1/results").status_code == 404
-        assert client.post("/api/projects/1/analyze").status_code == 503
+    monkeypatch.delenv("REPOSITORIO", raising=False)
+    monkeypatch.setenv("DATABASE_URL", "postgresql+psycopg://fiso:fiso@127.0.0.1:1/fiso")
+    obtener_config.cache_clear()
+    try:
+        app = crear_app()
+        with TestClient(app) as client:
+            assert client.get("/api/projects/1/results").status_code == 404
+            assert client.post("/api/projects/1/analyze").status_code == 503
+    finally:
+        obtener_config.cache_clear()
