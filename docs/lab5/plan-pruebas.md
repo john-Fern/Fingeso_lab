@@ -49,9 +49,11 @@ Pendiente de copiar los casos del detector y de `POST /api/projects/{id}/analyze
 
 ## Funcionalidad Resultados y persistencia (Persona 2)
 
-Pruebas automáticas en `backend/tests/test_repositorio.py` y `test_respuesta.py`. Se ejecutaron
-el 03-12-2026 en SQLite y en PostgreSQL 16 real (`TEST_DATABASE_URL`). Los casos PD usan las
-predicciones reales del modelo guardadas en `docs/p3-02/results/`.
+Pruebas automáticas en `backend/tests/test_repositorio.py`, `test_respuesta.py` y
+`test_resultados.py`. Se ejecutaron
+el 03-12-2026 en SQLite y en PostgreSQL 16 real (`TEST_DATABASE_URL`). Los casos PD y PA-26 a
+PA-32 usan las predicciones reales del modelo guardadas en `docs/p3-02/results/` en lugar de
+cargar YOLO; el análisis con el modelo en vivo lo cubren las pruebas de Persona 3.
 
 | ID | RF original | Módulo o ruta | Elemento del LAB4 | Precondición | Entrada | Pasos | Resultado esperado | Resultado real | Estado |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -73,3 +75,10 @@ predicciones reales del modelo guardadas en `docs/p3-02/results/`.
 | PD-13 | RF-06 | `count_components` | Cubicacion | — | Tipo `mueble` | Contar | `ValueError` | `ValueError` | Aprobado |
 | PA-24 | RF-07, RNF-04 | `armar_respuesta` | Cubicacion, contrato REST | — | Cubicación analizada con 6 símbolos; cubicación sin análisis | Armar la respuesta | Solo las claves `project_id`, `status`, `symbols`, `counts`, `total`; total 6 = suma de counts; sin símbolos, todo en 0 | Como se esperaba | Aprobado |
 | PA-25 | RF-07, RNF-04 | `RepositorioCubicaciones.armar_respuesta` | RepositorioCubicaciones | Plano con las 6 detecciones guardadas | `project_id` | Armar la respuesta desde otra sesión | Mismos tipos y coordenadas que lo guardado; total 6 | Como se esperaba | Aprobado |
+| PA-26 | RF-07 | `GET /api/projects/{id}/results` | ApiRest → RepositorioCubicaciones | API con repositorio real | `id` 999 | Consultar | 404 `{"detail": "El proyecto no existe."}` | 404 con ese `detail` | Aprobado |
+| PA-27 | RF-07 | `GET /api/projects/{id}/results` | ApiRest | Plano cargado sin analizar | `plano_conocido.dxf` | Cargar; consultar | 409; `detail` indica que falta analizar | 409 "El plano aún no se ha analizado…" | Aprobado |
+| PA-28 | RF-04 a RF-07, RNF-04 | `POST /analyze`, `GET /results` | ApiRest, RepositorioCubicaciones | Plano cargado | Predicciones de `01_sencillo` | Analizar; consultar | 200 y la consulta es idéntica al análisis: 2, 2 y 2; total 6; 6 IDs distintos | Idénticas | Aprobado |
+| PA-29 | RF-06, RF-07 | `GET /api/projects/{id}/results` | ApiRest | Plano cargado | Predicciones de `04_sin_componentes` (vacías) | Analizar; consultar | 200, `symbols: []`, cantidades en 0 y `total: 0` | Como se esperaba | Aprobado |
+| PA-30 | RF-04, RF-07 | `GET /api/projects/{id}/results` | ApiRest, Cubicacion | Plano analizado con éxito | El detector falla con `PlanoIlegibleError` | Reanalizar; consultar | Análisis 422; consulta 409 con el motivo en `detail`; estado `FALLIDA` y sin detecciones viejas | Como se esperaba | Aprobado |
+| PA-31 | RF-04, RF-05 | `POST /analyze`, `GET /results` | RepositorioCubicaciones | Plano cargado | Predicciones de `01_sencillo` | Analizar dos veces; consultar | La consulta es igual al segundo análisis; 6 símbolos, sin duplicar | 6 símbolos | Aprobado |
+| PA-32 | RF-07 | `GET /api/projects/{id}/results` | Repositorio central (PostgreSQL) | Plano analizado | — | Cerrar todas las conexiones; consultar | 200 con la misma respuesta del análisis (CP-11 del informe) | Igual | Aprobado |

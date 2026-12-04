@@ -50,6 +50,7 @@ TEST_DATABASE_URL=postgresql+psycopg://fiso:fiso@localhost:5432/fiso_test pytest
 | `app/services/respuesta.py` | `armar_respuesta`: JSON de resultados desde las detecciones guardadas | P2-03 |
 | `tests/test_repositorio.py` | Repositorio, persistencia y concurrencia (PA-11 a PA-23) | P2-01 |
 | `tests/test_respuesta.py` | Conteo y armado de la respuesta (PD-11 a PD-13, PA-24, PA-25) | P2-03 |
+| `tests/test_resultados.py` | `GET /results`: 404, 409 y 200, flujo completo con PostgreSQL (PA-26 a PA-32) | P2-04 |
 
 ## Base de datos (P2-01)
 
@@ -66,6 +67,13 @@ Estados de la cubicación y su nombre en la API: `PENDIENTE_ANALISIS` → `uploa
 y `listar_detecciones` (más `transaccion` y `marcar_fallida` para el análisis). Dentro de
 `transaccion()`, `buscar_cubicacion` bloquea la fila (`SELECT ... FOR UPDATE`): dos análisis
 del mismo plano se atienden uno después del otro y no duplican detecciones.
+
+`GET /api/projects/{id}/results` responde 404 si el proyecto no existe, 409 si aún no se
+analiza o si el último análisis falló (con el motivo en `detail`) y 200 con la misma
+respuesta de `POST /analyze` en los demás casos.
+
+La demo con el modelo (`tools/run_local_backend.ps1`, `LAB5_LOCAL_ML=1`) ahora guarda en
+PostgreSQL: levanta antes `docker compose up -d db`.
 
 Para probar sin base de datos, `REPOSITORIO=memoria` usa el repositorio temporal de la demo
 (los datos se pierden al reiniciar y requiere un solo worker).
