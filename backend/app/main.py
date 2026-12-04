@@ -5,7 +5,6 @@ funcionalidad del LAB5: carga (Persona 1), análisis (Persona 3) y resultados (P
 """
 
 import logging
-import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -55,9 +54,6 @@ def crear_app() -> FastAPI:
     app.include_router(carga.router)
     app.include_router(analisis.router)
     app.include_router(resultados.router)
-    if os.getenv("LAB5_LOCAL_ML") == "1":
-        from app.local_demo import router as demo_router
-        app.include_router(demo_router)
 
     @app.get("/api/health", tags=["salud"])
     def health() -> dict[str, str]:

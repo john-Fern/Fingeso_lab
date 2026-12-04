@@ -1,8 +1,51 @@
 .analisis { gap: 16px; }
+.analisis__cabecera { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .analisis__acciones { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-.analisis__resultados { display: grid; gap: 20px; }
+.analisis__resultados { display: grid; gap: 16px; }
+.analisis__paneles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+/* Las tablas se desplazan dentro de su tarjeta en pantallas angostas, no la página. */
+.analisis__panel { padding: 16px; overflow-x: auto; min-width: 0; }
+.analisis__aviso { color: var(--color-texto-suave); font-size: 0.9rem; }
+
 .analisis table { border-collapse: collapse; width: 100%; text-align: left; }
 .analisis caption { text-align: left; font-weight: 600; padding-bottom: 10px; }
-.analisis th, .analisis td { padding: 10px; border-bottom: 1px solid var(--color-borde); }
-.analisis__lista { max-height: 320px; overflow: auto; margin-top: 12px; }
-.analisis summary { cursor: pointer; }
+.analisis th, .analisis td { padding: 10px; border-bottom: 1px solid var(--color-borde); white-space: nowrap; }
+.analisis thead th { color: var(--color-texto-suave); font-size: 0.85rem; font-weight: 600; }
+.analisis tfoot th, .analisis tfoot td { font-weight: 700; border-bottom: none; }
+.analisis .numero { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Estado con el vocabulario del wireframe. */
+.estado {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: var(--color-primario-suave);
+  color: var(--color-primario);
+}
+.estado--analyzed { background: var(--color-aviso-suave); color: var(--color-aviso); }
+.estado--failed { background: var(--color-peligro-suave); color: var(--color-peligro); }
+
+/* Letra de la categoría con su color (uniformidad: L, E, I iguales en tabla y lista). */
+.categoria { display: inline-flex; align-items: center; gap: 8px; }
+.categoria__letra {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--color-categoria);
+  background: color-mix(in srgb, var(--color-categoria) 20%, #fff);
+  color: var(--color-texto);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.lista-simbolos { max-height: 360px; overflow: auto; }
+.lista-simbolos__vacia { color: var(--color-texto-suave); }

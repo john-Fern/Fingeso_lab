@@ -49,8 +49,11 @@ Pendiente de copiar los casos del detector y de `POST /api/projects/{id}/analyze
 
 ## Funcionalidad Resultados y persistencia (Persona 2)
 
-Pruebas automáticas en `backend/tests/test_repositorio.py`. Se ejecutaron el 03-12-2026 en
-SQLite y en PostgreSQL 16 real (`TEST_DATABASE_URL`).
+Pruebas automáticas en `backend/tests/test_repositorio.py`, `test_respuesta.py` y
+`test_resultados.py`. Se ejecutaron
+el 03-12-2026 en SQLite y en PostgreSQL 16 real (`TEST_DATABASE_URL`). Los casos PD y PA-26 a
+PA-32 usan las predicciones reales del modelo guardadas en `docs/p3-02/results/` en lugar de
+cargar YOLO; el análisis con el modelo en vivo lo cubren las pruebas de Persona 3.
 
 | ID | RF original | Módulo o ruta | Elemento del LAB4 | Precondición | Entrada | Pasos | Resultado esperado | Resultado real | Estado |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -67,3 +70,30 @@ SQLite y en PostgreSQL 16 real (`TEST_DATABASE_URL`).
 | PA-21 | RF-04, RNF-04 | `transaccion`, `buscar_cubicacion` | RepositorioCubicaciones | PostgreSQL, plano creado | 2 análisis a la vez | Dos hilos reemplazan las detecciones del mismo plano | 3 filas, no 6: el segundo análisis espera al primero | 3 filas (sin el bloqueo quedan 6) | Aprobado |
 | PA-22 | RF-07 | `ESTADO_API` | Cubicacion | — | Los tres estados | Comparar con el contrato | `uploaded`, `analyzed`, `failed` | Iguales | Aprobado |
 | PA-23 | RF-01 | `POST /api/projects` | ApiRest → RepositorioCubicaciones | API con repositorio real | `plano_conocido.dxf` | Enviar multipart; leer la base | 201 y plano guardado en `PENDIENTE_ANALISIS` | 201 y fila guardada | Aprobado |
+| PD-11 | RF-06 | `count_components` | Cubicacion (cálculo de totales) | — | Lista vacía | Contar | `{luminaria: 0, enchufe: 0, interruptor: 0}` | Las tres claves en 0 | Aprobado |
+| PD-12 | RF-06 | `count_components` | Cubicacion (cálculo de totales) | — | Predicciones de `01_sencillo`; 8 luminarias solas | Contar | 2, 2 y 2; con solo luminarias, 8, 0 y 0 | Como se esperaba | Aprobado |
+| PD-13 | RF-06 | `count_components` | Cubicacion | — | Tipo `mueble` | Contar | `ValueError` | `ValueError` | Aprobado |
+| PA-24 | RF-07, RNF-04 | `armar_respuesta` | Cubicacion, contrato REST | — | Cubicación analizada con 6 símbolos; cubicación sin análisis | Armar la respuesta | Solo las claves `project_id`, `status`, `symbols`, `counts`, `total`; total 6 = suma de counts; sin símbolos, todo en 0 | Como se esperaba | Aprobado |
+| PA-25 | RF-07, RNF-04 | `RepositorioCubicaciones.armar_respuesta` | RepositorioCubicaciones | Plano con las 6 detecciones guardadas | `project_id` | Armar la respuesta desde otra sesión | Mismos tipos y coordenadas que lo guardado; total 6 | Como se esperaba | Aprobado |
+| PA-26 | RF-07 | `GET /api/projects/{id}/results` | ApiRest → RepositorioCubicaciones | API con repositorio real | `id` 999 | Consultar | 404 `{"detail": "El proyecto no existe."}` | 404 con ese `detail` | Aprobado |
+| PA-27 | RF-07 | `GET /api/projects/{id}/results` | ApiRest | Plano cargado sin analizar | `plano_conocido.dxf` | Cargar; consultar | 409; `detail` indica que falta analizar | 409 "El plano aún no se ha analizado…" | Aprobado |
+| PA-28 | RF-04 a RF-07, RNF-04 | `POST /analyze`, `GET /results` | ApiRest, RepositorioCubicaciones | Plano cargado | Predicciones de `01_sencillo` | Analizar; consultar | 200 y la consulta es idéntica al análisis: 2, 2 y 2; total 6; 6 IDs distintos | Idénticas | Aprobado |
+| PA-29 | RF-06, RF-07 | `GET /api/projects/{id}/results` | ApiRest | Plano cargado | Predicciones de `04_sin_componentes` (vacías) | Analizar; consultar | 200, `symbols: []`, cantidades en 0 y `total: 0` | Como se esperaba | Aprobado |
+| PA-30 | RF-04, RF-07 | `GET /api/projects/{id}/results` | ApiRest, Cubicacion | Plano analizado con éxito | El detector falla con `PlanoIlegibleError` | Reanalizar; consultar | Análisis 422; consulta 409 con el motivo en `detail`; estado `FALLIDA` y sin detecciones viejas | Como se esperaba | Aprobado |
+| PA-31 | RF-04, RF-05 | `POST /analyze`, `GET /results` | RepositorioCubicaciones | Plano cargado | Predicciones de `01_sencillo` | Analizar dos veces; consultar | La consulta es igual al segundo análisis; 6 símbolos, sin duplicar | 6 símbolos | Aprobado |
+| PA-32 | RF-07 | `GET /api/projects/{id}/results` | Repositorio central (PostgreSQL) | Plano analizado | — | Cerrar todas las conexiones; consultar | 200 con la misma respuesta del análisis (CP-11 del informe) | Igual | Aprobado |
+
+### Pantalla 02 · Tabla de resultados y símbolos (P2-05)
+
+Pruebas manuales del 03-12-2026 en Google Chrome (automatizadas con Playwright), con la API y
+PostgreSQL reales. En el equipo de prueba no había PyTorch, así que `detect()` devolvió las
+predicciones reales guardadas del modelo para cada plano sintético; el resto del flujo es el de la demo.
+
+| ID | RF original | Módulo o ruta | Elemento del LAB4 | Precondición | Entrada | Pasos | Resultado esperado | Resultado real | Estado |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| PF-01 | RF-04, RF-06, RF-07 | `/proyectos/:id` (`PaginaAnalisis`, `TablaResultados`, `ListaSimbolos`) | Pantalla 02 | API, PostgreSQL y frontend activos | `01_sencillo.png` | Cargar; Analizar plano; recargar la página | Estado «Pendiente de análisis» y luego «Pendiente de revisión»; Luminaria 2, Enchufe 2, Interruptor 2, Total 6; 6 símbolos con ID; lo mismo tras recargar | Como se esperaba | Aprobado |
+| PF-02 | RF-06, RF-07 | `TablaResultados`, `ListaSimbolos` | Pantalla 02 | Frontend activo | `04_sin_componentes.png` | Cargar; analizar | Aviso «Sin símbolos»; las tres categorías en 0 y Total 0; lista sin símbolos | Como se esperaba | Aprobado |
+| PF-03 | RF-05 | `ListaSimbolos` | Pantalla 02, Deteccion | Plano de PF-01 analizado | `x` e `y` nulas en un símbolo (cambiadas en la base) | Recargar la página | La fila muestra «—» en X e Y | `#1 Luminaria — —` | Aprobado |
+| PF-04 | RF-04 | `PaginaAnalisis` | Pantalla 02 | Frontend activo | PNG en blanco que el detector no reconoce | Cargar; analizar; recargar | Estado «Fallida» con el motivo y la opción de reintentar; tras recargar sigue «Fallida» (409) | Como se esperaba | Aprobado |
+| PF-05 | RF-07 | `PaginaAnalisis` | Pantalla 02 | Frontend activo | `/proyectos/999` | Abrir la ruta | «El proyecto no existe.» y botón Analizar desactivado | Como se esperaba | Aprobado |
+| PF-06 | RNF-03 | `/proyectos/:id` | Pantalla 02 | Plano de PF-01 analizado | Pantalla de 375 px | Abrir la página | Sin desplazamiento horizontal de la página | Las tablas se desplazan dentro de su tarjeta, pero la página se desborda 122 px por el menú del encabezado (`Encabezado`, compartido con la Pantalla 01) | Rechazado |

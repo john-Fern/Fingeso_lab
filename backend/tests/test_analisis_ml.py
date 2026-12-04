@@ -50,8 +50,8 @@ def test_cpu_matches_saved_predictions_and_contract(demo, case):
     created = upload(client, case + ".png")
     assert created.status_code == 201
     project_id = created.json()["project_id"]
-    initial = client.get(f"/api/projects/{project_id}/results").json()
-    assert initial["status"] == "uploaded" and initial["total"] == 0
+    # P2-04: antes de analizar no hay resultados que consultar (409).
+    assert client.get(f"/api/projects/{project_id}/results").status_code == 409
     response = client.post(f"/api/projects/{project_id}/analyze")
     assert response.status_code == 200
     result = response.json()
@@ -132,7 +132,9 @@ def test_corrupt_after_upload_marks_failed_and_clears_stale_result(demo):
     assert result.status_code == 422
     stored = repo.buscar_cubicacion(project_id)
     assert stored["estado"] == "FALLIDA" and stored["motivo"]
-    assert client.get(f"/api/projects/{project_id}/results").json()["symbols"] == []
+    # P2-04: tras un análisis fallido, la consulta responde 409 con el motivo, sin resultados viejos.
+    fallido = client.get(f"/api/projects/{project_id}/results")
+    assert fallido.status_code == 409 and stored["motivo"] in fallido.json()["detail"]
 
 
 def test_missing_weights_is_server_error_not_invalid_upload(demo, monkeypatch, tmp_path):
@@ -152,7 +154,7 @@ def test_demo_is_opt_in(monkeypatch):
     try:
         app = crear_app()
         with TestClient(app) as client:
-            assert client.get("/api/projects/1/results").status_code == 404
+            assert client.get("/api/projects/1/results").status_code == 503
             assert client.post("/api/projects/1/analyze").status_code == 503
     finally:
         obtener_config.cache_clear()

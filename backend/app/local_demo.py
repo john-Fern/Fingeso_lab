@@ -1,13 +1,14 @@
-"""Adaptadores SOLO para la integración local: memoria y consulta de resultados.
+"""Repositorio en memoria SOLO para probar sin PostgreSQL (REPOSITORIO=memoria).
 
-No sustituyen P2-01/P2-03/P2-04. Se activan con LAB5_LOCAL_ML=1.
+El repositorio definitivo es RepositorioCubicaciones (P2-01) y la consulta de
+resultados es GET /results de routers/resultados.py (P2-04). Este adaptador se
+conserva para las pruebas del análisis y para una demo sin base de datos.
 Los símbolos siempre provienen del detector real, nunca de datos de ejemplo.
 """
 from copy import deepcopy
 from functools import lru_cache
 from threading import RLock
 
-from fastapi import APIRouter, HTTPException
 from p3_detector_ml.classifier import CATEGORIES
 
 
@@ -76,14 +77,3 @@ class RepositorioMemoria:
 def repositorio_demo():
     return RepositorioMemoria()
 
-
-router = APIRouter(prefix="/api/projects", tags=["demo-local"])
-
-
-@router.get("/{project_id}/results")
-def resultados_demo(project_id: int):
-    repo = repositorio_demo()
-    with repo.transaccion():
-        if repo.buscar_cubicacion(project_id) is None:
-            raise HTTPException(404, "El proyecto no existe.")
-        return repo.armar_respuesta(project_id)
