@@ -1,12 +1,21 @@
-.analisis { gap: 16px; }
-.analisis__cabecera { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.analisis__acciones { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-.analisis__resultados { display: grid; gap: 16px; }
-.analisis__paneles {
+.contenido:has(.analisis) { max-width: 1480px; padding-top: 22px; }
+.analisis { gap: 14px; }
+.analisis__cabecera, .analisis__acciones { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.analisis__acciones { margin-left: auto; gap: 18px; font-size: 14px; }
+.analisis__columnas {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  grid-template-columns: minmax(0, 1fr) clamp(375px, 32vw, 420px);
   gap: 16px;
   align-items: start;
+}
+.analisis__resultados { display: grid; gap: 12px; min-width: 0; font-size: 14px; }
+.analisis__resultados caption { font-size: 16px; }
+.lista-simbolos caption small { display: block; color: var(--color-texto-suave); font-weight: 400; margin-top: 4px; }
+.localizar { background: transparent; padding: 4px; border: none; cursor: pointer; color: var(--color-primario); font: inherit; font-weight: 600; text-decoration: underline; }
+.lista-simbolos tr.fila-activa { background: var(--color-primario-suave); }
+@media (max-width: 950px) {
+  .analisis__columnas { grid-template-columns: minmax(0, 1fr); }
+  .analisis__acciones { margin-left: 0; }
 }
 /* Las tablas se desplazan dentro de su tarjeta en pantallas angostas, no la página. */
 .analisis__panel { padding: 16px; overflow-x: auto; min-width: 0; }
@@ -14,7 +23,7 @@
 
 .analisis table { border-collapse: collapse; width: 100%; text-align: left; }
 .analisis caption { text-align: left; font-weight: 600; padding-bottom: 10px; }
-.analisis th, .analisis td { padding: 10px; border-bottom: 1px solid var(--color-borde); white-space: nowrap; }
+.analisis th, .analisis td { padding: 7px 5px; border-bottom: 1px solid var(--color-borde); white-space: nowrap; }
 .analisis thead th { color: var(--color-texto-suave); font-size: 0.85rem; font-weight: 600; }
 .analisis tfoot th, .analisis tfoot td { font-weight: 700; border-bottom: none; }
 .analisis .numero { text-align: right; font-variant-numeric: tabular-nums; }

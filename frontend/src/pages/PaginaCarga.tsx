@@ -1,4 +1,4 @@
-import { useRef, useState, type ChangeEvent, type DragEvent, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent, type DragEvent, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Boton, Mensaje } from '../components/comunes';
 import { MAX_UPLOAD_MB } from '../constants/archivo';
@@ -27,6 +27,17 @@ export function PaginaCarga() {
   const [errorGeneral, setErrorGeneral] = useState<string | null>(null);
 
   const aviso = archivo ? revisarArchivo(archivo) : null;
+
+  const [previa, setPrevia] = useState<string | null>(null);
+  useEffect(() => {
+    if (!archivo || aviso) {
+      setPrevia(null);
+      return;
+    }
+    const url = URL.createObjectURL(archivo);
+    setPrevia(url);
+    return () => URL.revokeObjectURL(url);
+  }, [archivo, aviso]);
 
   function elegirArchivo(nuevo: File | undefined) {
     if (!nuevo) return;
@@ -198,6 +209,8 @@ export function PaginaCarga() {
 
           <aside className="tarjeta carga__lateral">
             <h2 className="carga__subtitulo">Antes de subir</h2>
+            {previa && <img className="carga__previa" src={previa} alt="Vista previa del plano seleccionado"
+              onError={() => setPrevia(null)} />}
             <ul className="carga__reglas">
               <li>Formato: planta PNG o JPG/JPEG, sin leyendas ni tablas.</li>
               <li>Tamaño máximo: {MAX_UPLOAD_MB} MiB.</li>

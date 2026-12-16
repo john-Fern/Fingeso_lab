@@ -1,7 +1,7 @@
 /**
  * Conector REST con la API (LAB4: Frontend → ApiRest, JSON sobre HTTP).
  *
- * Las páginas no llaman a fetch directamente: usan estas tres funciones.
+ * Las páginas no llaman a fetch directamente: usan este cliente.
  * Hay dos implementaciones del mismo contrato `ClienteApi` (como el patrón
  * Strategy del Detector en el backend): la real por HTTP y una simulada que
  * devuelve el JSON de ejemplo. Se elige con VITE_USE_MOCK.
@@ -105,6 +105,7 @@ const clienteSimulado: ClienteApi = {
 
 const cliente: ClienteApi = USE_MOCK ? clienteSimulado : clienteHttp;
 
+export const urlImagen = (id: number) => `${API_URL}/api/projects/${id}/image`;
 export const crearProyecto = (nombre: string, archivo: File) => cliente.crearProyecto(nombre, archivo);
 export const analizar = (id: number) => cliente.analizar(id);
 export const obtenerResultados = (id: number) => cliente.obtenerResultados(id);

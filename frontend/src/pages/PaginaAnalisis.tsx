@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Boton, Mensaje } from '../components/comunes';
+import { VisorPlano } from '../components/VisorPlano';
 import { ListaSimbolos } from '../components/ListaSimbolos';
 import { TablaResultados } from '../components/TablaResultados';
 import { ETIQUETA_ANALIZANDO, ETIQUETA_ESTADO } from '../constants/estados';
-import { analizar, esErrorApi, obtenerResultados } from '../services/api';
-import type { ErrorApi, EstadoProyecto, ResultadoAnalisis } from '../types';
+import { analizar, esErrorApi, obtenerResultados, USE_MOCK } from '../services/api';
+import type { ErrorApi, EstadoProyecto, ResultadoAnalisis, Simbolo } from '../types';
 import './PaginaAnalisis.css';
 
 /**
@@ -16,7 +17,7 @@ import './PaginaAnalisis.css';
 export function PaginaAnalisis() {
   const { id } = useParams();
   const projectId = Number(id);
-  if (!Number.isSafeInteger(projectId) || projectId <= 0) {
+  if (!Number.isSafeInteger(projectId) || projectId <= 0 || projectId > 2_147_483_647) {
     return <Mensaje tipo="error" titulo="Proyecto inválido"><Link to="/cargar">Cargar otro plano</Link></Mensaje>;
   }
   return <AnalisisProyecto key={projectId} projectId={projectId} />;
@@ -38,6 +39,8 @@ function AnalisisProyecto({ projectId }: { projectId: number }) {
   const [analizando, setAnalizando] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [noExiste, setNoExiste] = useState(false);
+  const [disponible, setDisponible] = useState(false);
+  const [seleccion, setSeleccion] = useState<Simbolo | null>(null);
   const peticionActiva = useRef(false);
 
   useEffect(() => {
@@ -69,6 +72,7 @@ function AnalisisProyecto({ projectId }: { projectId: number }) {
     setAnalizando(true);
     setError(null);
     setMotivoFallo(null);
+    setSeleccion(null);
     setResultado(null);
     try {
       const data = await analizar(projectId);
@@ -99,19 +103,18 @@ function AnalisisProyecto({ projectId }: { projectId: number }) {
         {etiquetaEstado && (
           <span className={`estado estado--${claseEstado}`} aria-live="polite">{etiquetaEstado}</span>
         )}
-      </div>
-      <p className="pagina__bajada">Analiza el plano y revisa las cantidades detectadas.</p>
-      <div className="analisis__acciones">
-        <Boton onClick={alAnalizar} disabled={cargando || noExiste}
-          cargando={analizando} textoCargando="Analizando plano…">
-          {resultado?.status === 'analyzed' ? 'Volver a analizar' : 'Analizar plano'}
-        </Boton>
-        <Link to="/cargar">Cargar otro plano</Link>
+        <div className="analisis__acciones">
+          <Boton onClick={alAnalizar} disabled={cargando || noExiste || (!USE_MOCK && !disponible)}
+            cargando={analizando} textoCargando="Analizando plano…">
+            {resultado?.status === 'analyzed' ? 'Volver a analizar' : 'Analizar plano'}
+          </Boton>
+          <Link to="/cargar">Cargar otro plano</Link>
+        </div>
       </div>
       {cargando && <Mensaje>Consultando proyecto…</Mensaje>}
       {analizando && <Mensaje>El análisis está en curso. Espera a que termine.</Mensaje>}
       {error && <Mensaje tipo="error" titulo="No se pudo completar la operación">{error}</Mensaje>}
-      {!analizando && estado === 'uploaded' && (
+      {!analizando && (USE_MOCK || disponible) && estado === 'uploaded' && (
         <Mensaje>Plano cargado. Presiona Analizar para detectar sus componentes.</Mensaje>
       )}
       {!analizando && estado === 'failed' && (
@@ -119,26 +122,33 @@ function AnalisisProyecto({ projectId }: { projectId: number }) {
           {motivoFallo ?? 'El último análisis falló.'} Puedes reintentar o cargar otro plano.
         </Mensaje>
       )}
-      {resultado?.status === 'analyzed' && (
-        <div className="analisis__resultados">
-          {resultado.total === 0 && (
-            <Mensaje tipo="vacio" titulo="Sin símbolos">
-              No se detectaron componentes eléctricos. Las cantidades quedan en 0.
-            </Mensaje>
-          )}
-          <div className="analisis__paneles">
+      <div className={resultado && !USE_MOCK ? 'analisis__columnas' : ''}>
+        {!USE_MOCK && !noExiste && estado && (
+          <VisorPlano projectId={projectId} simbolos={resultado?.symbols ?? []}
+            seleccionado={seleccion} alCambiarDisponibilidad={setDisponible} />
+        )}
+        {resultado?.status === 'analyzed' && (
+          <aside className="analisis__resultados" aria-label="Resultados del análisis">
+            {resultado.total === 0 && (
+              <Mensaje tipo="vacio" titulo="Sin símbolos">
+                No se detectaron componentes eléctricos. Las cantidades quedan en 0.
+              </Mensaje>
+            )}
             <div className="tarjeta analisis__panel">
               <TablaResultados resultado={resultado} />
             </div>
-            <div className="tarjeta analisis__panel">
-              <ListaSimbolos simbolos={resultado.symbols} />
-            </div>
-          </div>
-          <p className="analisis__aviso">
-            Revisa el resultado antes de utilizarlo: algunos símbolos pueden quedar sin detectar.
-          </p>
-        </div>
-      )}
+            {resultado.total > 0 && (
+              <div className="tarjeta analisis__panel">
+                <ListaSimbolos simbolos={resultado.symbols} seleccionado={seleccion?.id}
+                  localizar={disponible ? simbolo => setSeleccion({ ...simbolo }) : undefined} />
+              </div>
+            )}
+            <p className="analisis__aviso">
+              Revisa las cantidades. El modelo puede omitir o confundir símbolos.
+            </p>
+          </aside>
+        )}
+      </div>
     </section>
   );
 }

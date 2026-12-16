@@ -1,0 +1,31 @@
+.tarjeta.visor { padding: 0; min-width: 0; overflow: hidden; }
+.visor__barra, .visor__pie, .visor__zoom { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.visor__barra, .visor__pie { padding: 12px 16px; justify-content: space-between; }
+.visor__barra h2 { font-size: 1rem; }
+.visor__barra small { color: var(--color-texto-tenue); font-weight: 400; margin-left: 8px; }
+.visor__zoom .boton { min-width: 34px; min-height: 34px; padding: 5px 10px; }
+.visor__zoom output { min-width: 3ch; text-align: center; font-size: 14px; font-weight: 600; }
+.visor__area {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  height: clamp(400px, 61vh, 800px);
+  background: #edf0f5;
+  border-block: 1px solid var(--color-borde);
+  outline-offset: -3px;
+  user-select: none;
+}
+.visor__area[data-ampliado="true"] { cursor: grab; touch-action: none; }
+.visor__area[data-ampliado="true"]:active { cursor: grabbing; }
+.visor__plano { position: absolute; background: white; box-shadow: 0 2px 8px #1118271a; pointer-events: none; }
+.visor__plano img, .visor__plano svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.visor__plano img { image-orientation: none; }
+.visor__plano svg { overflow: visible; }
+.visor__pie { justify-content: flex-start; gap: 10px 18px; font-size: 13px; color: var(--color-texto-suave); }
+.visor__pie label { margin-left: auto; display: flex; align-items: center; gap: 4px; cursor: pointer; }
+.visor__pie input { width: 16px; height: 16px; accent-color: var(--color-primario); }
+@media (max-width: 600px) {
+  .visor__area { height: 45vh; }
+  .visor__pie { gap: 10px; }
+}
