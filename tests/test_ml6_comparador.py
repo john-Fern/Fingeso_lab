@@ -5,14 +5,14 @@ from unittest import TestCase
 from unittest.mock import patch
 import hashlib
 
-from tools.ml6.compare import Engine, PRESETS, pairing
-from tools.ml6.inference import GEOMETRIES, MODELS, THRESHOLDS
+from tools.ml6.compare import AVAILABLE, Engine, PRESETS, pairing
+from tools.ml6.inference import GEOMETRIES, THRESHOLDS
 
 
 class ComparisonTests(TestCase):
     def test_perfiles_disponibles(self):
         for model, geometry, cuts in PRESETS.values():
-            self.assertIn(model, MODELS)
+            self.assertIn(model, AVAILABLE)
             self.assertIn(geometry, GEOMETRIES)
             self.assertTrue(all(cut in THRESHOLDS for cut in cuts))
 

@@ -10,7 +10,7 @@ from tkinter import filedialog, ttk
 
 from PIL import Image, ImageTk
 from tools.ml6.evaluate import REFERENCE, ROOT, locate, match, verify
-from tools.ml6.inference import (CATEGORIES, DEFAULT, FOLDER, GEOMETRIES, MODELS, MODES,
+from tools.ml6.inference import (CATEGORIES, CONTEXT_WEIGHTS, DEFAULT, FOLDER, GEOMETRIES, MODELS, MODES,
                                  model_for, proposals, read_image, select)
 from tools.ml6.sweep import VALIDATION
 
@@ -22,6 +22,10 @@ PRESETS = {
     "Por categoría": ("last","segmento_768",(.60,.50,.35)),
     "Mayor F1 micro": ("last","escala_067",(.60,.35,.35)),
 }
+AVAILABLE = MODELS | {k:v for k,v in CONTEXT_WEIGHTS.items() if v[0].is_file()}
+for name in sorted(CONTEXT_WEIGHTS):
+    if name in AVAILABLE:
+        PRESETS["Contexto "+name[-1]] = (name, "original", DEFAULT)
 GEOMS = dict(zip(("Original · 640 / 128", "Escala 67 %", "Escala 125 %", "512 / 128",
                   "768 / 128","640 / 0","640 / 256"), GEOMETRIES))
 FILTERS = dict(zip(("Región + NMS","Solo NMS","Solo región","Sin filtro global"), MODES))
@@ -47,6 +51,12 @@ def catalog():
         files[p.stem] = p
         ref = json.loads(p.with_suffix(".json").read_text(encoding="utf8"))
         truth[ref["image_sha256"]] = ref["symbols"]
+    private = ROOT/".runtime/contexto/desarrollo"
+    if (private/"casos.json").exists():
+        from tools.ml6.context_eval import extra
+        for row in extra():
+            files[row["name"]] = private/row["file"]
+            truth[row["sha256"]] = row["objects"]
     return files, truth, blocked
 
 
@@ -112,7 +122,7 @@ class Viewer:
             return item
 
         self.profile = combo("Configuración rápida", PRESETS, self.preset)
-        self.model = combo("Pesos", MODELS, self.changed)
+        self.model = combo("Pesos", AVAILABLE, self.changed)
         self.geometry = combo("Segmento / solape en px", GEOMS, self.changed)
         self.mode = combo("Duplicados", FILTERS, self.changed)
         self.sliders, self.labels = [], []

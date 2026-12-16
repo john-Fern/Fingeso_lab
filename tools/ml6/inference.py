@@ -16,6 +16,12 @@ MODELS = {
     "last": (WEIGHTS/"last.pt", "bc09ad0f924ca3793fdee55f261634001d75dbabc4f4e02bb08b64e5d834c6f8"),
     "best": (WEIGHTS/"best.pt", "bd018744c6bf381b6e1e4380ab925aba6ae9721ecae92a5dedd00ed2a7f9247b"),
 }
+CONTEXT_WEIGHTS = {
+    "contexto-B": (ROOT/".runtime/contexto/B/weights/best.pt",
+                   "ab7c6fff52dacbb834442613c3a813f4ddd4e71258fb7a6900e5c9ebbc5d4b2a"),
+    "contexto-A": (ROOT/".runtime/contexto/A/weights/best.pt",
+                   "e5cd3dfe0fe55302384f94a5fa73b0c037443f92c9ce75d10a95419111e9b341"),
+}
 THRESHOLDS = (.25, .30, .35, .40, .45, .50, .60, .70)
 DEFAULT = (.35, .35, .25)
 
@@ -41,7 +47,7 @@ MODES = ("ambas", "solo_nms", "solo_region", "ninguna")
 
 
 def model_for(name):
-    path, digest = MODELS[name]
+    path, digest = (MODELS | CONTEXT_WEIGHTS)[name]
     verify(path, digest)
     return _create_model(path)
 
