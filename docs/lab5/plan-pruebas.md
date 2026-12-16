@@ -45,7 +45,18 @@ con estas mismas columnas.
 
 ## Funcionalidad Analizar (Persona 3)
 
-Pendiente de copiar los casos del detector y de `POST /api/projects/{id}/analyze`.
+T01 · Regresión de análisis en LAB 6. Todas las entradas son imágenes excepto los rechazos explícitos.
+
+| Caso | Requisitos | Nivel, entrada y pasos | Resultado esperado | Ejecución |
+|---|---|---|---|---|
+| CP-01/05/06 | RF-01/04/05 | Integración, test_analisis_ml.py, cargar cinco PNG y JPEG con YOLO CPU y repositorio de memoria | 200 y categorías/centros según contrato | Consultar registro del incremento |
+| CP-02/03 | RF-02 | Integración, test_analisis_ml.py, vacío, corrupto, extensión falsa, tamaño | 422 o 413 sin archivo ni alta | Registro del incremento |
+| CP-07/08 | RF-06/07 | Unitarias PD-11–13 y sistema en Chromium, sencillo y vacío | 2/2/2 y 0/0/0 | Registro del incremento |
+| CP-11/12/16 | RF-04–07, RNF-02 | Sistema, test_sistema_ml.py, API real en dos procesos sucesivos, misma base de pruebas, dos POST concurrentes | JSON idéntico tras reinicio, 6 filas y hash intacto | Registro del incremento |
+| CP-14 | RF-04 | Integración aislada, simular ausencia de pesos o copia dañada | 503 o 422, estado fallido | Registro del incremento |
+| CP-15 | RNF-01 | Sistema, PNG 1920 × 1080, tres POST con modelo caliente | Cada uno ≤120 s en el entorno local | Registro del incremento |
+
+PA-26–32 usan detecciones guardadas. Los casos heredados de carga DXF se ejecutan con su configuración propia y no acreditan soporte del formato en ML.
 
 ## Funcionalidad Resultados y persistencia (Persona 2)
 

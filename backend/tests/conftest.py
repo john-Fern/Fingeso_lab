@@ -128,17 +128,33 @@ def motor_bd(request, tmp_path):
     if request.param == "sqlite":
         motor = create_engine(f"sqlite:///{tmp_path / 'prueba.db'}")
     else:
-        if not destino_pruebas_seguro(URL_POSTGRES_PRUEBA, obtener_config().database_url):
-            pytest.fail("Base no autorizada. Solo se recrean tablas en lab6_pytest local.")
-        motor = create_engine(URL_POSTGRES_PRUEBA)
-        with motor.connect() as conexion:
-            if conexion.scalar(text("SELECT current_database()")) != "lab6_pytest":
-                pytest.fail("La conexión no corresponde a lab6_pytest.")
+        yield from _motor_postgres()
+        return
     Base.metadata.drop_all(motor)
     Base.metadata.create_all(motor)
     yield motor
     Base.metadata.drop_all(motor)
     motor.dispose()
+
+
+def _motor_postgres():
+    if not destino_pruebas_seguro(URL_POSTGRES_PRUEBA, obtener_config().database_url):
+        pytest.fail("Base no autorizada. Solo se recrean tablas en lab6_pytest local.")
+    motor = create_engine(URL_POSTGRES_PRUEBA)
+    with motor.connect() as conexion:
+        if conexion.scalar(text("SELECT current_database()")) != "lab6_pytest":
+            pytest.fail("La conexión no corresponde a lab6_pytest.")
+    Base.metadata.drop_all(motor)
+    Base.metadata.create_all(motor)
+    yield motor
+    Base.metadata.drop_all(motor)
+    motor.dispose()
+
+
+@pytest.fixture
+def motor_postgres():
+    """Solo para el recorrido con servidor real, sin parametrización SQLite."""
+    yield from _motor_postgres()
 
 
 @pytest.fixture
