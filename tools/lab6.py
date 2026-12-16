@@ -5,6 +5,7 @@ from pathlib import Path
 import secrets
 import subprocess
 import sys
+import time
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIME = ROOT / ".runtime"
@@ -12,16 +13,27 @@ CONFIG = RUNTIME / "postgres.env"
 
 
 def preparar_db():
-    if not CONFIG.exists():
-        with CONFIG.open("x", encoding="utf-8") as archivo:
-            archivo.write("POSTGRES_USER=lab6\nPOSTGRES_DB=lab6_local\n")
-            archivo.write(f"POSTGRES_PASSWORD={secrets.token_hex(24)}\n")
     # La etapa 0 creó este contenedor sin Compose. Conservar su volumen y datos.
     previo = subprocess.check_output(
         ["docker", "ps", "-aq", "--filter", "name=^/fingeso-lab6-db$"], text=True
     ).strip()
+    if not CONFIG.exists():
+        volumen = subprocess.check_output(
+            ["docker", "volume", "ls", "-q", "--filter", "name=^fingeso_lab6_data$"], text=True
+        ).strip()
+        if previo or volumen:
+            sys.exit("Ya hay datos de LAB 6. Restaura .runtime/postgres.env del mismo entorno.")
+        with CONFIG.open("x", encoding="utf-8") as archivo:
+            archivo.write("POSTGRES_USER=lab6\nPOSTGRES_DB=lab6_local\n")
+            archivo.write(f"POSTGRES_PASSWORD={secrets.token_hex(24)}\n")
     if previo:
         subprocess.run(["docker", "start", "fingeso-lab6-db"], check=True)
+        for _ in range(40):
+            if subprocess.run(["docker", "exec", "fingeso-lab6-db", "pg_isready", "-q",
+                               "-h", "127.0.0.1", "-U", "lab6", "-d", "lab6_local"]).returncode == 0:
+                return
+            time.sleep(1)
+        sys.exit("PostgreSQL no estuvo disponible en 40 segundos.")
     else:
         subprocess.run(["docker", "compose", "-p", "fingeso-lab6", "up", "-d", "--wait", "db"], check=True)
 
