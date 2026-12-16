@@ -113,8 +113,10 @@ class ServicioPlanos:
 
         return PlanoRecibido(nombre_original=Path(nombre).name, ruta_temporal=ruta, n_bytes=len(datos))
 
-    def leer_imagen(self, ruta: str) -> tuple[bytes, str] | None:
+    def leer_imagen(self, ruta: str | None) -> tuple[bytes, str] | None:
         """RF-03. Solo sirve imágenes dentro del directorio de cargas de la API."""
+        if not ruta:
+            return None
         tipos = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg"}
         try:
             archivo = Path(ruta).resolve(strict=True)

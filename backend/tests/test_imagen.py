@@ -38,6 +38,8 @@ def test_imagen_no_disponible(cliente_bd, nuevo_repositorio, carpeta_planos):
         r = cliente_bd.get(f"/api/projects/{proyecto}/image")
         assert r.status_code == 404
         assert archivo.name not in r.text and str(carpeta_planos) not in r.text
+    sin_copia = repo.crear_plano("Sin copia", "ausente.png", None)
+    assert cliente_bd.get(f"/api/projects/{sin_copia}/image").status_code == 404
     assert cliente_bd.get("/api/projects/999/image").status_code == 404
     for valor in ("abc", "0", "-1", "2147483648"):
         assert cliente_bd.get(f"/api/projects/{valor}/image").status_code == 422
