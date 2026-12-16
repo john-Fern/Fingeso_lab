@@ -4,6 +4,10 @@
 
 **Se conserva el detector de la aplicación.** El candidato de ocho épocas cumple los mínimos relativos fijados en el protocolo para pasar a revisión. La decisión de adoptarlo queda abierta. En el conjunto externo sigue produciendo 83 falsas alarmas frente a 42 aciertos. El conteo requiere comprobación humana.
 
+## Revisión posterior sin entrenamiento
+
+[Comparador, resultados y negativos difíciles](revision-inferencia.md) y [guía PDF y DXF](adaptadores.md). La evaluación independiente de esta página se conserva como referencia histórica.
+
 ## Diseño y trazabilidad
 
 El problema de LAB 1 es el recuento repetitivo de componentes eléctricos. Se mantienen los identificadores de LAB 2 y la separación entre lectura del plano y detección del diseño de LAB 3–4. LAB 5 sustituyó la búsqueda por bloques por YOLO11n en CPU. RF-14 queda descartado. Los adaptadores de LAB 6 producen una imagen y una transformación reversible. El detector recibe únicamente la ruta al PNG.

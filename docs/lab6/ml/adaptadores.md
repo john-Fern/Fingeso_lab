@@ -70,12 +70,13 @@ El detector publicado procesó la instalación completa y devolvió 3 enchufes y
 
 ## PDF preparados para otra evaluación
 
-Página 1 en ambos casos. Los recortes se generaron a 300 dpi sin pasar por el modelo. Las coordenadas, dimensiones, URL y SHA-256 están en `.runtime/inferencia/fuentes.json`.
+Página 1 en Casa E y Colegio Isabel la Católica. Página 9 en Fernando Durán. Los recortes se generaron a 300 dpi sin pasar por el modelo. Las coordenadas, dimensiones, URL y SHA-256 están en `.runtime/inferencia/fuentes.json`.
 
 | Fuente | Región en puntos | PNG |
 |---|---|---|
 | [Casa E](https://demoinmobiliaria.cl/storage/2025/03/ELEC-PL-05-AS-BUILT-IL-EN-C.C-Y-E.U-CASA-TIPO-E.pdf), enchufes | 370,205,1105,710 | 3064 × 2105 |
 | Misma lámina, alumbrado | 370,916,1105,1430 | 3064 × 2143 |
 | [Colegio Isabel la Católica, San Fernando, MOP 115966](https://aph.mop.gob.cl/wp-content/plugins/planimetria/inc/pdf/115966.pdf), ala norte del segundo nivel | 562,248,2470,599 | 7951 × 1463 |
+| [Conservación Fernando Durán, CMQ](https://cmq.cl/site/wp-content/uploads/2020/12/PROYECTO-DE-CONSERVACION-FERNANDO-DURAN.pdf#page=9), enchufes del primer nivel, bloque A | 296,460,452,1318 | 651 × 3576 |
 
-Casa E comparte familia gráfica con Casa C y se había mencionado en el trabajo histórico. Tratarla como control de transferencia. El colegio aporta un proyecto y una simbología escaneada diferentes. Los documentos [106284](https://aph.mop.gob.cl/wp-content/plugins/planimetria/inc/pdf/106284.pdf) y [106288](https://aph.mop.gob.cl/wp-content/plugins/planimetria/inc/pdf/106288.pdf) se descartaron por no aportar otra planta interior adecuada. Antes de evaluar, fijar parámetros, elaborar la referencia humana sin ver detecciones y reportar cada proyecto por separado.
+Casa E comparte familia gráfica con Casa C y se había mencionado en el trabajo histórico. Tratarla como control de transferencia. Isabel la Católica aporta una planta escaneada. Fernando Durán incluye una zona con tomas muy próximas, útil para evaluar la supresión de duplicados. Los documentos [106284](https://aph.mop.gob.cl/wp-content/plugins/planimetria/inc/pdf/106284.pdf) y [106288](https://aph.mop.gob.cl/wp-content/plugins/planimetria/inc/pdf/106288.pdf) se descartaron por no aportar otra planta interior adecuada. Antes de evaluar, fijar parámetros, elaborar la referencia humana sin ver detecciones y reportar cada proyecto por separado.
