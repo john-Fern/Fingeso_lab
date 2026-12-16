@@ -4,6 +4,10 @@
 
 **Se conserva el detector de la aplicación.** El candidato de ocho épocas cumple los mínimos relativos fijados en el protocolo para pasar a revisión. La decisión de adoptarlo queda abierta. En el conjunto externo sigue produciendo 83 falsas alarmas frente a 42 aciertos. El conteo requiere comprobación humana.
 
+## Entrenamiento con contexto arquitectónico
+
+[Comparación de los candidatos A y B, resultados reales y guía de revisión](contexto.md#resultados-y-decisión).
+
 ## Revisión posterior sin entrenamiento
 
 [Comparador, resultados y negativos difíciles](revision-inferencia.md) y [guía PDF y DXF](adaptadores.md). La evaluación independiente de esta página se conserva como referencia histórica.

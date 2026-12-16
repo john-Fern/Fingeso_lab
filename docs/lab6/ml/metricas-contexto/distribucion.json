@@ -1,0 +1,67 @@
+{
+  "train": {
+    "images": 1536,
+    "negatives": 268,
+    "counts": {
+      "0": 3349,
+      "1": 3295,
+      "2": 3349
+    },
+    "families": {
+      "desfase": 376,
+      "ele": 365,
+      "doble": 399,
+      "planta": 382,
+      "flechas": 6,
+      "muros": 6,
+      "cotas": 2
+    },
+    "scans": 618,
+    "variants": {
+      "aro_mas": 475,
+      "caja_simple": 365,
+      "tres": 877,
+      "plafon": 485,
+      "caja_doble": 400,
+      "doble": 440,
+      "dos": 811,
+      "fuerza2": 424,
+      "cruz": 462,
+      "aro_cruz": 499,
+      "combinado": 861,
+      "uno": 800,
+      "panel": 477,
+      "simple": 423,
+      "fuerza": 418,
+      "semi2": 412,
+      "centro": 451,
+      "aplique": 500,
+      "semi": 413
+    }
+  },
+  "val": {
+    "images": 192,
+    "negatives": 32,
+    "counts": {
+      "0": 390,
+      "1": 396,
+      "2": 390
+    },
+    "families": {
+      "galeria": 192
+    },
+    "scans": 77,
+    "variants": {
+      "led_aro": 142,
+      "toma2": 118,
+      "inclinado3": 129,
+      "toma3": 132,
+      "inclinado1": 146,
+      "led_radial": 130,
+      "toma1": 146,
+      "led_cruz": 118,
+      "inclinado2": 115
+    }
+  },
+  "min_hamming_256": 49
+}
