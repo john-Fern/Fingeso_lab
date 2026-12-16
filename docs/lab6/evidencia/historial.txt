@@ -1,0 +1,23 @@
+13a8039 2026-12-04 deploy: d2ce661461b495c73db929bdc11387072e2a71aa
+d2ce661 2026-12-03 Merge pull request #29 from john-Fern/feature/lab5-resultados
+1fe4c8e 2026-12-04 deploy: 3d5fb781021d151f16d2e5ac35b9569fe84068d7
+3d5fb78 2026-12-03 P2-01 y P2-02: PostgreSQL, repositorio y plantilla del plan de pruebas
+24614d1 2026-12-03 P2-05: Pantalla 02 con tabla de resultados y listado de símbolos
+31adb75 2026-12-03 P2-04: GET /api/projects/{id}/results
+ad28795 2026-12-03 P2-03: count_components y armar_respuesta
+60fc491 2026-12-03 P2-02: plantilla del plan de pruebas
+93d07c1 2026-12-03 P2-01: PostgreSQL, modelos y RepositorioCubicaciones
+42a499c 2026-12-03 docs(ml): record integration checks and model distribution review
+c30fb60 2026-12-03 feat(analysis): connect real CPU analysis to FastAPI and React
+5a53fac 2026-12-03 feat(ml): add CPU detector and reproducible electrical-plan fixtures
+cd9dc84 2026-12-03 Publicación del frontend en GitHub Pages (modo simulado)
+7e279ba 2026-12-03 P1-02: publicación del frontend en GitHub Pages en modo simulado
+1ae4b1f 2026-12-03 Merge branch 'base/esqueletos' into feature/lab5-carga
+2138dfd 2026-12-03 P1-06: casos de prueba PP, PA y PI de la funcionalidad Cargar
+c0fab39 2026-12-03 P1-05: Pantalla 01 Cargar plano con revisión previa, envío y errores junto al campo
+110641d 2026-12-03 P1-06: pruebas de carga con particiones, límites y respuestas de la API
+d713e61 2026-12-03 P1-04: POST /api/projects con respuestas 201, 413 y 422
+396c3bb 2026-12-03 P1-03: ServicioPlanos con validación de vacío, tamaño, extensión y legibilidad
+0c65022 2026-12-03 P1-02: base del frontend con rutas, tipos, conector REST y componentes comunes
+5f0eee8 2026-12-03 P1-01: esqueleto FastAPI con routers por funcionalidad, configuración y health
+99a7ac8 2026-10-22 first commit

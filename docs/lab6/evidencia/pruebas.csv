@@ -1,0 +1,97 @@
+﻿ID local;Nivel propuesto;Requisito asociado;Caso ejecutado;Estado;Segundos
+BAC-01;I;RF-04 RF-05 RF-06 RF-07;tests.test_analisis_ml.test_cpu_matches_saved_predictions_and_contract[01_sencillo];Aprobada;3.739
+BAC-02;I;RF-04 RF-05 RF-06 RF-07;tests.test_analisis_ml.test_cpu_matches_saved_predictions_and_contract[02_intermedio];Aprobada;0.159
+BAC-03;I;RF-04 RF-05 RF-06 RF-07;tests.test_analisis_ml.test_cpu_matches_saved_predictions_and_contract[03_muchos_componentes];Aprobada;0.162
+BAC-04;I;RF-04 RF-05 RF-06 RF-07;tests.test_analisis_ml.test_cpu_matches_saved_predictions_and_contract[04_sin_componentes];Aprobada;0.059
+BAC-05;I;RF-04 RF-05 RF-06 RF-07;tests.test_analisis_ml.test_cpu_matches_saved_predictions_and_contract[05_distractores];Aprobada;0.088
+BAC-06;I;RF-04 RF-06;tests.test_analisis_ml.test_reanalysis_replaces_and_reuses_model;Aprobada;0.115
+BAC-07;I;RF-01 RF-02 RF-04;tests.test_analisis_ml.test_jpeg_is_decoded_and_analyzed_by_real_model;Aprobada;0.097
+BAC-08;I;RF-07;tests.test_analisis_ml.test_missing_project_is_404;Aprobada;0.018
+BAC-09;I;RF-02;tests.test_analisis_ml.test_invalid_upload_leaves_no_project_or_file[bad.png-invalid image-422];Aprobada;0.124
+BAC-10;I;RF-02;tests.test_analisis_ml.test_invalid_upload_leaves_no_project_or_file[empty.jpg--422];Aprobada;0.013
+BAC-11;I;RF-02;tests.test_analisis_ml.test_invalid_upload_leaves_no_project_or_file[plan.dxf-not an image-422];Aprobada;0.010
+BAC-12;I;RF-02;tests.test_analisis_ml.test_invalid_upload_leaves_no_project_or_file[plan.pdf-%PDF-422];Aprobada;0.011
+BAC-13;I;RF-02;tests.test_analisis_ml.test_invalid_upload_leaves_no_project_or_file[huge.png-data4-413];Aprobada;0.015
+BAC-14;I;RF-02;tests.test_analisis_ml.test_content_extension_mismatch_rejected;Aprobada;0.016
+BAC-15;I;RF-02 RF-04;tests.test_analisis_ml.test_corrupt_after_upload_marks_failed_and_clears_stale_result;Aprobada;0.048
+BAC-16;I;RF-02;tests.test_analisis_ml.test_missing_weights_is_server_error_not_invalid_upload;Aprobada;0.020
+BAC-17;I;RF-07 (soporte);tests.test_analisis_ml.test_demo_is_opt_in;Aprobada;15.043
+BAC-18;U;RF-02;tests.test_carga.test_pp01_cero_bytes_es_archivo_vacio;Aprobada;0.000
+BAC-19;U;RF-02;tests.test_carga.test_pp02_un_byte_pasa_el_control_de_tamano;Aprobada;0.000
+BAC-20;U;RF-02;tests.test_carga.test_pp03_l_bytes_pasa_el_control_de_tamano;Aprobada;0.000
+BAC-21;U;RF-02;tests.test_carga.test_pp04_l_mas_uno_es_demasiado_grande;Aprobada;0.000
+BAC-22;U;RF-02;tests.test_carga.test_pp05_plano_conocido_es_aceptado;Aprobada;0.024
+BAC-23;U;RF-02;tests.test_carga.test_pp06_png_no_es_formato_admitido;Aprobada;0.004
+BAC-24;U;RF-02;tests.test_carga.test_pp07_dxf_corrupto_es_ilegible_y_no_deja_archivo;Aprobada;0.011
+BAC-25;U;RF-02;tests.test_carga.test_pp08_el_orden_de_validacion_revisa_vacio_antes_que_extension;Aprobada;0.002
+BAC-26;U;RF-02;tests.test_carga.test_pp09_la_extension_no_distingue_mayusculas;Aprobada;0.009
+BAC-27;I;RF-01;tests.test_carga.test_pa01_crear_proyecto_responde_201;Aprobada;0.014
+BAC-28;I;RF-02;tests.test_carga.test_pa02_png_responde_422;Aprobada;0.005
+BAC-29;I;RF-02;tests.test_carga.test_pa03_archivo_vacio_responde_422;Aprobada;0.005
+BAC-30;I;RF-02;tests.test_carga.test_pa04_archivo_mayor_que_l_responde_413;Aprobada;0.004
+BAC-31;I;RF-02;tests.test_carga.test_pa05_archivo_de_l_bytes_pasa_el_tamano;Aprobada;0.010
+BAC-32;I;RF-02;tests.test_carga.test_pa06_dxf_corrupto_responde_422_y_no_registra;Aprobada;0.011
+BAC-33;I;RF-02;tests.test_carga.test_pa07_nombre_vacio_responde_422;Aprobada;0.005
+BAC-34;I;RF-05;tests.test_repositorio.test_pa11_tablas_con_nombres_acordados[sqlite];Aprobada;0.073
+BAC-35;I;RF-05;tests.test_repositorio.test_pa11_tablas_con_nombres_acordados[postgres];Aprobada;0.070
+BAC-36;I;RF-01;tests.test_repositorio.test_pa12_crear_plano_deja_cubicacion_pendiente_de_analisis[sqlite];Aprobada;0.032
+BAC-37;I;RF-01;tests.test_repositorio.test_pa12_crear_plano_deja_cubicacion_pendiente_de_analisis[postgres];Aprobada;0.074
+BAC-38;I;RF-07;tests.test_repositorio.test_pa13_proyecto_inexistente[sqlite];Aprobada;0.021
+BAC-39;I;RF-07;tests.test_repositorio.test_pa13_proyecto_inexistente[postgres];Aprobada;0.066
+BAC-40;I;RF-05;tests.test_repositorio.test_pa14_reemplazar_y_listar_detecciones[sqlite];Aprobada;0.032
+BAC-41;I;RF-05;tests.test_repositorio.test_pa14_reemplazar_y_listar_detecciones[postgres];Aprobada;0.065
+BAC-42;I;RF-04 RF-06;tests.test_repositorio.test_pa15_reanalizar_reemplaza_sin_acumular[sqlite];Aprobada;0.039
+BAC-43;I;RF-04 RF-06;tests.test_repositorio.test_pa15_reanalizar_reemplaza_sin_acumular[postgres];Aprobada;0.129
+BAC-44;I;RF-04 RF-07;tests.test_repositorio.test_pa16_marcar_fallida_guarda_motivo_y_quita_resultados[sqlite];Aprobada;0.042
+BAC-45;I;RF-04 RF-07;tests.test_repositorio.test_pa16_marcar_fallida_guarda_motivo_y_quita_resultados[postgres];Aprobada;0.142
+BAC-46;I;RF-05;tests.test_repositorio.test_pa17_tipo_desconocido_no_cambia_nada[sqlite];Aprobada;0.029
+BAC-47;I;RF-05;tests.test_repositorio.test_pa17_tipo_desconocido_no_cambia_nada[postgres];Aprobada;0.105
+BAC-48;I;RF-05;tests.test_repositorio.test_pa18_coordenadas_nulas[sqlite];Aprobada;0.033
+BAC-49;I;RF-05;tests.test_repositorio.test_pa18_coordenadas_nulas[postgres];Aprobada;0.062
+BAC-50;I;RF-05;tests.test_repositorio.test_pa19_transaccion_revierte_si_hay_error[sqlite];Aprobada;0.029
+BAC-51;I;RF-05;tests.test_repositorio.test_pa19_transaccion_revierte_si_hay_error[postgres];Aprobada;0.090
+BAC-52;I;RF-07;tests.test_repositorio.test_pa20_persistencia_tras_reinicio[sqlite];Aprobada;0.028
+BAC-53;I;RF-07;tests.test_repositorio.test_pa20_persistencia_tras_reinicio[postgres];Aprobada;0.069
+BAC-54;I;RF-04 RF-05;tests.test_repositorio.test_pa21_analisis_simultaneos_no_duplican[sqlite];Omitida;0.020
+BAC-55;I;RF-04 RF-05;tests.test_repositorio.test_pa21_analisis_simultaneos_no_duplican[postgres];Aprobada;1.280
+BAC-56;U;RF-07;tests.test_repositorio.test_pa22_estados_expuestos_en_la_api;Aprobada;0.000
+BAC-57;I;RF-01;tests.test_repositorio.test_pa23_carga_registra_el_plano_en_la_base[sqlite];Aprobada;0.043
+BAC-58;I;RF-01;tests.test_repositorio.test_pa23_carga_registra_el_plano_en_la_base[postgres];Aprobada;0.066
+BAC-59;U;RF-06;tests.test_respuesta.test_pd11_sin_detecciones_devuelve_las_tres_claves_en_cero;Aprobada;0.000
+BAC-60;U;RF-06;tests.test_respuesta.test_pd12_cuenta_por_categoria;Aprobada;0.001
+BAC-61;U;RF-06;tests.test_respuesta.test_pd13_tipo_desconocido_es_error;Aprobada;0.000
+BAC-62;U;RF-06 RF-07;tests.test_respuesta.test_pa24_armar_respuesta_cumple_el_contrato;Aprobada;0.000
+BAC-63;I;RF-06 RF-07;tests.test_respuesta.test_pa25_repositorio_arma_la_respuesta_con_lo_guardado[sqlite];Aprobada;0.029
+BAC-64;I;RF-06 RF-07;tests.test_respuesta.test_pa25_repositorio_arma_la_respuesta_con_lo_guardado[postgres];Aprobada;0.079
+BAC-65;I;RF-07;tests.test_resultados.test_pa26_proyecto_inexistente_es_404[sqlite];Aprobada;0.026
+BAC-66;I;RF-07;tests.test_resultados.test_pa26_proyecto_inexistente_es_404[postgres];Aprobada;0.056
+BAC-67;I;RF-07;tests.test_resultados.test_pa27_sin_analizar_es_409[sqlite];Aprobada;0.043
+BAC-68;I;RF-07;tests.test_resultados.test_pa27_sin_analizar_es_409[postgres];Aprobada;0.091
+BAC-69;I;RF-04 RF-07;tests.test_resultados.test_pa28_consulta_igual_al_analisis[sqlite];Aprobada;0.049
+BAC-70;I;RF-04 RF-07;tests.test_resultados.test_pa28_consulta_igual_al_analisis[postgres];Aprobada;0.104
+BAC-71;I;RF-06 RF-07;tests.test_resultados.test_pa29_plano_sin_coincidencias_es_200_vacio[sqlite];Aprobada;0.051
+BAC-72;I;RF-06 RF-07;tests.test_resultados.test_pa29_plano_sin_coincidencias_es_200_vacio[postgres];Aprobada;0.108
+BAC-73;I;RF-07;tests.test_resultados.test_pa30_analisis_fallido_es_409_con_motivo[sqlite];Aprobada;0.056
+BAC-74;I;RF-07;tests.test_resultados.test_pa30_analisis_fallido_es_409_con_motivo[postgres];Aprobada;0.124
+BAC-75;I;RF-04 RF-06;tests.test_resultados.test_pa31_reanalizar_no_duplica[sqlite];Aprobada;0.057
+BAC-76;I;RF-04 RF-06;tests.test_resultados.test_pa31_reanalizar_no_duplica[postgres];Aprobada;0.109
+BAC-77;I;RF-07;tests.test_resultados.test_pa32_resultados_sobreviven_a_un_reinicio[sqlite];Aprobada;0.057
+BAC-78;I;RF-07;tests.test_resultados.test_pa32_resultados_sobreviven_a_un_reinicio[postgres];Aprobada;0.137
+BAC-79;I;RNF-03 (soporte);tests.test_salud.test_health_responde_ok;Aprobada;0.004
+BAC-80;I;RNF-03 (soporte);tests.test_salud.test_cors_permite_el_frontend;Aprobada;0.003
+DET-01;U;RF-04 RF-05;tests.test_detector.DetectorTests.test_category_mapping_and_thresholds;Aprobada;0.017
+DET-02;U;RF-04 RF-05;tests.test_detector.DetectorTests.test_exclusive_coverage_including_last_tile;Aprobada;0.005
+DET-03;U;RF-04 RF-05;tests.test_detector.DetectorTests.test_global_nms_between_categories_and_nearby_distinct_symbols;Aprobada;0.003
+DET-04;I;RF-02;tests.test_detector.DetectorTests.test_invalid_empty_missing_and_disguised_files;Aprobada;0.051
+DET-05;I;RF-01 RF-02 RF-04;tests.test_detector.DetectorTests.test_jpeg_and_transparent_png;Aprobada;0.009
+DET-06;U;RF-04 RF-05;tests.test_detector.DetectorTests.test_missing_and_wrong_weights_never_call_loader;Aprobada;0.008
+DET-07;U;RF-04 RF-05;tests.test_detector.DetectorTests.test_model_is_loaded_once_even_with_concurrent_calls;Aprobada;0.010
+DET-08;U;RF-04 RF-05;tests.test_detector.DetectorTests.test_overlapping_tiles_restore_coordinates_and_remove_duplicate;Aprobada;0.015
+DET-09;U;RF-04 RF-05;tests.test_detector.DetectorTests.test_padding_does_not_emit_outside_image_and_boxes_are_clipped;Aprobada;0.010
+DET-10;I;RF-01 RF-02;tests.test_detector.DetectorTests.test_pdf_dxf_and_animated_png_are_not_claimed_as_supported;Aprobada;0.006
+DET-11;I;RF-02;tests.test_detector.DetectorTests.test_pixel_limit_prevents_large_decode;Aprobada;0.004
+DET-12;U;RF-04 RF-05;tests.test_detector.DetectorTests.test_singleton_contract_reuses_instance;Aprobada;0.009
+DET-13;I;RF-05 RF-06;tests.test_ml_fixtures.MLFixtureTests.test_duplicate_and_wrong_class_are_not_counted_as_extra_true_positives;Aprobada;0.000
+DET-14;I;RF-05 RF-06;tests.test_ml_fixtures.MLFixtureTests.test_five_cases_have_exact_ground_truth_and_readable_images;Aprobada;0.018
+DET-15;I;RNF-05 (soporte);tests.test_ml_fixtures.MLFixtureTests.test_generator_is_reproducible_without_external_assets;Aprobada;0.098
+DET-16;I;RF-05 RF-06;tests.test_ml_fixtures.MLFixtureTests.test_saved_results_match_ground_truth_contract_and_summary;Aprobada;0.022

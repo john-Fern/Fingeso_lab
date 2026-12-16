@@ -1,0 +1,120 @@
+{
+  "torch": "2.15.0+cpu",
+  "cuda": false,
+  "db": "PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "api_pid": 33888,
+  "cases": [
+    {
+      "file": "01_sencillo.png",
+      "id": 1,
+      "counts": {
+        "luminaria": 2,
+        "enchufe": 2,
+        "interruptor": 2
+      },
+      "sql": 6,
+      "unchanged": true
+    },
+    {
+      "file": "02_intermedio.png",
+      "id": 2,
+      "counts": {
+        "luminaria": 4,
+        "enchufe": 4,
+        "interruptor": 3
+      },
+      "sql": 11,
+      "unchanged": true
+    },
+    {
+      "file": "03_muchos_componentes.png",
+      "id": 3,
+      "counts": {
+        "luminaria": 10,
+        "enchufe": 8,
+        "interruptor": 6
+      },
+      "sql": 24,
+      "unchanged": true
+    },
+    {
+      "file": "04_sin_componentes.png",
+      "id": 4,
+      "counts": {
+        "luminaria": 0,
+        "enchufe": 0,
+        "interruptor": 0
+      },
+      "sql": 0,
+      "unchanged": true
+    },
+    {
+      "file": "05_distractores.png",
+      "id": 5,
+      "counts": {
+        "luminaria": 2,
+        "enchufe": 2,
+        "interruptor": 2
+      },
+      "sql": 6,
+      "unchanged": true
+    },
+    {
+      "file": "sencillo.jpg",
+      "id": 6,
+      "counts": {
+        "luminaria": 2,
+        "enchufe": 2,
+        "interruptor": 2
+      },
+      "sql": 6,
+      "unchanged": true
+    },
+    {
+      "file": "iluminacion-p1-300dpi.png",
+      "id": 9,
+      "counts": {
+        "luminaria": 8,
+        "enchufe": 0,
+        "interruptor": 0
+      },
+      "sql": 8,
+      "unchanged": true
+    },
+    {
+      "file": "enchufes-p1-300dpi.png",
+      "id": 10,
+      "counts": {
+        "luminaria": 2,
+        "enchufe": 9,
+        "interruptor": 1
+      },
+      "sql": 12,
+      "unchanged": true
+    }
+  ],
+  "new_pid": 19140,
+  "recovered_same_ids": true,
+  "pg_unchanged": true,
+  "reanalyzed_rows": 6,
+  "invalid_limits": {
+    "vacio.png": 422,
+    "roto.png": 422,
+    "archivo.pdf": 422,
+    "prueba.dxf": 422,
+    "falso.jpg": 422,
+    "un_byte.png": 422,
+    "limite-1.png": 201,
+    "limite0.png": 201,
+    "limite1.png": 413
+  },
+  "missing": 404,
+  "performance": {
+    "image": "349435351da8070470d1e5a5c4411bef4397e064463ad6596de276b0f8770577",
+    "times": [
+      0.1481,
+      0.1466,
+      0.1471
+    ]
+  }
+}

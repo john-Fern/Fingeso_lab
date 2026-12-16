@@ -1,0 +1,30 @@
+﻿URL;Título;Estado;Integrado UTC;Asignado a
+https://github.com/john-Fern/Fingeso_lab/issues/25;P2-09 Â· Mini-mapa de sÃ­mbolos (opcional);open;;boris-troncoso
+https://github.com/john-Fern/Fingeso_lab/issues/24;P3-08 Â· Selector de correcciÃ³n (opcional);open;;bryan-alcarruz
+https://github.com/john-Fern/Fingeso_lab/issues/23;P1-07 Â· PATCH de correcciÃ³n (opcional);open;;john-Fern
+https://github.com/john-Fern/Fingeso_lab/issues/22;P2-08 Â· Plan de pruebas, README y documento final;open;;boris-troncoso
+https://github.com/john-Fern/Fingeso_lab/issues/21;P3-07 Â· Documento de detecciÃ³n y aportes al README;open;;bryan-alcarruz
+https://github.com/john-Fern/Fingeso_lab/issues/20;P3-06 Â· Pruebas de detecciÃ³n y anÃ¡lisis;open;;bryan-alcarruz
+https://github.com/john-Fern/Fingeso_lab/issues/19;P2-07 Â· Pruebas de resultados y persistencia;open;;boris-troncoso
+https://github.com/john-Fern/Fingeso_lab/issues/18;P2-06 Â· Pantalla 06 Â· Estados, errores y recarga;open;;boris-troncoso
+https://github.com/john-Fern/Fingeso_lab/issues/17;P1-06 Â· Pruebas de carga: particiones y lÃ­mites;open;;john-Fern
+https://github.com/john-Fern/Fingeso_lab/issues/16;P3-05 Â· Pantalla 02 Â· BotÃ³n Analizar;open;;bryan-alcarruz
+https://github.com/john-Fern/Fingeso_lab/issues/15;P2-05 Â· Pantalla 02 Â· Tabla de resultados y sÃ­mbolos;open;;boris-troncoso
+https://github.com/john-Fern/Fingeso_lab/issues/14;P1-05 Â· Pantalla 01 Â· Cargar plano;open;;john-Fern
+https://github.com/john-Fern/Fingeso_lab/issues/13;P3-04 Â· POST /api/projects/{id}/analyze;open;;bryan-alcarruz
+https://github.com/john-Fern/Fingeso_lab/issues/12;P2-04 Â· GET /api/projects/{id}/results;open;;boris-troncoso
+https://github.com/john-Fern/Fingeso_lab/issues/11;P1-04 Â· POST /api/projects;open;;john-Fern
+https://github.com/john-Fern/Fingeso_lab/issues/10;P3-03 Â· Detector por bloques DXF y clasificador;open;;bryan-alcarruz
+https://github.com/john-Fern/Fingeso_lab/issues/9;P3-02 Â· Planos de prueba generados por script;open;;bryan-alcarruz
+https://github.com/john-Fern/Fingeso_lab/issues/8;P2-03 Â· count_components y armar_respuesta();open;;boris-troncoso
+https://github.com/john-Fern/Fingeso_lab/issues/7;P1-03 Â· ServicioPlanos: validaciÃ³n y archivo temporal;open;;john-Fern
+https://github.com/john-Fern/Fingeso_lab/issues/6;P3-01 Â· Plano real, inventario de bloques y catÃ¡logo;open;;bryan-alcarruz
+https://github.com/john-Fern/Fingeso_lab/issues/5;P2-02 Â· Plantilla del plan de pruebas;open;;boris-troncoso
+https://github.com/john-Fern/Fingeso_lab/issues/4;P2-01 Â· PostgreSQL, modelos y repositorio;open;;boris-troncoso
+https://github.com/john-Fern/Fingeso_lab/issues/3;P1-02 Â· Base del frontend;open;;john-Fern
+https://github.com/john-Fern/Fingeso_lab/issues/2;P1-01 Â· Esqueleto FastAPI y configuraciÃ³n;open;;john-Fern
+https://github.com/john-Fern/Fingeso_lab/issues/1;T00 Â· ReuniÃ³n de arranque;open;;john-Fern, boris-troncoso, bryan-alcarruz
+https://github.com/john-Fern/Fingeso_lab/pull/29;P2-03, P2-04 y P2-05: resultados en la API y en la Pantalla 02;closed;2026-12-04T01:19:10Z;
+https://github.com/john-Fern/Fingeso_lab/pull/28;P2-01 y P2-02: PostgreSQL, repositorio y plantilla del plan de pruebas;closed;2026-12-04T01:07:22Z;
+https://github.com/john-Fern/Fingeso_lab/pull/27;P1-03 a P1-06 Â· Funcionalidad Cargar;closed;2026-12-04T01:07:24Z;john-Fern
+https://github.com/john-Fern/Fingeso_lab/pull/26;P1-01 y P1-02 Â· Esqueletos del backend y del frontend;closed;2026-12-04T01:07:24Z;john-Fern

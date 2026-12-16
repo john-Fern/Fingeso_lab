@@ -1,0 +1,57 @@
+{
+  "01_sencillo-analizar": [
+    "http://127.0.0.1:5176/proyectos/12",
+    [
+      2,
+      2,
+      2
+    ]
+  ],
+  "01_sencillo-recargar": [
+    "http://127.0.0.1:5176/proyectos/12",
+    [
+      2,
+      2,
+      2
+    ]
+  ],
+  "01_sencillo-reanalizar": [
+    "http://127.0.0.1:5176/proyectos/12",
+    [
+      2,
+      2,
+      2
+    ]
+  ],
+  "04_sin_componentes-analizar": [
+    "http://127.0.0.1:5176/proyectos/13",
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "04_sin_componentes-recargar": [
+    "http://127.0.0.1:5176/proyectos/13",
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "04_sin_componentes-reanalizar": [
+    "http://127.0.0.1:5176/proyectos/13",
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "recuperado": "6",
+  "PF-06": {
+    "ancho": 375,
+    "documento": 473
+  },
+  "errores_js": [],
+  "browser": "149.0.7827.55"
+}

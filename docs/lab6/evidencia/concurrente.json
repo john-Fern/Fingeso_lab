@@ -1,0 +1,13 @@
+{
+  "project_id": 12,
+  "http": [
+    200,
+    200
+  ],
+  "sql_rows": 6,
+  "counts": {
+    "luminaria": 2,
+    "enchufe": 2,
+    "interruptor": 2
+  }
+}
