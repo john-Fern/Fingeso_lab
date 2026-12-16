@@ -10,7 +10,8 @@ from pathlib import Path
 import ezdxf
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
+from sqlalchemy.engine import make_url
 from sqlalchemy.orm import Session
 
 from app import models as _modelos  # noqa: F401  (registra las tablas en Base.metadata)
@@ -52,7 +53,8 @@ def repositorio() -> RepositorioEnMemoria:
 
 
 @pytest.fixture
-def cliente(carpeta_planos, repositorio):
+def cliente(carpeta_planos, repositorio, monkeypatch):
+    monkeypatch.setenv("LAB5_LOCAL_ML", "0")  # Casos heredados de carga.
     config = Config(
         database_url="sqlite://",
         max_upload_mb=L_PRUEBA / (1024 * 1024),
@@ -97,11 +99,17 @@ def planos(tmp_path_factory) -> dict[str, Path]:
 # ---------- P2: base de datos ----------
 #
 # Las pruebas del repositorio corren siempre sobre SQLite (un archivo temporal) y,
-# si se define TEST_DATABASE_URL, también sobre PostgreSQL real. Ejemplo:
-#   TEST_DATABASE_URL=postgresql+psycopg://fiso:fiso@localhost:5432/fiso_test pytest
+# si se define TEST_DATABASE_URL, también sobre PostgreSQL real mediante tools/lab6.py test.
 # Usa una base de prueba: sus tablas se borran y se vuelven a crear en cada prueba.
 
 URL_POSTGRES_PRUEBA = os.getenv("TEST_DATABASE_URL")
+
+
+def destino_pruebas_seguro(destino, aplicacion):
+    url = make_url(destino)
+    return (url.get_backend_name() == "postgresql" and url.database == "lab6_pytest"
+            and url.host in ("localhost", "127.0.0.1") and url.port == 55436
+            and not url.query and make_url(aplicacion).database != url.database)
 
 
 @pytest.fixture(
@@ -120,7 +128,12 @@ def motor_bd(request, tmp_path):
     if request.param == "sqlite":
         motor = create_engine(f"sqlite:///{tmp_path / 'prueba.db'}")
     else:
+        if not destino_pruebas_seguro(URL_POSTGRES_PRUEBA, obtener_config().database_url):
+            pytest.fail("Base no autorizada. Solo se recrean tablas en lab6_pytest local.")
         motor = create_engine(URL_POSTGRES_PRUEBA)
+        with motor.connect() as conexion:
+            if conexion.scalar(text("SELECT current_database()")) != "lab6_pytest":
+                pytest.fail("La conexión no corresponde a lab6_pytest.")
     Base.metadata.drop_all(motor)
     Base.metadata.create_all(motor)
     yield motor
@@ -144,8 +157,9 @@ def nuevo_repositorio(motor_bd):
 
 
 @pytest.fixture
-def cliente_bd(carpeta_planos, motor_bd):
+def cliente_bd(carpeta_planos, motor_bd, monkeypatch):
     """Cliente de la API con RepositorioCubicaciones real (una sesión por petición)."""
+    monkeypatch.setenv("LAB5_LOCAL_ML", "0")  # Carga DXF de los casos P2.
     config = Config(
         database_url="no-se-usa",
         max_upload_mb=L_PRUEBA / (1024 * 1024),

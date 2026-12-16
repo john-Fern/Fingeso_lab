@@ -47,11 +47,11 @@ def obtener_config() -> Config:
     if not upload_dir.is_absolute():
         upload_dir = RAIZ_BACKEND / upload_dir
 
-    origenes = os.getenv("CORS_ORIGINS", "http://localhost:5173")
+    origenes = os.getenv("CORS_ORIGINS", "http://127.0.0.1:5176,http://localhost:5176,http://localhost:5173")
 
     return Config(
         database_url=os.getenv(
-            "DATABASE_URL", "postgresql+psycopg://fiso:fiso@localhost:5432/fiso"
+            "DATABASE_URL", "postgresql+psycopg://lab6@127.0.0.1:55436/lab6_local"
         ),
         max_upload_mb=float(os.getenv("MAX_UPLOAD_MB", "10")),
         upload_dir=upload_dir,

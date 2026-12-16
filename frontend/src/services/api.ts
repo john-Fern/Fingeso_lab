@@ -17,7 +17,7 @@ export interface ClienteApi {
   obtenerResultados(id: number): Promise<ResultadoAnalisis>;
 }
 
-export const API_URL = (import.meta.env.VITE_API_URL ?? 'http://localhost:8000').replace(/\/$/, '');
+export const API_URL = (import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8006').replace(/\/$/, '');
 export const USE_MOCK = import.meta.env.VITE_USE_MOCK === 'true';
 
 /** Permite reconocer un ErrorApi en un catch. */

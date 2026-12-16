@@ -1,24 +1,17 @@
-# PostgreSQL de la API (P2-01). Levantar desde la raíz del repositorio:
-#   docker compose up -d db
-# Los datos quedan en el volumen datos_postgres y sobreviven a reinicios del contenedor.
-# Credenciales iguales a DATABASE_URL de .env.example.
 services:
   db:
     image: postgres:16
-    environment:
-      POSTGRES_USER: fiso
-      POSTGRES_PASSWORD: fiso
-      POSTGRES_DB: fiso
+    container_name: fingeso-lab6-db
+    env_file: .runtime/postgres.env
     ports:
-      - "5432:5432"
+      - "127.0.0.1:55436:5432"
     volumes:
-      - datos_postgres:/var/lib/postgresql/data
+      - datos:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U fiso -d fiso"]
-      interval: 5s
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U lab6 -d lab6_local"]
+      interval: 2s
       timeout: 3s
-      retries: 10
-    restart: unless-stopped
-
+      retries: 20
 volumes:
-  datos_postgres:
+  datos:
+    name: fingeso_lab6_data

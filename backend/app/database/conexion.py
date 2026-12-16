@@ -2,7 +2,7 @@
 
 Las tablas se crean al iniciar la API con `create_all`. Alembic (migraciones) queda fuera
 de esta entrega por tiempo; está anotado en backend/README.md. Si un modelo cambia,
-hay que borrar el volumen de datos_postgres o ajustar la tabla a mano.
+se requiere una migración que preserve los datos existentes.
 """
 
 from functools import lru_cache

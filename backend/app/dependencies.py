@@ -46,7 +46,7 @@ def obtener_repositorio(config: Config = Depends(obtener_config)) -> Iterator[Re
         raise HTTPException(
             status_code=503,
             detail="No se pudo conectar con la base de datos. "
-            "Revisa que PostgreSQL esté en ejecución (docker compose up -d db).",
+            "Revisa que PostgreSQL esté en ejecución (python tools/lab6.py db).",
         ) from error
     try:
         yield RepositorioCubicaciones(sesion)
@@ -55,4 +55,4 @@ def obtener_repositorio(config: Config = Depends(obtener_config)) -> Iterator[Re
 
 
 def obtener_servicio_planos(config: Config = Depends(obtener_config)) -> ServicioPlanos:
-    return ServicioPlanos(Path(config.upload_dir), raster=os.getenv("LAB5_LOCAL_ML") == "1")
+    return ServicioPlanos(Path(config.upload_dir), raster=os.getenv("LAB5_LOCAL_ML", "1") == "1")
