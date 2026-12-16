@@ -1,4 +1,10 @@
-# LAB 6 · Diagnóstico de partida
+# LAB 6 · Estado de la aplicación
+
+**T00–T04 completadas en la rama local.** [Primer incremento, pruebas y capturas](incremento-1/README.md) · [Ejecución vigente](../../README.md) · [Plan](PLAN.md) · [Requisitos](REQUISITOS.md)
+
+El visor recupera el plano por ID, muestra los centros de YOLO y permite localizar cada detección desde la lista. La revisión sigue siendo informativa. El diagnóstico siguiente corresponde al punto de partida y conserva las incidencias originales.
+
+## Diagnóstico de partida
 
 16 de diciembre de 2026 · Etapa 0 · [Repositorio](https://github.com/john-Fern/Fingeso_lab) · [Plan de trabajo](PLAN.md) · [Matriz de requisitos](REQUISITOS.md)
 
@@ -37,7 +43,7 @@ En la copia final siguen modificados `.env.example`, `README.md`, `compose.yaml`
 
 El SHA-256 observado del checkpoint original es `7016d11c691c8c85cd45407cc1967e130a6f0a1d7bbe0549f417b8e3af736411`. La copia distribuida es `48881e9266bda42244ebb418cce1618c13d1a1bc85441e7fe71100ff5f3e1ebe`. La diferencia concuerda con el [saneamiento histórico de metadatos](../integracion/modelo-distribucion.json). No se reentrenó ni cambió el archivo. [Procedencia, licencia y configuración](../../p3_detector_ml/models/model.json).
 
-## Ejecución comprobada
+## Ejecución histórica de etapa 0
 
 Clon independiente del repositorio, rama local `feature/lab6-bryan`, sin seguimiento remoto. El código se mantiene en backend/app, frontend/src y p3_detector_ml. Los tests siguen en backend/tests y tests. Solo se añadieron estos documentos y soporte local ignorado en .runtime. Se reutilizó el entorno Python existente, se priorizó el clon en PYTHONPATH y se instaló el frontend desde su lockfile con npm ci. pip check no encontró dependencias rotas. El Python del proyecto ML y el Python con Playwright son distintos.
 
@@ -48,7 +54,7 @@ Clon independiente del repositorio, rama local `feature/lab6-bryan`, sin seguimi
 
 Para instalar desde cero, el equipo deberá documentar y unificar los lanzadores. El archivo de ejemplo publicado inicia con ML desactivado, la validación heredada admite DXF y la interfaz ofrece imágenes. El comando de backend local activa ML pero fija CORS en 5173. Instalar solo backend/requirements.txt omite las dependencias del detector en pyproject.toml y los paquetes CPU. El estado de salud HTTP no consulta ni la base ni el modelo. En este diagnóstico se contrastó la respuesta con filas SQL y con las predicciones reales.
 
-## Ejecución del 16 de diciembre
+## Resultados de etapa 0 del 16 de diciembre
 
 | Evidencia | Resultado actual | Interpretación |
 |---|---|---|

@@ -4,6 +4,20 @@
 
 El enunciado evalúa el plan y su ejecución, la documentación integrada y la calidad de la entrega. No exige implementar todas las extensiones enumeradas en el diagnóstico. Conviene iniciar T00–T02 y abrir T20 desde el primer día. Si el equipo aprueba ampliar el producto, la primera entrega vertical útil es poder cotejar una detección con el plano, corregirla, confirmar y exportar. Mantener PDF, DXF y futuros experimentos fuera de esa ruta crítica.
 
+## Estado al cierre de T04
+
+[Resultados, defectos y capturas del incremento 1](incremento-1/README.md). Se conserva el plan inicial debajo para contrastar el diagnóstico con las nuevas ejecuciones.
+
+| Tarea | Estado | Evidencia de cierre |
+|---|---|---|
+| T00 | Completada | 4b8c121 y d82153b. Clon limpio con PostgreSQL existente y cinco controles de aislamiento |
+| T01 | Completada | 4a6c7c6 y 2408359. Plan de Persona 3, pruebas con CPU y PostgreSQL, persistencia y límites |
+| T02 | Completada | c5e29b9. S01 y S02 aprobadas en la nueva ejecución. D01 cerrado |
+| T03 | Completada | 95760d9 y bf92d5a. Imagen por ID, validación de ruta, archivo ausente y copia nula |
+| T04 | Completada | 9b79df0 y 2408359. Visor, localización y superposición comprobados en Chromium |
+
+T05 y siguientes continúan fuera del incremento. S03 permanece pendiente de las operaciones de edición y confirmación.
+
 ## Orden y estimación
 
 P0 indica integridad, riesgo de pérdida o evidencia indispensable. P1 cubre el flujo principal, P2 mejoras y P3 exploración. El orden respeta dependencias aunque un paso de soporte preceda a otro de prioridad superior. S estima hasta media jornada, M entre media y una jornada, L entre una y dos jornadas por persona. Son estimaciones iniciales, no fechas comprometidas. U = unitaria, I = integración, S = sistema. Rutas abreviadas desde backend/app y frontend/src. Los módulos aún inexistentes son propuestas.
@@ -32,7 +46,7 @@ P0 indica integridad, riesgo de pérdida o evidencia indispensable. P1 cubre el 
 | T19 Evaluar mejora futura | RF-04/05 | Protocolo ML externo al repositorio | T18 y autorización posterior | P3 M | Acordar mínimos por clase, coste CPU, criterio de rechazo y respaldo. No sustituir pesos ni iniciar entrenamiento en esta etapa | I comparar contra referencia independiente cuando haya un candidato autorizado |
 | T20 Informe integrador | RNF-05 y todos los RF/RNF | docs/lab6, README, diagramas y registro | T00, cierre tras T01 y alcance aprobado | P0 M | Cada requisito conduce a diseño, código, prueba y evidencia o a una brecha explícita. Incluir correcciones y nuevas ejecuciones | Revisión cruzada de enlaces, IDs, versión, sumas y reproducción desde clon |
 
-## Plan de pruebas y riesgo
+## Plan de pruebas y riesgo · línea base de etapa 0
 
 El [CSV](evidencia/pruebas.csv) conserva nombres parametrizados, duración y resultado de los 96 casos existentes. La asociación y el nivel son propuestas de trazabilidad. Un validador heredado DXF que acepta DXF y rechaza PNG no verifica la configuración ML. Las pruebas del generador son soporte y no acreditan por sí solas un requisito. Las pruebas de sistema se registran aparte.
 

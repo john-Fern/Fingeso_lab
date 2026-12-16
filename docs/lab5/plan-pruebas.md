@@ -45,7 +45,7 @@ con estas mismas columnas.
 
 ## Funcionalidad Analizar (Persona 3)
 
-T01 · Regresión de análisis en LAB 6. Todas las entradas son imágenes excepto los rechazos explícitos.
+T01 · Regresión de análisis en LAB 6. [Ejecución y evidencias T00–T04](../lab6/incremento-1/README.md). Todas las entradas son imágenes excepto los rechazos explícitos.
 
 | Caso | Requisitos | Nivel, entrada y pasos | Resultado esperado | Ejecución |
 |---|---|---|---|---|

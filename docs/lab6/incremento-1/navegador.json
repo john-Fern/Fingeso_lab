@@ -1,0 +1,162 @@
+{
+  "PF-06 carga 375": 375,
+  "PF-06 carga 1440": 1440,
+  "01_sencillo": {
+    "imagen": [
+      640,
+      480
+    ],
+    "centros": 6,
+    "error_max_px": 0.0016
+  },
+  "01_sencillo F5": {
+    "imagen": [
+      640,
+      480
+    ],
+    "centros": 6,
+    "error_max_px": 0.0016
+  },
+  "PF-06 análisis 1440": 1440,
+  "2x": {
+    "imagen": [
+      640,
+      480
+    ],
+    "centros": 6,
+    "error_max_px": 0.0008
+  },
+  "4x": {
+    "imagen": [
+      640,
+      480
+    ],
+    "centros": 6,
+    "error_max_px": 0.0016
+  },
+  "arrastre": {
+    "imagen": [
+      640,
+      480
+    ],
+    "centros": 6,
+    "error_max_px": 0.0016
+  },
+  "selección": {
+    "imagen": [
+      640,
+      480
+    ],
+    "centros": 6,
+    "error_max_px": 0.0008
+  },
+  "PF-06 análisis 375": 375,
+  "móvil 2x": {
+    "imagen": [
+      640,
+      480
+    ],
+    "centros": 6,
+    "error_max_px": 0.0
+  },
+  "móvil 1x": {
+    "imagen": [
+      640,
+      480
+    ],
+    "centros": 6,
+    "error_max_px": 0.0
+  },
+  "ajustar": {
+    "imagen": [
+      640,
+      480
+    ],
+    "centros": 6,
+    "error_max_px": 0.0016
+  },
+  "reanálisis": {
+    "imagen": [
+      640,
+      480
+    ],
+    "centros": 6,
+    "error_max_px": 0.0016
+  },
+  "recuperación de imagen": "OK",
+  "04_sin_componentes": {
+    "imagen": [
+      640,
+      480
+    ],
+    "centros": 0,
+    "error_max_px": 0
+  },
+  "04_sin_componentes F5": {
+    "imagen": [
+      640,
+      480
+    ],
+    "centros": 0,
+    "error_max_px": 0
+  },
+  "vacío reanálisis": {
+    "imagen": [
+      640,
+      480
+    ],
+    "centros": 0,
+    "error_max_px": 0
+  },
+  "02_intermedio": {
+    "imagen": [
+      960,
+      720
+    ],
+    "centros": 11,
+    "error_max_px": 0.0025
+  },
+  "02_intermedio F5": {
+    "imagen": [
+      960,
+      720
+    ],
+    "centros": 11,
+    "error_max_px": 0.0025
+  },
+  "03_muchos_componentes": {
+    "imagen": [
+      1280,
+      960
+    ],
+    "centros": 24,
+    "error_max_px": 0.0029
+  },
+  "03_muchos_componentes F5": {
+    "imagen": [
+      1280,
+      960
+    ],
+    "centros": 24,
+    "error_max_px": 0.0029
+  },
+  "05_distractores": {
+    "imagen": [
+      960,
+      640
+    ],
+    "centros": 6,
+    "error_max_px": 0.0
+  },
+  "05_distractores F5": {
+    "imagen": [
+      960,
+      640
+    ],
+    "centros": 6,
+    "error_max_px": 0.0
+  },
+  "proyecto inexistente": "OK",
+  "errores_js": [],
+  "chromium": "149.0.7827.55"
+}

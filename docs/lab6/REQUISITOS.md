@@ -1,4 +1,4 @@
-# Trazabilidad de la versión de partida
+# Trazabilidad de requisitos · LAB 6
 
 [Diagnóstico y evidencia](README.md) · [Tareas propuestas](PLAN.md)
 
@@ -20,17 +20,19 @@ No falta una fuente esencial para el diagnóstico. Para cerrar la entrega convie
 
 ## Estado funcional comprobado
 
+Actualizado hasta T04. [Ejecución del primer incremento](incremento-1/README.md) · [Diagnóstico anterior](README.md).
+
 Los identificadores CP corresponden al informe de LAB 5, los PA, PD y PF al plan del equipo. Una referencia a un caso pendiente identifica su criterio, no una ejecución satisfactoria. Los módulos se indican respecto de backend/app, frontend/src y p3_detector_ml.
 
 | ID / prioridad ERS | Estado | Caso de uso, diseño y evidencia | Trabajo |
 |---|---|---|---|
 | RF-01 P1 Cargar | Parcial | Pantalla 01 → routers/carga.py → ServicioPlanos. CP-01 PNG y JPG 201. DXF no entra en la ruta ML | T17 |
 | RF-02 P1 Validar | Implementado para imágenes | CP-02/03 y PP-01 a PP-04. Rechazos por tamaño, extensión y contenido. Falta ampliar al admitir formatos nuevos | T16–17 |
-| RF-03 P1 Visualizar | Pendiente | CP-04. PaginaCarga muestra el nombre. No hay ruta para obtener la planta ni visor en PaginaAnalisis | T03–04 |
+| RF-03 P1 Visualizar | Implementado para PNG/JPEG | CP-04. Miniatura, GET image por ID, visor con zoom, ajuste y desplazamiento, centros y recuperación tras F5. [Evidencia](incremento-1/README.md) | T03–04 completadas |
 | RF-04 P1 Iniciar análisis | Implementado | Pantalla 02 → routers/analisis.py → detector.detect. CP-05 CPU real y CP-14 fallos ensayados con pruebas aisladas | T01 |
-| RF-05 P1 Registrar | Implementado | Deteccion y RepositorioCubicaciones. CP-06 y PA-14. ID, tipo, x e y guardados. No persiste caja ni confianza, opcionales para esta ERS | T05 |
+| RF-05 P1 Registrar | Implementado | Deteccion y RepositorioCubicaciones. CP-06 y PA-14. ID, tipo, x e y guardados. T04 presenta centros sin modificar el contrato. No persiste caja ni confianza, opcionales para esta ERS | T05 |
 | RF-06 P1 Contar vigentes | Parcial | PD-11 a PD-13 y CP-07/08. counter.py y respuesta.py cuentan todas las filas y devuelven ceros. No existen exclusiones | T05–07 |
-| RF-07 P1 Consultar | Implementado para el análisis | GET results, TablaResultados y ListaSimbolos. CP-09/10/11. Listado y totales sobreviven al reinicio | T14 |
+| RF-07 P1 Consultar | Implementado para el análisis | GET results, TablaResultados y ListaSimbolos. CP-09/10/11. Listado y totales sobreviven al reinicio. Desde T04 se puede localizar cada ID con coordenadas | T14 |
 | RF-08 P2 Reclasificar | Pendiente | Pantalla 02 y ServicioCubicacion. Sin edición de categoría en API o UI | T06 |
 | RF-09 P2 Excluir | Pendiente | Deteccion carece de estado de exclusión. El wireframe prevé restauración | T07 |
 | RF-10 P2 Agregar faltante | Pendiente | No hay alta manual con coordenadas y origen MANUAL | T08 |
@@ -46,16 +48,16 @@ Los identificadores CP corresponden al informe de LAB 5, los PA, PD y PF al plan
 
 | ID | Estado y evidencia | Cierre propuesto |
 |---|---|---|
-| RNF-01 Rendimiento | Modificado y verificado en entorno local. El informe de cambios conserva 120 s, traslada la medición al backend local. CP-15 con tres POST de 1920 × 1080 por debajo de 0,15 s cada uno | Conservar la imagen y su hash. Si se exige comparar con Windows de cuatro núcleos y 8 GB, falta repetir en ese perfil |
+| RNF-01 Rendimiento | Modificado y verificado en entorno local. El informe de cambios conserva 120 s, traslada la medición al backend local. CP-15 con tres POST de 1920 × 1080 por debajo de 0,15 s cada uno en etapa 0 y 0,18 s en el incremento 1 | Conservar la imagen y su hash. Si se exige comparar con Windows de cuatro núcleos y 8 GB, falta repetir en ese perfil |
 | RNF-02 Integridad | Parcial. CP-12 SHA-256 sin cambios para ocho entradas y sus copias hasta el análisis. Falta exportación y retirada de copias al confirmar o cancelar | T11–13. No borrar el original del usuario |
-| RNF-03 Usabilidad | Parcial. Carga, análisis y consulta en Chromium. Falta revisar y exportar sin consola. PF-06 reproducido | T02–13 |
+| RNF-03 Usabilidad | Parcial. Carga, análisis y consulta en Chromium. Falta revisar y exportar sin consola. PF-06 corregido en T02 y repetido con el visor a 375 y 1440 px | T02–13 |
 | RNF-04 Consistencia | Pendiente de verificación completa. Coinciden SQL, POST, GET y UI para casos ensayados. Aún no se puede comparar con XLSX | T09–14. Probar tres escenarios con cambios |
 | RNF-05 Versionado | Implementado en LAB 5. CP-13, historial y PR acreditados. Material local de LAB 6 aún sin publicar | T00 y T20. Registrar versión exacta de cada nueva ejecución |
 | RNF-06 Compatibilidad | Pendiente. Sin archivo generado que abrir | T12–13. Abrir el mismo XLSX en Excel y LibreOffice Calc, contrastar categorías y cantidades |
 
 ## Decisiones que evitan pérdida de trabajo
 
-1. Los marcadores pueden usar los centros actuales. Guardar la imagen temporal normalizada, sus dimensiones y el sistema de coordenadas durante la revisión. No hace falta cambiar los pesos ni almacenar todas las cajas.
+1. El visor usa los centros originales y lee las dimensiones de la copia temporal sin modificarla durante la revisión. No hace falta cambiar los pesos ni almacenar todas las cajas.
 2. Reanalizar hoy reemplaza todas las detecciones. Antes de ofrecer correcciones, acordar el bloqueo del reanálisis tras editar o pedir confirmación explícita para descartar cambios. No permitir que un resultado tardío sobrescriba una revisión confirmada.
 3. Separar estado de trabajo recuperable de historial confirmado. Al confirmar se guardan nombre, fecha e ítems finales en una transacción. Limpiar después la copia temporal con reintento seguro. La reexportación usa ítems guardados, no necesita el plano ni ejecutar YOLO.
 4. El catálogo habilita clases conocidas para análisis futuros. Un nombre nuevo no enseña al modelo una clase nueva. Conservar los nombres históricos al reexportar.

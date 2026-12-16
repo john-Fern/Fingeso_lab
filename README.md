@@ -19,4 +19,6 @@ El comando db prepara una contraseña aleatoria en `.runtime/postgres.env` y arr
 
 El lanzador local fija PostgreSQL, PNG/JPEG, 10 MiB y los puertos de LAB 6. La aplicación usa lab6_local. El comando test crea lab6_pytest si falta y recrea sus tablas. El modo heredado de carga se activa solo en pruebas específicas. Para desarrollo manual consultar .env.example. El simulador de Pages no verifica la integración.
 
-[Diagnóstico y pruebas](docs/lab6/README.md) · [Requisitos](docs/lab6/REQUISITOS.md) · [Plan](docs/lab6/PLAN.md).
+Tras subir la imagen, usa + y − para cambiar el zoom y arrastra el plano ampliado. Selecciona un ID después de analizar para centrar su marcador. Ajustar recupera la vista completa. Al recargar se conserva el análisis mientras exista el proyecto y se recupera el plano si su copia sigue disponible.
+
+[Visor, pruebas unitarias y recorrido opcional con Chromium](docs/lab6/incremento-1/README.md) · [Diagnóstico y pruebas](docs/lab6/README.md) · [Requisitos](docs/lab6/REQUISITOS.md) · [Plan](docs/lab6/PLAN.md).
