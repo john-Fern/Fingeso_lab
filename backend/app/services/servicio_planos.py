@@ -113,6 +113,19 @@ class ServicioPlanos:
 
         return PlanoRecibido(nombre_original=Path(nombre).name, ruta_temporal=ruta, n_bytes=len(datos))
 
+    def leer_imagen(self, ruta: str) -> tuple[bytes, str] | None:
+        """RF-03. Solo sirve imágenes dentro del directorio de cargas de la API."""
+        tipos = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg"}
+        try:
+            archivo = Path(ruta).resolve(strict=True)
+            tipo = tipos.get(archivo.suffix.lower())
+            if not tipo or archivo.parent != self.upload_dir.resolve() or not archivo.is_file():
+                return None
+            validar_legibilidad(archivo, raster=True)
+            return archivo.read_bytes(), tipo
+        except (OSError, RuntimeError, ArchivoIlegible):
+            return None
+
     def eliminar_temporal(self, ruta: Path) -> None:
         """Borra la copia temporal (por ejemplo, si falla el registro en la base de datos)."""
         Path(ruta).unlink(missing_ok=True)

@@ -5,7 +5,7 @@ La API solo recibe la petición, delega la validación en ServicioPlanos y el re
 en el repositorio, y traduce los errores a códigos HTTP.
 """
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Path, Response, UploadFile
 
 from app.config import Config, obtener_config
 from app.dependencies import RepositorioPlanos, obtener_repositorio, obtener_servicio_planos
@@ -50,3 +50,23 @@ async def crear_proyecto(
         raise
 
     return {"project_id": project_id, "status": "uploaded"}
+
+
+@router.get("/{project_id}/image", responses={200: {"content": {"image/png": {}, "image/jpeg": {}}}},
+            response_class=Response)
+def obtener_imagen(
+    project_id: int = Path(gt=0, le=2_147_483_647),
+    servicio: ServicioPlanos = Depends(obtener_servicio_planos),
+    repositorio: RepositorioPlanos = Depends(obtener_repositorio),
+) -> Response:
+    """Vista previa por ID. No altera la copia ni devuelve su ubicación."""
+    proyecto = repositorio.buscar_cubicacion(project_id)
+    if proyecto is None:
+        raise HTTPException(404, "El proyecto no existe.")
+    imagen = servicio.leer_imagen(proyecto["ruta_temporal"])
+    if imagen is None:
+        raise HTTPException(404, "La imagen del plano no está disponible.")
+    datos, tipo = imagen
+    return Response(datos, media_type=tipo, headers={
+        "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff",
+    })

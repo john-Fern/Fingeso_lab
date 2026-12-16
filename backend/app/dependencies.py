@@ -21,6 +21,8 @@ from app.services.servicio_planos import ServicioPlanos
 class RepositorioPlanos(Protocol):
     """Lo que la funcionalidad Cargar necesita de RepositorioCubicaciones (P2-01)."""
 
+    def buscar_cubicacion(self, project_id: int) -> dict | None: ...
+
     def crear_plano(self, nombre: str, archivo_original: str, ruta_temporal: str) -> int:
         """Crea el plano y su cubicación en PENDIENTE_ANALISIS. Devuelve el id del plano."""
         ...
