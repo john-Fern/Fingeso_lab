@@ -14,7 +14,7 @@
 
 @media (max-width: 860px) {
   .carga__columnas {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -47,6 +47,7 @@
 
 .carga__acciones {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: 12px;
 }
@@ -64,6 +65,7 @@
 }
 
 .campo__entrada {
+  min-width: 0;
   height: 40px;
   padding: 0 12px;
   border: 1px solid var(--color-borde-fuerte);
@@ -150,6 +152,8 @@
 }
 
 .archivo__formato {
+  max-width: 60px;
+  overflow: hidden;
   display: grid;
   place-items: center;
   min-width: 36px;
@@ -163,6 +167,8 @@
 }
 
 .archivo--aviso .archivo__formato {
+  max-width: 60px;
+  overflow: hidden;
   background: #fef3c7;
   color: var(--color-aviso);
 }
