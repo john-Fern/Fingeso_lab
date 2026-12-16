@@ -11,8 +11,10 @@ from tkinter import filedialog, ttk
 from PIL import Image, ImageTk
 from tools.ml6.evaluate import REFERENCE, ROOT, locate, match, verify
 from tools.ml6.inference import (CATEGORIES, CONTEXT_WEIGHTS, DEFAULT, FOLDER, GEOMETRIES, MODELS, MODES,
-                                 model_for, proposals, read_image, select)
+                                 read_image)
 from tools.ml6.sweep import VALIDATION
+
+from tools.ml6.fusion import MIXED, collect, filter_profile, BASE_CUTS, OPTIMIZED
 
 COLORS = dict(zip(CATEGORIES, ("#cd7200","#2262d5","#008561")))
 PRESETS = {
@@ -26,6 +28,13 @@ AVAILABLE = MODELS | {k:v for k,v in CONTEXT_WEIGHTS.items() if v[0].is_file()}
 for name in sorted(CONTEXT_WEIGHTS):
     if name in AVAILABLE:
         PRESETS["Contexto "+name[-1]] = (name, "original", DEFAULT)
+for model, (geom, cuts) in OPTIMIZED.items():
+    if model in AVAILABLE:
+        PRESETS[model[-1]+" optimizado"] = (model, geom, cuts)
+if "contexto-A" in AVAILABLE and MODELS["last"][0].is_file():
+    for model, label in zip(MIXED, ("Especialistas", "Base + luminarias A")):
+        AVAILABLE[model] = None
+        PRESETS[label] = (model, OPTIMIZED["contexto-A"][0], (OPTIMIZED["contexto-A"][1][0], *BASE_CUTS[1:]))
 GEOMS = dict(zip(("Original · 640 / 128", "Escala 67 %", "Escala 125 %", "512 / 128",
                   "768 / 128","640 / 0","640 / 256"), GEOMETRIES))
 FILTERS = dict(zip(("Región + NMS","Solo NMS","Solo región","Sin filtro global"), MODES))
@@ -83,9 +92,7 @@ class Engine:
         if key in self.blocked:
             raise ValueError("Imagen reservada. Seleccione un plano de desarrollo.")
         image = read_image(path)
-        if model not in self.models:
-            self.models[model] = model_for(model)
-        boxes, seconds = proposals(self.models[model], path, GEOMETRIES[geometry])
+        boxes, seconds = collect(path,model,geometry,self.models)
         return image, boxes, seconds, self.truth.get(key)
 
 
@@ -244,7 +251,7 @@ class Viewer:
 
     def refresh(self):
         cuts = tuple(s.get()/100 for s in self.sliders)
-        self.pred = select(self.boxes,cuts,FILTERS[self.mode.get()]) if self.image else []
+        self.pred = filter_profile(self.boxes,self.config[1],cuts,FILTERS[self.mode.get()]) if self.image else []
         counts = Counter(p["type"] for p in self.pred)
         for k,label,t in zip(CATEGORIES,self.labels,cuts):
             label.config(text=f"{k.capitalize()}   {counts[k]}      ≥ {t:.2f}")
