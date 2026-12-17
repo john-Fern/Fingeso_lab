@@ -10,11 +10,11 @@ from tkinter import filedialog, ttk
 
 from PIL import Image, ImageTk
 from tools.ml6.evaluate import REFERENCE, ROOT, locate, match, verify
-from tools.ml6.inference import (CATEGORIES, CONTEXT_WEIGHTS, DEFAULT, FOLDER, GEOMETRIES, MODELS, MODES,
+from tools.ml6.inference import (CATEGORIES, COMBINED_WEIGHTS, CONTEXT_WEIGHTS, DEFAULT, FOLDER, GEOMETRIES, MODELS, MODES,
                                  read_image)
 from tools.ml6.sweep import VALIDATION
 
-from tools.ml6.fusion import MIXED, collect, filter_profile, BASE_CUTS, OPTIMIZED
+from tools.ml6.fusion import MIXED, ROUTES, alternatives, collect, filter_profile, BASE_CUTS, OPTIMIZED
 
 COLORS = dict(zip(CATEGORIES, ("#cd7200","#2262d5","#008561")))
 PRESETS = {
@@ -35,6 +35,28 @@ if "contexto-A" in AVAILABLE and MODELS["last"][0].is_file():
     for model, label in zip(MIXED, ("Especialistas", "Base + luminarias A")):
         AVAILABLE[model] = None
         PRESETS[label] = (model, OPTIMIZED["contexto-A"][0], (OPTIMIZED["contexto-A"][1][0], *BASE_CUTS[1:]))
+for key, weights in COMBINED_WEIGHTS.items():
+    if weights[0].is_file():
+        AVAILABLE[key] = weights
+if "combinado-last" in AVAILABLE:
+    PRESETS["Combinado · última época"] = ("combinado-last", "original", DEFAULT)
+if "combinado" in AVAILABLE:
+    cuts = (.35, .35, .60)
+    AVAILABLE["combinado-multi"] = None
+    PRESETS.update({
+        "Combinado inicial": ("combinado", "original", DEFAULT),
+        "Combinado ajustado": ("combinado", "original", cuts),
+        "Combinado 512": ("combinado", "segmento_512", cuts),
+        "Combinado multiescala": ("combinado-multi", "segmento_512", cuts),
+    })
+    labels = {"por-clase-768": "Combinado · tomas 768", "por-clase": "Combinado por clase",
+              "especialistas-I": "Especialistas I", "especialistas-LI": "Especialistas L+I"}
+    for profile, config in alternatives(cuts).items():
+        key = config[0]
+        if all(name in AVAILABLE and (AVAILABLE[name] is None or AVAILABLE[name][0].is_file())
+               for name, _ in ROUTES[key]):
+            AVAILABLE[key] = None
+            PRESETS[labels[profile]] = config
 GEOMS = dict(zip(("Original · 640 / 128", "Escala 67 %", "Escala 125 %", "512 / 128",
                   "768 / 128","640 / 0","640 / 256"), GEOMETRIES))
 FILTERS = dict(zip(("Región + NMS","Solo NMS","Solo región","Sin filtro global"), MODES))
@@ -130,7 +152,7 @@ class Viewer:
 
         self.profile = combo("Configuración rápida", PRESETS, self.preset)
         self.model = combo("Pesos", AVAILABLE, self.changed)
-        self.geometry = combo("Segmento / solape en px", GEOMS, self.changed)
+        self.geometry = combo("Segmento principal / solape", GEOMS, self.changed)
         self.mode = combo("Duplicados", FILTERS, self.changed)
         self.sliders, self.labels = [], []
         self.link = tk.BooleanVar(value=False)

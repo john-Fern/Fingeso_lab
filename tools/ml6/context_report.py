@@ -133,8 +133,8 @@ def fmt(x):
     return f"{float(x):.3f}".replace(".",",") if x!="" else "—"
 
 
-def learning(name):
-    runs=BASE/name
+def learning(name, folder=BASE):
+    runs=folder/name
     history=read(runs/"results.csv")
     summary=json.loads((runs/"summary.json").read_text())
     n=len(history)
@@ -150,7 +150,7 @@ def learning(name):
             x=48+393*i/max(1,n-1)
             value=float(r[f"metrics/{key}(B)"])
             y=215-190*value
-            if key=="mAP50":
+            if key=="mAP50" and (n<=16 or i%2==0 or i==n-1):
                 parts.append(f'<text x="{x-4}" y="238" font-size="13">{i+1}</text>')
             points.append(f"{x},{y}")
             parts.append(f'<circle cx="{x}" cy="{y}" r="4" fill="{color}">'

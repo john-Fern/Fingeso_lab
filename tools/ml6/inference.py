@@ -22,6 +22,13 @@ CONTEXT_WEIGHTS = {
     "contexto-A": (ROOT/".runtime/contexto/A/weights/best.pt",
                    "e5cd3dfe0fe55302384f94a5fa73b0c037443f92c9ce75d10a95419111e9b341"),
 }
+COMBINED_DIR = ROOT/".runtime/fusion/combinado/runs/combinado/weights"
+COMBINED_WEIGHTS = {
+    "combinado": (COMBINED_DIR/"best.pt",
+                  "03f749c294605e5a681c66c2ed1e1540a515b600bf7ecef905007938392515b0"),
+    "combinado-last": (COMBINED_DIR/"last.pt",
+                       "c9e5f56dcced9f6f3e0b424a1c7a669fe71b6997b13a28ed56042e3048acbc3c"),
+}
 THRESHOLDS = (.25, .30, .35, .40, .45, .50, .60, .70)
 DEFAULT = (.35, .35, .25)
 
@@ -47,7 +54,7 @@ MODES = ("ambas", "solo_nms", "solo_region", "ninguna")
 
 
 def model_for(name):
-    path, digest = (MODELS | CONTEXT_WEIGHTS)[name]
+    path, digest = (MODELS | CONTEXT_WEIGHTS | COMBINED_WEIGHTS)[name]
     verify(path, digest)
     return _create_model(path)
 

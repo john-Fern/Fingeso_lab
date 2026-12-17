@@ -75,13 +75,18 @@ def benchmark(profile):
     config=wins.get("contexto-A" if profile in MIXED else profile,dict(cuts=BASE_CUTS,geometry=GEOM))
     geom=config["geometry"]
     cuts=(config["cuts"][0],*BASE_CUTS[1:]) if profile in MIXED else config["cuts"]
+    measure(profile, profile, geom, cuts, OUT)
+
+
+def measure(profile, model, geom, cuts, folder, *, combined=False):
+    """Una ejecución por proceso con idéntico calentamiento para cada perfil."""
     models={}
     process=psutil.Process()
     initial=process.memory_info().rss
     def run(path):
-        return filter_profile(collect(path,profile,geom,models)[0],profile,cuts)
+        return filter_profile(collect(path,model,geom,models)[0],model,cuts)
     run(ROOT/"tests/fixtures/ml/01_sencillo.png")
-    dest=OUT/profile
+    dest=folder/profile
     dest.mkdir()
     detail=[]
     groups=defaultdict(list)
@@ -102,7 +107,11 @@ def benchmark(profile):
         scores=counts(gt,pred)
         for level,key in [("grupo",group),("proyecto",PROJECT[name]),("plano",name)]:
             groups[level,key].append(scores)
-        annotate(path,gt,pred,match(gt,pred),dest/(name+".png"))
+        pairs=match(gt,pred)
+        if combined:
+            groups["grupo","total85"].append(scores)
+            (dest/(name+".json")).write_text(json.dumps(dict(pred=pred,objects=gt,pairs=pairs)))
+        annotate(path,gt,pred,pairs,dest/(name+".png"))
     for (level,key),items in groups.items():
         per,overall=aggregate(items)
         for c,row in zip((*CATEGORIES,"global"),[*per,overall]):
@@ -110,8 +119,9 @@ def benchmark(profile):
                                **{k:row[k] for k in ("tp","fp","fn","precision","recall","f1")}))
     write_csv(dest/"metrics.csv",detail)
     timings=[]
-    for key in ("historico","adicional",*PROJECT):
-        names=[n for g,n,_,_ in records if key in (g,n)]
+    keys = ("historico","adicional",*PROJECT)
+    for key in (*keys,"total85") if combined else keys:
+        names=[n for g,n,_,_ in records if key in (g,n,"total85")]
         samples=[sum(times[n][i] for n in names) for i in range(3)]
         timings.append(dict(profile=profile,name=key,median_s=median(samples),runs_s=samples,
                             initial_mib=initial/2**20,rss_mib=mem.rss/2**20,peak_mib=mem.peak_wset/2**20))

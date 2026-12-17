@@ -1,6 +1,6 @@
 """Perfiles experimentales en píxeles del raster de entrada."""
 from p3_detector_ml.geometry import iou, GLOBAL_IOU
-from tools.ml6.inference import GEOMETRIES, proposals, select, model_for
+from tools.ml6.inference import CATEGORIES, GEOMETRIES, Geometry, proposals, select, model_for
 
 BASE_CUTS = (.60,.50,.35)
 OPTIMIZED = {
@@ -10,8 +10,44 @@ OPTIMIZED = {
 GEOM = "segmento_768"
 MIXED = ("especialistas","complemento")
 
+# El selector de geometría controla la primera pasada para luminarias.
+# Los demás segmentos quedan fijos para aislar el efecto de cada especialista.
+ROUTES = {
+    "especialistas-I": (("contexto-A", None), ("last", GEOM), ("combinado", "original")),
+    "especialistas-LI": (("combinado-multi", None), ("last", GEOM), ("combinado", "original")),
+    "combinado-768": (("combinado-multi", None), ("combinado", GEOM), ("combinado", "original")),
+    "combinado-clase": (("combinado-multi", None), ("combinado", "original"),
+                        ("combinado", "original")),
+}
+
+
+def alternatives(cuts):
+    """Aislar el cambio de interruptores, luego el de luces y el coste de una red."""
+    lights, sockets, _ = (OPTIMIZED["contexto-A"][1][0], *BASE_CUTS[1:])
+    return {
+        "especialistas-I": ("especialistas-I", "segmento_512", (lights, sockets, cuts[2])),
+        "especialistas-LI": ("especialistas-LI", "segmento_512", (cuts[0], sockets, cuts[2])),
+        "por-clase-768": ("combinado-768", "segmento_512", (cuts[0], sockets, cuts[2])),
+        "por-clase": ("combinado-clase", "segmento_512", cuts),
+    }
+
 
 def collect(path, profile, geom, models):
+    if profile in ROUTES:
+        routed, seen = [], {}
+        seconds = 0.
+        for category, (source, fixed) in zip(CATEGORIES, ROUTES[profile]):
+            key = (source, fixed or geom)
+            if key not in seen:
+                seen[key], elapsed = collect(path, *key, models)
+                seconds += elapsed
+            routed.extend(b for b in seen[key] if b["type"] == category)
+        return routed, seconds
+    if profile == "combinado-multi":
+        primary, t1 = collect(path, "combinado", geom, models)
+        # El segundo segmento comprime los símbolos grandes al 50 % para YOLO.
+        secondary, t2 = proposals(models["combinado"], path, Geometry(tile=1280))
+        return primary + secondary, t1 + t2
     sources = ("last","contexto-A") if profile in MIXED else (profile,)
     boxes = {}
     seconds = 0.
