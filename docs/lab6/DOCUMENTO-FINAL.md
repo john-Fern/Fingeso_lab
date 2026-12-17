@@ -1,8 +1,11 @@
 # CubicaPlanos · Documento técnico final
 
 **Fundamentos de Ingeniería de Software · LAB6 · Plan de pruebas y documentación técnica final**
+
 Universidad de Santiago de Chile · Profesor Joaquín Macías Cáceres
+
 Equipo: Bryan Alcarruz (análisis y modelo), Jonathan Fernández (revisión de la cubicación), Boris Troncoso (resultados, exportación, historial y catálogo)
+
 Repositorio: <https://github.com/john-Fern/Fingeso_lab> · 17-12-2026
 
 Este documento junta en un solo recorrido lo que hicimos durante el semestre: el problema, la ERS, el diseño UML, la arquitectura, la implementación y las pruebas. Está pensado para que alguien que no participó pueda seguir el sistema desde el problema hasta la evidencia, y es la base de la presentación del LAB7. Cada sección enlaza al detalle que vive en el repositorio.
@@ -94,7 +97,7 @@ classDiagram
         id
         nombre
         archivo_original
-        ruta_temporal (0..1)
+        ruta_temporal [0..1]
     }
     class Cubicacion {
         id
@@ -173,31 +176,29 @@ Solo PENDIENTE_REVISION admite cambios y solo REVISADA se puede exportar. Cada e
 
 ```mermaid
 sequenceDiagram
-    actor P as Proyectista
-    participant F as Frontend (Pantalla 03 o 04)
-    participant A as ApiRest (routers/exportacion.py)
+    participant F as Frontend
+    participant A as ApiRest
     participant S as ServicioCubicacion
-    participant R as RepositorioCubicaciones
+    participant R as Repositorio
     participant X as ExportadorXLSX
-    P->>F: Descargar planilla (XLSX)
-    F->>A: GET /api/projects/{id}/export
+    F->>A: GET /export
     A->>S: exportar(id)
     S->>R: buscar_cubicacion(id)
     alt no existe
-        S-->>A: ProyectoNoExiste
         A-->>F: 404
     else no está REVISADA
-        S-->>A: EstadoNoPermitido (motivo según el estado)
-        A-->>F: 409 y el motivo, sin cambios
+        S-->>A: EstadoNoPermitido
+        A-->>F: 409 con el motivo
     else REVISADA
-        S->>R: items_confirmados(id) y listar_detecciones(id)
-        S->>X: exportar(DatosPlanilla)
-        X-->>S: bytes del XLSX
-        S-->>A: Planilla (nombre, contenido)
-        A-->>F: 200 con el archivo cubicacion-{id}-{nombre}.xlsx
-        F-->>P: el navegador guarda el archivo
+        S->>R: items_confirmados(id)
+        S->>X: exportar(datos)
+        X-->>S: bytes XLSX
+        S-->>A: Planilla
+        A-->>F: 200 y el archivo
     end
 ```
+
+El proyectista presiona «Descargar planilla (XLSX)» en la Pantalla 03 o en el historial (Pantalla 04). La ruta está en `routers/exportacion.py`; si la cubicación no existe o no está revisada responde 404 o 409 sin cambiar nada, y si está revisada entrega `cubicacion-{id}-{nombre}.xlsx`, que el navegador guarda como una descarga normal.
 
 La reexportación desde el historial usa exactamente la misma secuencia: no necesita el plano ni ejecutar el modelo.
 
