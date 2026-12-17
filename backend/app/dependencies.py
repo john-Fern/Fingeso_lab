@@ -15,6 +15,8 @@ from sqlalchemy.exc import SQLAlchemyError
 from app.config import Config, obtener_config
 from app.database import abrir_sesion
 from app.database.repositorio import RepositorioCubicaciones
+from app.services.servicio_catalogo import ServicioCatalogo
+from app.services.servicio_cubicacion import ServicioCubicacion
 from app.services.servicio_planos import ServicioPlanos
 
 
@@ -58,3 +60,17 @@ def obtener_repositorio(config: Config = Depends(obtener_config)) -> Iterator[Re
 
 def obtener_servicio_planos(config: Config = Depends(obtener_config)) -> ServicioPlanos:
     return ServicioPlanos(Path(config.upload_dir), raster=os.getenv("LAB5_LOCAL_ML", "1") == "1")
+
+
+def obtener_servicio_cubicacion(
+    repositorio=Depends(obtener_repositorio),
+    planos: ServicioPlanos = Depends(obtener_servicio_planos),
+) -> ServicioCubicacion:
+    """LAB6 · T06 a T11. Reglas de revisión sobre el mismo repositorio de la petición."""
+    return ServicioCubicacion(repositorio, planos)
+
+
+def obtener_servicio_catalogo(repositorio=Depends(obtener_repositorio)) -> ServicioCatalogo:
+    """LAB6 · T15. El catálogo usa la misma sesión que el resto de la petición (FastAPI
+    reutiliza obtener_repositorio dentro de una misma petición)."""
+    return ServicioCatalogo(repositorio.catalogo())

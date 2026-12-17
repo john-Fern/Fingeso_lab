@@ -132,6 +132,42 @@ class ServicioPlanos:
         """Borra la copia temporal (por ejemplo, si falla el registro en la base de datos)."""
         Path(ruta).unlink(missing_ok=True)
 
+    def _copia_propia(self, ruta: str | None) -> Path | None:
+        """La ruta solo cuenta como copia de trabajo si está directamente en UPLOAD_DIR."""
+        if not ruta:
+            return None
+        archivo = Path(ruta).resolve()
+        return archivo if archivo.parent == self.upload_dir.resolve() else None
+
+    def dimensiones(self, ruta: str | None) -> tuple[int, int] | None:
+        """LAB6 · T08. Ancho y alto en píxeles de la copia de trabajo, o None si no está disponible.
+
+        Sirve para validar que un símbolo agregado a mano quede dentro del plano.
+        """
+        archivo = self._copia_propia(ruta)
+        if archivo is None or not archivo.is_file():
+            return None
+        try:
+            from PIL import Image
+
+            with Image.open(archivo) as imagen:
+                return imagen.size
+        except (OSError, ImportError, ValueError):
+            return None
+
+    def retirar_copia(self, ruta: str | None) -> bool:
+        """LAB6 · T11. Borra la copia de trabajo tras confirmar o cancelar (RNF-02).
+
+        Nunca borra un archivo fuera de UPLOAD_DIR: en ese caso no toca nada y devuelve True,
+        porque esa ruta no es una copia del sistema. Si la copia ya no existe, también da True.
+        Si el sistema operativo impide borrarla, deja que el OSError suba para reintentar después.
+        """
+        archivo = self._copia_propia(ruta)
+        if archivo is None:
+            return True
+        archivo.unlink(missing_ok=True)
+        return True
+
 
 def recibir_plano(nombre: str, datos: bytes, max_bytes: int, upload_dir: Path) -> PlanoRecibido:
     """Atajo funcional de ServicioPlanos.recibir_plano."""

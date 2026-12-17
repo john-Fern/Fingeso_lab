@@ -32,8 +32,10 @@ def test_pa11_tablas_con_nombres_acordados(motor_bd):
         for tabla in ("plano", "cubicacion", "deteccion")
     }
     assert columnas["plano"] == {"id", "nombre", "archivo_original", "ruta_temporal"}
-    assert columnas["cubicacion"] == {"id", "plano_id", "estado", "motivo_error"}
-    assert columnas["deteccion"] == {"id", "cubicacion_id", "tipo", "x", "y"}
+    # LAB6 · T05 amplió cubicacion y deteccion; las columnas de T00 se mantienen.
+    assert columnas["cubicacion"] == {"id", "plano_id", "estado", "motivo_error", "version", "fecha_revision"}
+    assert columnas["deteccion"] == {"id", "cubicacion_id", "tipo", "x", "y",
+                                     "origen", "tipo_original", "excluida"}
 
 
 def test_pa12_crear_plano_deja_cubicacion_pendiente_de_analisis(nuevo_repositorio):
@@ -174,6 +176,8 @@ def test_pa22_estados_expuestos_en_la_api():
         "PENDIENTE_ANALISIS": "uploaded",
         "PENDIENTE_REVISION": "analyzed",
         "FALLIDA": "failed",
+        "REVISADA": "reviewed",  # LAB6 · T09
+        "CANCELADA": "cancelled",  # LAB6 · T11
     }
 
 

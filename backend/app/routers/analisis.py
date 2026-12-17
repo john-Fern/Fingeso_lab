@@ -2,8 +2,9 @@
 from contextlib import AbstractContextManager
 from typing import Protocol
 
-from fastapi import APIRouter, Depends, HTTPException
-from app.dependencies import obtener_repositorio
+from fastapi import APIRouter, Depends, HTTPException, Query
+from app.dependencies import obtener_repositorio, obtener_servicio_catalogo
+from app.services.servicio_catalogo import ServicioCatalogo, filtrar_habilitadas
 from p3_detector_ml import (
     detect, PlanoIlegibleError, ModeloNoDisponibleError,
     DependenciaNoDisponibleError, InferenciaError,
@@ -21,10 +22,16 @@ class RepositorioAnalisis(Protocol):
     def armar_respuesta(self, project_id: int) -> dict: ...
 
 
+# LAB6 · T06 (Jon): un reanálisis no puede pisar una revisión en silencio.
+FINALES = {"REVISADA": "ya fue confirmada", "CANCELADA": "fue cancelada"}
+
+
 @router.post("/{project_id}/analyze")
 def analizar_proyecto(
     project_id: int,
+    discard_changes: bool = Query(False, description="Confirma que se descartan las correcciones manuales."),
     repositorio: RepositorioAnalisis = Depends(obtener_repositorio),
+    catalogo: ServicioCatalogo = Depends(obtener_servicio_catalogo),
 ) -> dict:
     # Ruta síncrona: FastAPI la ejecuta en su pool; no bloquea el bucle async.
     failure = None
@@ -32,6 +39,13 @@ def analizar_proyecto(
         proyecto = repositorio.buscar_cubicacion(project_id)
         if proyecto is None:
             raise HTTPException(404, "El proyecto no existe.")
+        if proyecto["estado"] in FINALES:
+            raise HTTPException(409, f"La cubicación {FINALES[proyecto['estado']]} y no se puede volver a analizar.")
+        correcciones = proyecto.get("correcciones", 0)
+        if correcciones and not discard_changes:
+            raise HTTPException(
+                409, f"La cubicación tiene {correcciones} correcciones manuales. "
+                "Volver a analizar las descarta; confírmalo para continuar.")
         try:
             detecciones = detect(proyecto["ruta_temporal"])
         except PlanoIlegibleError as error:
@@ -44,6 +58,8 @@ def analizar_proyecto(
             repositorio.marcar_fallida(project_id, str(error))
             failure = HTTPException(500, "No se pudo completar el análisis.")
         else:
+            # LAB6 · T15 (Boris): solo se registran las categorías habilitadas en el catálogo (RF-13).
+            detecciones = filtrar_habilitadas(detecciones, catalogo.habilitadas())
             repositorio.reemplazar_detecciones(project_id, detecciones)
             resultado = repositorio.armar_respuesta(project_id)
     # El estado FALLIDA debe persistir antes de propagar el error HTTP.

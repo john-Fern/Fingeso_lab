@@ -34,11 +34,17 @@ _candado = Lock()
 
 
 def crear_tablas(database_url: str) -> None:
-    """Crea las tablas que falten. No borra ni modifica tablas existentes."""
-    import app.models  # noqa: F401  (registra plano, cubicacion y deteccion en Base.metadata)
+    """Crea las tablas que falten y aplica las migraciones pendientes (LAB6 · T05).
+
+    No borra tablas ni filas: las columnas nuevas se agregan con migraciones versionadas.
+    """
+    import app.models  # noqa: F401  (registra las tablas en Base.metadata)
+    from app.database.migraciones import actualizar_esquema
 
     with _candado:
-        Base.metadata.create_all(obtener_engine(database_url))
+        motor = obtener_engine(database_url)
+        Base.metadata.create_all(motor)
+        actualizar_esquema(motor)
         _tablas_creadas.add(database_url)
 
 

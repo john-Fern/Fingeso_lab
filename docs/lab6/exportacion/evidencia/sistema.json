@@ -1,0 +1,31 @@
+{
+  "EX-S01": {
+    "sencilla": {
+      "project_id": 1,
+      "conteo": [
+        2,
+        2,
+        2,
+        6
+      ]
+    },
+    "corregida": {
+      "project_id": 2,
+      "conteo": [
+        1,
+        2,
+        3,
+        6
+      ]
+    },
+    "vacia": {
+      "project_id": 3,
+      "conteo": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

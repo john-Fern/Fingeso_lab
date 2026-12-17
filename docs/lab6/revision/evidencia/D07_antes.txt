@@ -1,0 +1,13 @@
+16-12-2026 · Regresión completa tras ampliar el contrato (T05), antes de ajustar las aserciones
+FAILED backend/tests/test_analisis_ml.py::test_cpu_matches_saved_predictions_and_contract[01_sencillo]
+FAILED backend/tests/test_analisis_ml.py::test_cpu_matches_saved_predictions_and_contract[02_intermedio]
+FAILED backend/tests/test_analisis_ml.py::test_cpu_matches_saved_predictions_and_contract[03_muchos_componentes]
+FAILED backend/tests/test_analisis_ml.py::test_cpu_matches_saved_predictions_and_contract[04_sin_componentes]
+FAILED backend/tests/test_analisis_ml.py::test_cpu_matches_saved_predictions_and_contract[05_distractores]
+FAILED backend/tests/test_respuesta.py::test_pa24_armar_respuesta_cumple_el_contrato
+FAILED backend/tests/test_resultados.py::test_pa29_plano_sin_coincidencias_es_200_vacio[sqlite]
+FAILED backend/tests/test_resultados.py::test_pa29_plano_sin_coincidencias_es_200_vacio[postgres]
+FAILED tests/test_ml_fixtures.py::MLFixtureTests::test_generator_is_reproducible_without_external_assets  (también falla en main en Linux: ambiente)
+FAILED backend/tests/test_repositorio.py::test_pa11_tablas_con_nombres_acordados[sqlite]  (corrida anterior con -x)
+9 failed, 99 passed, 2 skipped in 41.13s
+Causa: las pruebas exigían el conjunto exacto de claves de LAB5 ({id,type,x,y} y {project_id,status,symbols,counts,total}).

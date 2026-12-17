@@ -1,0 +1,41 @@
+{
+  "EX-S05 exportar sin confirmar": {
+    "status": 409,
+    "detail": "Confirma la revisión antes de exportar la planilla."
+  },
+  "EX-S04 descarga Pantalla 03": {
+    "archivo": "cubicacion-1-ex-s04-casa-sencilla.xlsx",
+    "partidas": [
+      2,
+      2,
+      2,
+      6
+    ]
+  },
+  "EX-S05 fallo de red y reintento": "OK, versión sin cambios",
+  "EX-S08 Pantalla 03 375 px": 375,
+  "EX-S08 Pantalla 04 375 px": 375,
+  "EX-S06 historial": {
+    "primera_fila": [
+      "17-12-2026, 7:58 a. m.",
+      "2",
+      "2",
+      "2",
+      "6",
+      "Descargar XLSX"
+    ],
+    "reexportada": "cubicacion-1-ex-s04-casa-sencilla.xlsx"
+  },
+  "EX-S08 Pantalla 05 375 px": 375,
+  "EX-S07 catálogo": {
+    "proyecto": "2",
+    "conteo": [
+      2,
+      2,
+      0,
+      4
+    ]
+  },
+  "navegador": "159.0.4402.55",
+  "errores_js": []
+}

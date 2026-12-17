@@ -43,11 +43,18 @@ def test_pa24_armar_respuesta_cumple_el_contrato():
 
     respuesta = armar_respuesta(cubicacion, simbolos)
 
-    assert set(respuesta) == {"project_id", "status", "symbols", "counts", "total"}
+    # LAB6 · T05: el contrato suma version, reviewed_at y corrections, y en cada símbolo
+    # origin, excluded y original_type. Las claves de LAB5 siguen iguales (D07).
+    assert set(respuesta) == {"project_id", "status", "symbols", "counts", "total",
+                              "version", "reviewed_at", "corrections"}
     assert respuesta["project_id"] == 7
     assert respuesta["status"] == "analyzed"
-    assert respuesta["symbols"] == simbolos
-    assert all(set(s) == {"id", "type", "x", "y"} for s in respuesta["symbols"])
+    assert [{k: s[k] for k in ("id", "type", "x", "y")} for s in respuesta["symbols"]] == simbolos
+    assert all(set(s) == {"id", "type", "x", "y", "origin", "excluded", "original_type"}
+               for s in respuesta["symbols"])
+    assert all(s["origin"] == "auto" and s["excluded"] is False and s["original_type"] == s["type"]
+               for s in respuesta["symbols"])
+    assert respuesta["corrections"] == 0
     assert respuesta["counts"] == {"luminaria": 2, "enchufe": 2, "interruptor": 2}
     assert respuesta["total"] == 6 == sum(respuesta["counts"].values())
 
@@ -58,6 +65,9 @@ def test_pa24_armar_respuesta_cumple_el_contrato():
         "symbols": [],
         "counts": {"luminaria": 0, "enchufe": 0, "interruptor": 0},
         "total": 0,
+        "version": 1,
+        "reviewed_at": None,
+        "corrections": 0,
     }
 
 

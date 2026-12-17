@@ -8,14 +8,34 @@
  */
 
 import { EXTENSIONES_PERMITIDAS, MAX_UPLOAD_BYTES, MAX_UPLOAD_MB } from '../constants/archivo';
-import type { ErrorApi, ProyectoCreado, ResultadoAnalisis } from '../types';
-import { resultadoEjemplo } from './datosEjemplo';
+import type {
+  ArchivoDescargado, ErrorApi, EstadoCatalogo, ProyectoCreado, ResultadoAnalisis, ResumenHistorial, TipoSimbolo,
+} from '../types';
+import { nombreDesdeContentDisposition } from '../utils/descarga';
+import { resultadoEjemplo, simularCatalogo, simularRevision } from './datosEjemplo';
 
 export interface ClienteApi {
   crearProyecto(nombre: string, archivo: File): Promise<ProyectoCreado>;
-  analizar(id: number): Promise<ResultadoAnalisis>;
+  /** `descartar` confirma que se pierden las correcciones manuales (409 si hay y no se confirma). */
+  analizar(id: number, descartar?: boolean): Promise<ResultadoAnalisis>;
   obtenerResultados(id: number): Promise<ResultadoAnalisis>;
+  /** LAB6 · T06 a T11. Todas reciben la versión que se está viendo y devuelven la cubicación completa. */
+  reclasificar(id: number, simbolo: number, tipo: TipoSimbolo, version: number): Promise<ResultadoAnalisis>;
+  cambiarExclusion(id: number, simbolo: number, excluida: boolean, version: number): Promise<ResultadoAnalisis>;
+  agregarSimbolo(id: number, tipo: TipoSimbolo, x: number, y: number, version: number): Promise<ResultadoAnalisis>;
+  confirmar(id: number, version: number): Promise<ResultadoAnalisis>;
+  cancelar(id: number, version: number): Promise<ResultadoAnalisis>;
+  /** LAB6 · T12 a T15 (Persona 2): planilla, historial y catálogo. */
+  descargarPlanilla(id: number): Promise<ArchivoDescargado>;
+  obtenerHistorial(filtro: string): Promise<ResumenHistorial[]>;
+  obtenerCatalogo(): Promise<EstadoCatalogo>;
+  guardarCatalogo(habilitadas: TipoSimbolo[]): Promise<EstadoCatalogo>;
 }
+
+const ERROR_CONEXION: ErrorApi = {
+  status: 0,
+  detail: 'No se pudo conectar con el servidor. Revisa que la API esté en ejecución.',
+};
 
 export const API_URL = (import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8006').replace(/\/$/, '');
 export const USE_MOCK = import.meta.env.VITE_USE_MOCK === 'true';
@@ -69,13 +89,66 @@ const clienteHttp: ClienteApi = {
     // Sin Content-Type: el navegador arma el multipart con su boundary.
     return pedir<ProyectoCreado>('/api/projects', { method: 'POST', body: formulario });
   },
-  analizar(id) {
-    return pedir<ResultadoAnalisis>(`/api/projects/${id}/analyze`, { method: 'POST' });
+  analizar(id, descartar = false) {
+    const consulta = descartar ? '?discard_changes=true' : '';
+    return pedir<ResultadoAnalisis>(`/api/projects/${id}/analyze${consulta}`, { method: 'POST' });
   },
   obtenerResultados(id) {
     return pedir<ResultadoAnalisis>(`/api/projects/${id}/results`, { method: 'GET' });
   },
+  reclasificar(id, simbolo, tipo, version) {
+    return enviarJson('PATCH', `/api/projects/${id}/symbols/${simbolo}`, { type: tipo, version });
+  },
+  cambiarExclusion(id, simbolo, excluida, version) {
+    return enviarJson('PATCH', `/api/projects/${id}/symbols/${simbolo}`, { excluded: excluida, version });
+  },
+  agregarSimbolo(id, tipo, x, y, version) {
+    return enviarJson('POST', `/api/projects/${id}/symbols`, { type: tipo, x, y, version });
+  },
+  confirmar(id, version) {
+    return enviarJson('POST', `/api/projects/${id}/confirm`, { version });
+  },
+  cancelar(id, version) {
+    return enviarJson('POST', `/api/projects/${id}/cancel`, { version });
+  },
+  async descargarPlanilla(id) {
+    let respuesta: Response;
+    try {
+      respuesta = await fetch(`${API_URL}/api/projects/${id}/export`, { method: 'GET' });
+    } catch {
+      throw ERROR_CONEXION;
+    }
+    if (!respuesta.ok) {
+      const error: ErrorApi = { status: respuesta.status, detail: await leerDetalle(respuesta) };
+      throw error;
+    }
+    const nombre = nombreDesdeContentDisposition(respuesta.headers.get('Content-Disposition'), `cubicacion-${id}.xlsx`);
+    return { blob: await respuesta.blob(), nombre };
+  },
+  async obtenerHistorial(filtro) {
+    const consulta = filtro.trim() ? `?q=${encodeURIComponent(filtro.trim())}` : '';
+    const datos = await pedir<{ items: ResumenHistorial[] }>(`/api/history${consulta}`, { method: 'GET' });
+    return datos.items;
+  },
+  obtenerCatalogo() {
+    return pedir<EstadoCatalogo>('/api/catalog', { method: 'GET' });
+  },
+  guardarCatalogo(habilitadas) {
+    return pedir<EstadoCatalogo>('/api/catalog', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ enabled: habilitadas }),
+    });
+  },
 };
+
+function enviarJson(metodo: 'POST' | 'PATCH', ruta: string, cuerpo: object): Promise<ResultadoAnalisis> {
+  return pedir<ResultadoAnalisis>(ruta, {
+    method: metodo,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(cuerpo),
+  });
+}
 
 const esperar = (ms: number) => new Promise((resolver) => setTimeout(resolver, ms));
 
@@ -95,11 +168,53 @@ const clienteSimulado: ClienteApi = {
   },
   async analizar(id) {
     await esperar(800);
-    return resultadoEjemplo(id);
+    return simularRevision.reiniciar(simularCatalogo.aplicar(resultadoEjemplo(id)));
   },
   async obtenerResultados(id) {
     await esperar(300);
-    return resultadoEjemplo(id);
+    return simularRevision.actual(id) ?? resultadoEjemplo(id);
+  },
+  async reclasificar(id, simbolo, tipo) {
+    await esperar(200);
+    return simularRevision.aplicar(id, (s) => (s.id === simbolo ? { ...s, type: tipo } : s));
+  },
+  async cambiarExclusion(id, simbolo, excluida) {
+    await esperar(200);
+    return simularRevision.aplicar(id, (s) => (s.id === simbolo ? { ...s, excluded: excluida } : s));
+  },
+  async agregarSimbolo(id, tipo, x, y) {
+    await esperar(200);
+    return simularRevision.agregar(id, tipo, x, y);
+  },
+  async confirmar(id) {
+    await esperar(300);
+    return simularRevision.terminar(id, 'reviewed');
+  },
+  async cancelar(id) {
+    await esperar(300);
+    return simularRevision.terminar(id, 'cancelled');
+  },
+  async descargarPlanilla() {
+    await esperar(200);
+    throw {
+      status: 501,
+      detail: 'La planilla la genera la API. En el modo simulado no se descarga un archivo.',
+    } satisfies ErrorApi;
+  },
+  async obtenerHistorial(filtro) {
+    await esperar(300);
+    return simularRevision.historial(filtro);
+  },
+  async obtenerCatalogo() {
+    await esperar(200);
+    return simularCatalogo.actual();
+  },
+  async guardarCatalogo(habilitadas) {
+    await esperar(300);
+    if (habilitadas.length === 0) {
+      throw { status: 422, detail: 'Habilita al menos una categoría para poder analizar planos.' } satisfies ErrorApi;
+    }
+    return simularCatalogo.guardar(habilitadas);
   },
 };
 
@@ -107,5 +222,17 @@ const cliente: ClienteApi = USE_MOCK ? clienteSimulado : clienteHttp;
 
 export const urlImagen = (id: number) => `${API_URL}/api/projects/${id}/image`;
 export const crearProyecto = (nombre: string, archivo: File) => cliente.crearProyecto(nombre, archivo);
-export const analizar = (id: number) => cliente.analizar(id);
+export const analizar = (id: number, descartar = false) => cliente.analizar(id, descartar);
 export const obtenerResultados = (id: number) => cliente.obtenerResultados(id);
+export const reclasificar = (id: number, simbolo: number, tipo: TipoSimbolo, version: number) =>
+  cliente.reclasificar(id, simbolo, tipo, version);
+export const cambiarExclusion = (id: number, simbolo: number, excluida: boolean, version: number) =>
+  cliente.cambiarExclusion(id, simbolo, excluida, version);
+export const agregarSimbolo = (id: number, tipo: TipoSimbolo, x: number, y: number, version: number) =>
+  cliente.agregarSimbolo(id, tipo, x, y, version);
+export const confirmar = (id: number, version: number) => cliente.confirmar(id, version);
+export const cancelar = (id: number, version: number) => cliente.cancelar(id, version);
+export const descargarPlanilla = (id: number) => cliente.descargarPlanilla(id);
+export const obtenerHistorial = (filtro = '') => cliente.obtenerHistorial(filtro);
+export const obtenerCatalogo = () => cliente.obtenerCatalogo();
+export const guardarCatalogo = (habilitadas: TipoSimbolo[]) => cliente.guardarCatalogo(habilitadas);

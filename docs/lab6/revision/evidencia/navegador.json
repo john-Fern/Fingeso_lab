@@ -1,0 +1,35 @@
+{
+  "RV-S01 punto agregado (px)": [
+    319.12,
+    419.73
+  ],
+  "RV-S04 cerrar diálogo sin cambios": "OK",
+  "RV-S06 revisada 375 px": 375,
+  "RV-S01 escenario S03": {
+    "conteo": [
+      1,
+      2,
+      3
+    ],
+    "simbolos": 7,
+    "correcciones": 3,
+    "reviewed_at": "2026-12-17T00:18:37.358085+00:00"
+  },
+  "RV-S02 reanálisis con confirmación": "OK",
+  "RV-S03 versión desactualizada": {
+    "status": 409,
+    "conteo_final": [
+      2,
+      1,
+      2
+    ]
+  },
+  "RV-S05 doble clic al agregar": {
+    "manuales": 1
+  },
+  "RV-S05 clic fuera del plano": "sin cambios",
+  "RV-S06 revisión 375 px": 375,
+  "RV-S05 cancelar cubicación": "OK",
+  "navegador": "158.0.8127.107",
+  "errores_js": []
+}
