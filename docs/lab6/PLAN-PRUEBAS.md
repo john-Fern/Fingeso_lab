@@ -7,6 +7,7 @@ Este plan reúne las pruebas de todo el sistema al cierre del LAB6. Cada integra
 | Parte | Requerimientos | Casos | Plan detallado |
 |---|---|---|---|
 | Carga, validación y resultados (LAB5) | RF-01, RF-02, RF-05 a RF-07, RNF-04 | PP-01–09, PA-01–32, PI-01–06, PD-11–13, PF-01–06 | [docs/lab5/plan-pruebas.md](../lab5/plan-pruebas.md) |
+| Cierre ML y adaptadores (Bryan, T16–T19) | RF-04, RF-05, RF-06, RNF-01 | ML-F01–05 | [Informe independiente](ml/final/README.md) y [adaptadores](ml/adaptadores.md) |
 | Primer incremento, análisis y visor (Bryan, T00–T04) | RF-01 a RF-07, RNF-01/02/03/05 | U01, U02, I01–I03, S01, S02, CP-01–16, visor | [incremento-1](incremento-1/README.md) y [línea base](PLAN.md#plan-de-pruebas-y-riesgo--línea-base-de-etapa-0) |
 | Revisión de la cubicación (Jon, T05–T11) | RF-06, RF-08 a RF-11, RNF-02/03/04 | RV-U01–U10, RV-I01–I16, RV-S01–S07 | [revision/PLAN-PRUEBAS.md](revision/PLAN-PRUEBAS.md) |
 | Exportación, historial y catálogo (Boris, T12–T15) | RF-12, RF-13, historial, reexportar, RNF-02/03/04/06 | EX-U01–U14, EX-I01–I12, EX-S01–S08 | [exportacion/PLAN-PRUEBAS.md](exportacion/PLAN-PRUEBAS.md) |
@@ -47,9 +48,9 @@ Ordenamos por el daño que haría la falla (semana 14). Los críticos se ejecuta
 | RF-01 Cargar | PP-01–09 | PA-01–07, PA-12, PA-23, PI-01–06 | CP-01, S01 |
 | RF-02 Validar | U01, PP-01–04 | CP-02/03 | S01 |
 | RF-03 Visualizar | `visor.test.mjs` (6) | CP-04 (imagen por ID) | Recorrido del visor en el navegador (T04) |
-| RF-04 Iniciar análisis | — | PA-16, PA-28, PA-30, CP-05, CP-14, I03, EX-I10 | S01, CP-15 |
-| RF-05 Registrar | U02, EX-U11 | PA-14, PA-17, PA-18, CP-06 | S01 |
-| RF-06 Calcular | PD-11–13, RV-U05 | RV-I05, PA-29 | CP-07/08, S01 |
+| RF-04 Iniciar análisis | ML-F01 | PA-16, PA-28, PA-30, CP-05, CP-14, I03, EX-I10 | S01, CP-15 |
+| RF-05 Registrar | U02, EX-U11, ML-F02 | PA-14, PA-17, PA-18, CP-06 | S01 |
+| RF-06 Calcular | PD-11–13, RV-U05 | RV-I05, PA-29 | CP-07/08, S01, ML-F03/05 |
 | RF-07 Consultar | — | PA-13, PA-20, PA-24–32, CP-09–11, EX-I07 | PF-01–05, S01, EX-S06 |
 | RF-08 Reclasificar | RV-U01, RV-U07 | RV-I03, RV-I04 | RV-S01, RV-S03 |
 | RF-09 Excluir | RV-U05, RV-U07 | RV-I05 | RV-S01, RV-S02 |
@@ -60,16 +61,43 @@ Ordenamos por el daño que haría la falla (semana 14). Los críticos se ejecuta
 | RF-14 Bloques DXF | Descartado en el LAB2/LAB5, sin casos | | |
 | Historial | EX-U12 | EX-I07, EX-I08 | EX-S01, EX-S06 |
 | Reexportar | — | EX-I05, EX-I11 | EX-S01, EX-S06 |
-| RNF-01 Rendimiento | — | — | CP-15 |
+| RNF-01 Rendimiento | — | — | CP-15, ML-F04 |
 | RNF-02 Integridad | RV-U09, aislamiento T00 | CP-12, RV-I11, RV-I12, RV-I15, EX-I05 | I02, RV-S07, EX-S01 |
 | RNF-03 Usabilidad | — | — | S01, S02, PF-06, RV-S04–S06, EX-S05, EX-S07, EX-S08 |
 | RNF-04 Consistencia | RV-U04, EX-U09 | PA-19, PA-21, RV-I03, RV-I08, RV-I09, EX-I01, EX-I02, EX-I06, EX-I11 | I02, RV-S03, RV-S07, EX-S01, EX-S04 |
 | RNF-05 Versionado | Aislamiento T00 | RV-I01, RV-I02 (migración) | — |
-| RNF-06 Compatibilidad | EX-U01 | — | EX-S03 (Excel) |
+| RNF-06 Compatibilidad | EX-U01 | — | EX-S03 (Excel histórico), EX-C01 (Calc) |
 
 Todos los RF y RNF vigentes tienen al menos un caso de sistema o de integración, salvo RNF-05, que se verifica con el historial de Git y la migración.
 
 ## 4. Ejecución final
+
+### Integración local de ML · 17/12/2026 · 4e226ce
+
+Se incorporaron los cambios de Jonathan y Boris hasta ec0564b. El detector por defecto es el de LAB5. La regresión utilizó Windows, Python 3.12, PostgreSQL 16.16 en Docker, CPU local, Chromium y Edge. Se utilizó lab6_pytest para el sistema y para los casos de base real. La base lab6_local se reservó para uso personal.
+
+| Verificación | Aprobadas | Omitidas | Fallidas |
+|---|---:|---:|---:|
+| Backend, integración y sistema | 299 | 4 | 0 |
+| Detector, planos y laboratorio ML | 77 | 0 | 0 |
+| Total pytest en 106,64 s | 376 | 4 | 0 |
+| Frontend Node 24 | 27 | 0 | 0 |
+| Compilación TypeScript y Vite 8 | 1 | 0 | 0 |
+
+También pasaron 52 subpruebas, sin sumarlas al total. Las omisiones fueron tres variantes SQLite que requieren bloqueo de filas o DDL de PostgreSQL y EX-S03 por ausencia de Excel COM. Se mantuvo la advertencia de obsolescencia de TestClient con httpx. En una extracción de Git sin material privado, con dependencias de prueba instaladas, la suite de detector pasó 74 casos y omitió los dos que consultan archivos privados del combinado y el de pesos candidatos. Los datos del laboratorio no se requieren para arrancar la aplicación.
+
+| Caso y requisito | Resultado esperado | Ejecución y evidencia | Estado |
+|---|---|---|---|
+| ML-F01 · RF-04 | Ejecutar CPU real, validar pesos y conservar la opción publicada | CP-05, EX-S02 y [pruebas del adaptador](../../tests/test_ml6_entrega.py). Seis propuestas en 01_sencillo, cuatro con interruptores deshabilitados. El candidato rechaza una huella inválida | Aprobada |
+| ML-F02 · RF-05 | Conservar clase y centro dentro del raster, guardar sin duplicar | CP-06, test_sistema_cpu_postgres, test_visor. En el sencillo, seis centros con desviación máxima de 0,0016 px. Proyección exacta para los cuatro PNG de reserva en ambos detectores | Aprobada |
+| ML-F03 · RF-06 | Contar solo vigentes y mantener la corrección tras reiniciar y exportar | RV-S01 y EX-S01. De 2/2/2 a 1/2/3 tras cambiar, excluir y agregar. F5, consulta de historial tras reinicio, ítems PostgreSQL y XLSX reexportado coinciden. Vacío 0/0/0 | Aprobada |
+| ML-F04 · RNF-01 | Tres POST de 1920 × 1080 en menos de 120 s cada uno | CP-15 dio 0,1558 / 0,1451 / 0,1457 s. [Medición de perfiles](ml/final/resultados.csv) separada, sin HTTP y sin carga inicial | Aprobada localmente |
+| ML-F05 · RF-04/05/06 | Medir detecciones independientes con protocolo fijo | [186 centros en cuatro recortes](ml/final/README.md). Ningún perfil detectó interruptores en Isabel. Sin umbral mínimo de aceptación definido por la ERS para esta muestra | Medida, riesgo ML01 abierto |
+| EX-C01 · RNF-06 | Comprobar las planillas generadas por EX-S01 en LibreOffice | Calc 26.8.3.1 en modo headless regrabó cada XLSX en una carpeta aislada. Hojas Cubicación y Detalle conservadas. D10:D13 numéricas 2/2/2/6, 1/2/3/6 y 0/0/0/0 sin fórmulas. Sin evaluación visual de impresión | Aprobada |
+
+Evidencias locales en `.runtime/lab6.xml`, `.runtime/cp15.json`, `.runtime/visor`, `.runtime/revision`, `.runtime/exportacion` y `.runtime/entrega6`. Para repetir EX-C01, usar una carpeta vacía y ejecutar `soffice --headless --convert-to "xlsx:Calc MS Excel 2007 XML" --outdir <salida> <entrada.xlsx>` por cada libro de EX-S01 y contrastar las hojas y cantidades indicadas. No sustituir originales. La ejecución anterior de EX-S03 con Excel 16 se conserva como evidencia histórica.
+
+### Línea base previa de Jonathan y Boris
 
 Regresión completa del 17-12-2026 sobre el código entregado, con `python tools/lab6.py test` (PostgreSQL 16.16 en Docker, YOLO11n en CPU, recorridos en el navegador activados). Registro: [exportacion/evidencia/regresion.txt](exportacion/evidencia/regresion.txt), detalle por caso: [pruebas.csv](exportacion/evidencia/pruebas.csv).
 
@@ -110,7 +138,8 @@ Las cuatro omitidas son tres casos que solo aplican a PostgreSQL (bloqueo `FOR U
 | D10 | El visor saltaba a 2× al agregar y la fecha mostraba «p. m..» | Baja | Ajustes de interfaz (Jon) | RV-S01–S06 aprobados | Cerrado |
 | D11 | EX-S08: la Pantalla 04 medía 682 px a 375 px; un texto oculto para lectores de pantalla escapaba del panel con desplazamiento | Media | `position: relative` en el panel (Boris) | EX-S04–S08 aprobados | Cerrado |
 | D12 | EX-S03: tras aprobar una vez, la automatización de Excel quedó rechazando llamadas COM (0x800AC472, 0x80010001) y dejaba procesos abiertos | Baja (ambiente) | El script reintenta, nunca falla al cerrar y la prueba muestra el error de Excel (Boris). No se pudo volver a ejecutar en el equipo | Omitido en la regresión final; la ejecución aprobada queda como evidencia | Abierto (ambiente) |
-| ML01 | El modelo omite símbolos en el plano intermedio y en Casa C | Alta para las cantidades | No se reentrenó. Mitigado con la revisión humana (T05–T11) y la exportación solo de lo confirmado | RV-S01 | Mitigado |
+| ML01 | Omisiones y falsos positivos en planos reales | Alta para las cantidades | Se conservó el detector de entrega y se evaluaron alternativas fuera del servicio. Revisar y corregir antes de exportar | RV-S01, ML-F05 | Mitigado en el flujo, riesgo de detección abierto |
+| ML02 | El primer intento del evaluador final duplicó el argumento macro al generar el CSV | Media para la evidencia | Unificar la clave en la fila. Repetir con la misma referencia, pesos y parámetros de 6dc323e | 48 filas de resultados y tres recorridos iguales por perfil en 4e226ce | Cerrado |
 
 **Errores de diseño de casos (no son defectos del sistema).** Dos casos fallaron porque la salida esperada estaba mal calculada, no el programa: RV-S07 pedía agregar un símbolo en y = 600 en un plano de 480 px de alto (la API respondió 422, que es lo correcto), y EX-I08 esperaba que buscar «l_» no encontrara nada, pero «Local_2» sí contiene «l_» literalmente. En ambos se corrigió la entrada del caso y se volvió a ejecutar. Lo dejamos registrado porque muestra lo visto en clase: la salida esperada se calcula desde el requerimiento y se revisa igual que el código.
 

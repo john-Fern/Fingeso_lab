@@ -1,5 +1,7 @@
 # LAB 6 · Detección de componentes eléctricos mediante ML
 
+**Cierre del LAB 6.** [Evaluación independiente por proyecto y clase](final/README.md) · [Protocolo previo](final/protocolo.md) · [Resultados CSV](final/resultados.csv). La reserva se abrió una vez cerrado el protocolo. Las menciones a reserva pendiente en las etapas siguientes corresponden a su fecha histórica. La aplicación conserva el modelo de LAB 5.
+
 17/12/2026 · [Entrenamiento combinado, escalas y finalistas de desarrollo](combinado/README.md)
 
 16/12/2026 · Rama local feature/lab6-ml · [Protocolo, fuentes y umbrales previos](protocolo.md) · [Resultados por recorte](casos.csv) · [Tiempos CPU](cpu.csv)
