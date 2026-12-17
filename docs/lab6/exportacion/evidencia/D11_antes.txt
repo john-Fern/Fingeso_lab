@@ -1,0 +1,29 @@
+D11 · Ejecución 4 · pytest backend/tests/test_sistema_exportacion.py -x · 17-12-2026
+
+Salida de la prueba (recortada):
+
+  File "tools/verify_lab6_exportacion.py", line 250, in main
+    ex_s06(navegador, api, registro, errores, pid)
+  File "tools/verify_lab6_exportacion.py", line 171, in ex_s06
+    sin_desborde(pagina, registro, "Pantalla 04")
+  File "tools/verify_lab6_exportacion.py", line 102, in sin_desborde
+    assert real == 375, (etapa, real)
+AssertionError: ('Pantalla 04', 682)
+
+1 failed, 3 passed in 105.85s
+
+Análisis
+  A 375 px el documento medía 682 px de ancho. La tabla del historial ya estaba dentro de un panel con
+  overflow-x: auto, así que la tabla en sí no era el problema. Se reprodujo con datos simulados
+  (755 px con nombres más largos) y ningún elemento fuera de la tabla pasaba del borde. El culpable era
+  el texto «Acciones» de la última columna, oculto para la vista pero leído por lectores de pantalla
+  (clase .solo-lector, position: absolute). Un elemento con position: absolute toma como referencia el
+  ancestro posicionado más cercano; como el panel no lo era, el texto se ubicaba respecto de la página,
+  escapaba del desplazamiento del panel y ensanchaba el documento.
+
+Corrección
+  frontend/src/pages/PaginaHistorial.css: .historial__panel { position: relative; ... }
+  Medición posterior con los mismos datos simulados: 375 px.
+
+Nueva ejecución
+  pytest backend/tests/test_sistema_exportacion.py -k navegador → 1 passed (EX-S08: 375, 375 y 375)

@@ -1,0 +1,320 @@
+﻿ejecucion;caso;nivel;archivo;prueba;base;segundos;resultado
+Regresión final 17-12;;Regresión del equipo;test_aislamiento;test_rechaza_destinos_ajenos[postgresql://localhost:55436/aplicacion];PostgreSQL;0.003;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_aislamiento;test_rechaza_destinos_ajenos[postgresql://otro:55436/lab6_pytest];PostgreSQL;0.001;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_aislamiento;test_rechaza_destinos_ajenos[postgresql://localhost:5432/lab6_pytest];PostgreSQL;0.001;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_aislamiento;test_rechaza_destinos_ajenos[postgresql://localhost:55436/lab6_pytest?dbname=otra];PostgreSQL;0.001;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_aislamiento;test_rechaza_base_compartida_y_acepta_aislada;;0.001;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_analisis_ml;test_cpu_matches_saved_predictions_and_contract[01_sencillo];;7.219;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_analisis_ml;test_cpu_matches_saved_predictions_and_contract[02_intermedio];;0.923;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_analisis_ml;test_cpu_matches_saved_predictions_and_contract[03_muchos_componentes];;1.171;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_analisis_ml;test_cpu_matches_saved_predictions_and_contract[04_sin_componentes];;0.267;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_analisis_ml;test_cpu_matches_saved_predictions_and_contract[05_distractores];;0.483;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_analisis_ml;test_reanalysis_replaces_and_reuses_model;;0.69;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_analisis_ml;test_jpeg_is_decoded_and_analyzed_by_real_model;;0.57;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_analisis_ml;test_missing_project_is_404;;0.041;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_analisis_ml;test_invalid_upload_leaves_no_project_or_file[bad.png-invalid image-422];;0.174;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_analisis_ml;test_invalid_upload_leaves_no_project_or_file[empty.jpg--422];;0.026;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_analisis_ml;test_invalid_upload_leaves_no_project_or_file[plan.dxf-not an image-422];;0.028;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_analisis_ml;test_invalid_upload_leaves_no_project_or_file[plan.pdf-%PDF-422];;0.025;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_analisis_ml;test_invalid_upload_leaves_no_project_or_file[huge.png-data4-413];;0.04;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_analisis_ml;test_content_extension_mismatch_rejected;;0.042;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_analisis_ml;test_corrupt_after_upload_marks_failed_and_clears_stale_result;;0.261;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_analisis_ml;test_missing_weights_is_server_error_not_invalid_upload;;0.062;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_analisis_ml;test_demo_is_opt_in;;15.354;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_carga;test_pp01_cero_bytes_es_archivo_vacio;;0.002;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_carga;test_pp02_un_byte_pasa_el_control_de_tamano;;0.002;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_carga;test_pp03_l_bytes_pasa_el_control_de_tamano;;0.002;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_carga;test_pp04_l_mas_uno_es_demasiado_grande;;0.002;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_carga;test_pp05_plano_conocido_es_aceptado;;0.069;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_carga;test_pp06_png_no_es_formato_admitido;;0.008;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_carga;test_pp07_dxf_corrupto_es_ilegible_y_no_deja_archivo;;0.044;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_carga;test_pp08_el_orden_de_validacion_revisa_vacio_antes_que_extension;;0.006;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_carga;test_pp09_la_extension_no_distingue_mayusculas;;0.04;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_carga;test_pa01_crear_proyecto_responde_201;;0.052;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_carga;test_pa02_png_responde_422;;0.015;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_carga;test_pa03_archivo_vacio_responde_422;;0.015;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_carga;test_pa04_archivo_mayor_que_l_responde_413;;0.016;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_carga;test_pa05_archivo_de_l_bytes_pasa_el_tamano;;0.03;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_carga;test_pa06_dxf_corrupto_responde_422_y_no_registra;;0.031;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_carga;test_pa07_nombre_vacio_responde_422;;0.015;Aprobado
+Regresión final 17-12;EX-I01;Integración;test_exportacion_api;test_ex_i01_exporta_la_cubicacion_revisada[sqlite];SQLite;0.272;Aprobado
+Regresión final 17-12;EX-I01;Integración;test_exportacion_api;test_ex_i01_exporta_la_cubicacion_revisada[postgres];PostgreSQL;0.585;Aprobado
+Regresión final 17-12;EX-I02;Integración;test_exportacion_api;test_ex_i02_exporta_las_correcciones[sqlite];SQLite;0.306;Aprobado
+Regresión final 17-12;EX-I02;Integración;test_exportacion_api;test_ex_i02_exporta_las_correcciones[postgres];PostgreSQL;0.655;Aprobado
+Regresión final 17-12;EX-I03;Integración;test_exportacion_api;test_ex_i03_exporta_un_plano_sin_componentes[sqlite];SQLite;0.262;Aprobado
+Regresión final 17-12;EX-I03;Integración;test_exportacion_api;test_ex_i03_exporta_un_plano_sin_componentes[postgres];PostgreSQL;0.473;Aprobado
+Regresión final 17-12;EX-I04;Integración;test_exportacion_api;test_ex_i04_no_exporta_si_no_esta_revisada[sqlite];SQLite;0.633;Aprobado
+Regresión final 17-12;EX-I04;Integración;test_exportacion_api;test_ex_i04_no_exporta_si_no_esta_revisada[postgres];PostgreSQL;1.047;Aprobado
+Regresión final 17-12;EX-I05;Integración;test_exportacion_api;test_ex_i05_reexporta_sin_el_plano[sqlite];SQLite;0.339;Aprobado
+Regresión final 17-12;EX-I05;Integración;test_exportacion_api;test_ex_i05_reexporta_sin_el_plano[postgres];PostgreSQL;0.581;Aprobado
+Regresión final 17-12;EX-I06;Integración;test_exportacion_api;test_ex_i06_exportar_no_cambia_la_cubicacion[sqlite];SQLite;0.632;Aprobado
+Regresión final 17-12;EX-I06;Integración;test_exportacion_api;test_ex_i06_exportar_no_cambia_la_cubicacion[postgres];PostgreSQL;1.432;Aprobado
+Regresión final 17-12;EX-I07;Integración;test_exportacion_api;test_ex_i07_historial_solo_confirmadas_y_recientes_primero[sqlite];SQLite;0.635;Aprobado
+Regresión final 17-12;EX-I07;Integración;test_exportacion_api;test_ex_i07_historial_solo_confirmadas_y_recientes_primero[postgres];PostgreSQL;1.312;Aprobado
+Regresión final 17-12;EX-I08;Integración;test_exportacion_api;test_ex_i08_filtro_y_limites_del_historial[sqlite];SQLite;0.724;Aprobado
+Regresión final 17-12;EX-I08;Integración;test_exportacion_api;test_ex_i08_filtro_y_limites_del_historial[postgres];PostgreSQL;1.447;Aprobado
+Regresión final 17-12;EX-I09;Integración;test_exportacion_api;test_ex_i09_catalogo_por_defecto_y_cambios_validos[sqlite];SQLite;0.177;Aprobado
+Regresión final 17-12;EX-I09;Integración;test_exportacion_api;test_ex_i09_catalogo_por_defecto_y_cambios_validos[postgres];PostgreSQL;0.224;Aprobado
+Regresión final 17-12;EX-I09;Integración;test_exportacion_api;test_ex_i09_catalogo_rechaza_selecciones_invalidas[sqlite-cuerpo0];SQLite;0.111;Aprobado
+Regresión final 17-12;EX-I09;Integración;test_exportacion_api;test_ex_i09_catalogo_rechaza_selecciones_invalidas[sqlite-cuerpo1];SQLite;0.103;Aprobado
+Regresión final 17-12;EX-I09;Integración;test_exportacion_api;test_ex_i09_catalogo_rechaza_selecciones_invalidas[sqlite-cuerpo2];SQLite;0.14;Aprobado
+Regresión final 17-12;EX-I09;Integración;test_exportacion_api;test_ex_i09_catalogo_rechaza_selecciones_invalidas[sqlite-cuerpo3];SQLite;0.117;Aprobado
+Regresión final 17-12;EX-I09;Integración;test_exportacion_api;test_ex_i09_catalogo_rechaza_selecciones_invalidas[sqlite-cuerpo4];SQLite;0.113;Aprobado
+Regresión final 17-12;EX-I09;Integración;test_exportacion_api;test_ex_i09_catalogo_rechaza_selecciones_invalidas[sqlite-cuerpo5];SQLite;0.108;Aprobado
+Regresión final 17-12;EX-I09;Integración;test_exportacion_api;test_ex_i09_catalogo_rechaza_selecciones_invalidas[sqlite-cuerpo6];SQLite;0.122;Aprobado
+Regresión final 17-12;EX-I09;Integración;test_exportacion_api;test_ex_i09_catalogo_rechaza_selecciones_invalidas[sqlite-cuerpo7];SQLite;0.161;Aprobado
+Regresión final 17-12;EX-I09;Integración;test_exportacion_api;test_ex_i09_catalogo_rechaza_selecciones_invalidas[postgres-cuerpo0];PostgreSQL;0.233;Aprobado
+Regresión final 17-12;EX-I09;Integración;test_exportacion_api;test_ex_i09_catalogo_rechaza_selecciones_invalidas[postgres-cuerpo1];PostgreSQL;0.218;Aprobado
+Regresión final 17-12;EX-I09;Integración;test_exportacion_api;test_ex_i09_catalogo_rechaza_selecciones_invalidas[postgres-cuerpo2];PostgreSQL;0.218;Aprobado
+Regresión final 17-12;EX-I09;Integración;test_exportacion_api;test_ex_i09_catalogo_rechaza_selecciones_invalidas[postgres-cuerpo3];PostgreSQL;0.224;Aprobado
+Regresión final 17-12;EX-I09;Integración;test_exportacion_api;test_ex_i09_catalogo_rechaza_selecciones_invalidas[postgres-cuerpo4];PostgreSQL;0.229;Aprobado
+Regresión final 17-12;EX-I09;Integración;test_exportacion_api;test_ex_i09_catalogo_rechaza_selecciones_invalidas[postgres-cuerpo5];PostgreSQL;0.249;Aprobado
+Regresión final 17-12;EX-I09;Integración;test_exportacion_api;test_ex_i09_catalogo_rechaza_selecciones_invalidas[postgres-cuerpo6];PostgreSQL;0.24;Aprobado
+Regresión final 17-12;EX-I09;Integración;test_exportacion_api;test_ex_i09_catalogo_rechaza_selecciones_invalidas[postgres-cuerpo7];PostgreSQL;0.23;Aprobado
+Regresión final 17-12;EX-I10;Integración;test_exportacion_api;test_ex_i10_el_analisis_respeta_el_catalogo[sqlite];SQLite;0.183;Aprobado
+Regresión final 17-12;EX-I10;Integración;test_exportacion_api;test_ex_i10_el_analisis_respeta_el_catalogo[postgres];PostgreSQL;0.37;Aprobado
+Regresión final 17-12;EX-I11;Integración;test_exportacion_api;test_ex_i11_el_catalogo_no_cambia_lo_confirmado[sqlite];SQLite;0.461;Aprobado
+Regresión final 17-12;EX-I11;Integración;test_exportacion_api;test_ex_i11_el_catalogo_no_cambia_lo_confirmado[postgres];PostgreSQL;1.146;Aprobado
+Regresión final 17-12;EX-I12;Integración;test_exportacion_api;test_ex_i12_nombre_peligroso_queda_como_texto[sqlite];SQLite;0.283;Aprobado
+Regresión final 17-12;EX-I12;Integración;test_exportacion_api;test_ex_i12_nombre_peligroso_queda_como_texto[postgres];PostgreSQL;0.516;Aprobado
+Regresión final 17-12;EX-U01;Componentes;test_exportacion_unidad;test_ex_u01_estructura_de_la_planilla;;0.032;Aprobado
+Regresión final 17-12;EX-U02;Componentes;test_exportacion_unidad;test_ex_u02_ceros_y_claves_ausentes[items0-esperado0];;0.036;Aprobado
+Regresión final 17-12;EX-U02;Componentes;test_exportacion_unidad;test_ex_u02_ceros_y_claves_ausentes[items1-esperado1];;0.035;Aprobado
+Regresión final 17-12;EX-U02;Componentes;test_exportacion_unidad;test_ex_u02_ceros_y_claves_ausentes[items2-esperado2];;0.036;Aprobado
+Regresión final 17-12;EX-U03;Componentes;test_exportacion_unidad;test_ex_u03_total_es_la_suma_de_las_partidas[items0];;0.033;Aprobado
+Regresión final 17-12;EX-U03;Componentes;test_exportacion_unidad;test_ex_u03_total_es_la_suma_de_las_partidas[items1];;0.034;Aprobado
+Regresión final 17-12;EX-U03;Componentes;test_exportacion_unidad;test_ex_u03_total_es_la_suma_de_las_partidas[items2];;0.034;Aprobado
+Regresión final 17-12;EX-U03;Componentes;test_exportacion_unidad;test_ex_u03_total_es_la_suma_de_las_partidas[items3];;0.036;Aprobado
+Regresión final 17-12;EX-U04;Componentes;test_exportacion_unidad;"test_ex_u04_nombre_como_texto[=HYPERLINK(""http://ejemplo.cl"";""abrir"")]";;0.035;Aprobado
+Regresión final 17-12;EX-U04;Componentes;test_exportacion_unidad;test_ex_u04_nombre_como_texto[=1+1];;0.031;Aprobado
+Regresión final 17-12;EX-U04;Componentes;test_exportacion_unidad;test_ex_u04_nombre_como_texto[+SUMA(A1:A3)];;0.031;Aprobado
+Regresión final 17-12;EX-U04;Componentes;test_exportacion_unidad;test_ex_u04_nombre_como_texto[-2];;0.03;Aprobado
+Regresión final 17-12;EX-U04;Componentes;test_exportacion_unidad;test_ex_u04_nombre_como_texto[@x];;0.033;Aprobado
+Regresión final 17-12;EX-U04;Componentes;test_exportacion_unidad;test_ex_u04_nombre_como_texto[Casa \xd1u\xf1oa \u2013 2.\xba piso];;0.072;Aprobado
+Regresión final 17-12;EX-U04;Componentes;test_exportacion_unidad;test_ex_u04_nombre_como_texto[Plano \U0001f4a1];;0.032;Aprobado
+Regresión final 17-12;EX-U04;Componentes;test_exportacion_unidad;test_ex_u04_nombre_como_texto[nombre7];;0.035;Aprobado
+Regresión final 17-12;EX-U04;Componentes;test_exportacion_unidad;test_ex_u04_caracteres_de_control_se_quitan;;0.026;Aprobado
+Regresión final 17-12;EX-U05;Componentes;test_exportacion_unidad;test_ex_u05_fecha_en_hora_de_chile[fecha0-esperado0];;0.072;Aprobado
+Regresión final 17-12;EX-U05;Componentes;test_exportacion_unidad;test_ex_u05_fecha_en_hora_de_chile[fecha1-esperado1];;0.033;Aprobado
+Regresión final 17-12;EX-U05;Componentes;test_exportacion_unidad;test_ex_u05_fecha_en_hora_de_chile[fecha2-esperado2];;0.035;Aprobado
+Regresión final 17-12;EX-U06;Componentes;test_exportacion_unidad;test_ex_u06_nombre_de_archivo[Casa sencilla-cubicacion-7-casa-sencilla.xlsx];;0.003;Aprobado
+Regresión final 17-12;EX-U06;Componentes;test_exportacion_unidad;test_ex_u06_nombre_de_archivo[\xd1u\xf1oa / 2.\xba piso-cubicacion-7-nunoa-2-o-piso.xlsx];;0.004;Aprobado
+Regresión final 17-12;EX-U06;Componentes;test_exportacion_unidad;test_ex_u06_nombre_de_archivo[..\\..\\windows\\system32-cubicacion-7-windows-system32.xlsx];;0.005;Aprobado
+Regresión final 17-12;EX-U06;Componentes;test_exportacion_unidad;"test_ex_u06_nombre_de_archivo[""; rm -rf-cubicacion-7-rm-rf.xlsx]";;0.002;Aprobado
+Regresión final 17-12;EX-U06;Componentes;test_exportacion_unidad;test_ex_u06_nombre_de_archivo[///-cubicacion-7.xlsx];;0.002;Aprobado
+Regresión final 17-12;EX-U06;Componentes;test_exportacion_unidad;test_ex_u06_nombre_de_archivo[-cubicacion-7.xlsx];;0.002;Aprobado
+Regresión final 17-12;EX-U06;Componentes;test_exportacion_unidad;test_ex_u06_nombre_de_archivo[\U0001f4a1\U0001f4a1-cubicacion-7.xlsx];;0.003;Aprobado
+Regresión final 17-12;EX-U06;Componentes;test_exportacion_unidad;test_ex_u06_nombre_largo_se_acorta;;0.002;Aprobado
+Regresión final 17-12;EX-U07;Componentes;test_exportacion_unidad;test_ex_u07_detalle_coincide_con_partidas;;0.049;Aprobado
+Regresión final 17-12;EX-U08;Componentes;test_exportacion_unidad;test_ex_u08_solo_se_exporta_una_revisada;;0.036;Aprobado
+Regresión final 17-12;EX-U08;Componentes;test_exportacion_unidad;test_ex_u08_estados_no_exportables[<lambda>-None];;0.003;Aprobado
+Regresión final 17-12;EX-U08;Componentes;test_exportacion_unidad;test_ex_u08_estados_no_exportables[<lambda>-fall\xf3];;0.002;Aprobado
+Regresión final 17-12;EX-U08;Componentes;test_exportacion_unidad;test_ex_u08_estados_no_exportables[<lambda>-cancelada];;0.002;Aprobado
+Regresión final 17-12;EX-U08;Componentes;test_exportacion_unidad;test_ex_u08_pendiente_de_analisis_y_proyecto_inexistente;;0.001;Aprobado
+Regresión final 17-12;EX-U09;Componentes;test_exportacion_unidad;test_ex_u09_usa_items_confirmados_y_no_cambia_la_version;;0.059;Aprobado
+Regresión final 17-12;EX-U10;Componentes;test_exportacion_unidad;test_ex_u10_seleccion_valida[seleccion0-esperado0];;0.003;Aprobado
+Regresión final 17-12;EX-U10;Componentes;test_exportacion_unidad;test_ex_u10_seleccion_valida[seleccion1-esperado1];;0.002;Aprobado
+Regresión final 17-12;EX-U10;Componentes;test_exportacion_unidad;test_ex_u10_seleccion_valida[seleccion2-esperado2];;0.008;Aprobado
+Regresión final 17-12;EX-U10;Componentes;test_exportacion_unidad;test_ex_u10_seleccion_valida[seleccion3-esperado3];;0.003;Aprobado
+Regresión final 17-12;EX-U10;Componentes;test_exportacion_unidad;test_ex_u10_seleccion_valida[seleccion4-esperado4];;0.002;Aprobado
+Regresión final 17-12;EX-U10;Componentes;test_exportacion_unidad;test_ex_u10_seleccion_valida[seleccion5-esperado5];;0.001;Aprobado
+Regresión final 17-12;EX-U10;Componentes;test_exportacion_unidad;test_ex_u10_seleccion_valida[seleccion6-esperado6];;0.002;Aprobado
+Regresión final 17-12;EX-U10;Componentes;test_exportacion_unidad;test_ex_u10_seleccion_valida[seleccion7-esperado7];;0.002;Aprobado
+Regresión final 17-12;EX-U10;Componentes;test_exportacion_unidad;test_ex_u10_seleccion_invalida[seleccion0];;0.002;Aprobado
+Regresión final 17-12;EX-U10;Componentes;test_exportacion_unidad;test_ex_u10_seleccion_invalida[luminaria];;0.002;Aprobado
+Regresión final 17-12;EX-U10;Componentes;test_exportacion_unidad;test_ex_u10_seleccion_invalida[None];;0.002;Aprobado
+Regresión final 17-12;EX-U10;Componentes;test_exportacion_unidad;test_ex_u10_seleccion_invalida[seleccion3];;0.001;Aprobado
+Regresión final 17-12;EX-U10;Componentes;test_exportacion_unidad;test_ex_u10_seleccion_invalida[seleccion4];;0.001;Aprobado
+Regresión final 17-12;EX-U10;Componentes;test_exportacion_unidad;test_ex_u10_seleccion_invalida[seleccion5];;0.001;Aprobado
+Regresión final 17-12;EX-U10;Componentes;test_exportacion_unidad;test_ex_u10_seleccion_invalida[seleccion6];;0.001;Aprobado
+Regresión final 17-12;EX-U10;Componentes;test_exportacion_unidad;test_ex_u10_seleccion_invalida[seleccion7];;0.001;Aprobado
+Regresión final 17-12;EX-U10;Componentes;test_exportacion_unidad;test_ex_u10_seleccion_invalida[seleccion8];;0.002;Aprobado
+Regresión final 17-12;EX-U10;Componentes;test_exportacion_unidad;test_ex_u10_seleccion_invalida[seleccion9];;0.002;Aprobado
+Regresión final 17-12;EX-U10;Componentes;test_exportacion_unidad;test_ex_u10_seleccion_invalida[seleccion10];;0.002;Aprobado
+Regresión final 17-12;EX-U10;Componentes;test_exportacion_unidad;test_ex_u10_seleccion_invalida[seleccion11];;0.002;Aprobado
+Regresión final 17-12;EX-U10;Componentes;test_exportacion_unidad;test_ex_u10_servicio_no_guarda_una_seleccion_invalida;;0.002;Aprobado
+Regresión final 17-12;EX-U11;Componentes;test_exportacion_unidad;test_ex_u11_filtrar_habilitadas[habilitadas0-esperado0];;0.002;Aprobado
+Regresión final 17-12;EX-U11;Componentes;test_exportacion_unidad;test_ex_u11_filtrar_habilitadas[habilitadas1-esperado1];;0.002;Aprobado
+Regresión final 17-12;EX-U11;Componentes;test_exportacion_unidad;test_ex_u11_filtrar_habilitadas[habilitadas2-esperado2];;0.003;Aprobado
+Regresión final 17-12;EX-U11;Componentes;test_exportacion_unidad;test_ex_u11_lista_vacia;;0.002;Aprobado
+Regresión final 17-12;EX-U12;Componentes;test_exportacion_unidad;test_ex_u12_resumen_del_historial;;0.001;Aprobado
+Regresión final 17-12;EX-U12;Componentes;test_exportacion_unidad;test_ex_u12_historial_en_memoria_ordena_y_filtra;;0.003;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_imagen;test_imagen_original_antes_y_despues[sqlite-PNG-png];SQLite;0.435;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_imagen;test_imagen_original_antes_y_despues[sqlite-JPEG-jpg];SQLite;0.466;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_imagen;test_imagen_original_antes_y_despues[postgres-PNG-png];PostgreSQL;0.607;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_imagen;test_imagen_original_antes_y_despues[postgres-JPEG-jpg];PostgreSQL;1.03;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_imagen;test_imagen_no_disponible[sqlite];SQLite;0.253;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_imagen;test_imagen_no_disponible[postgres];PostgreSQL;0.392;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_repositorio;test_pa11_tablas_con_nombres_acordados[sqlite];SQLite;0.071;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_repositorio;test_pa11_tablas_con_nombres_acordados[postgres];PostgreSQL;0.226;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_repositorio;test_pa12_crear_plano_deja_cubicacion_pendiente_de_analisis[sqlite];SQLite;0.087;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_repositorio;test_pa12_crear_plano_deja_cubicacion_pendiente_de_analisis[postgres];PostgreSQL;0.221;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_repositorio;test_pa13_proyecto_inexistente[sqlite];SQLite;0.083;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_repositorio;test_pa13_proyecto_inexistente[postgres];PostgreSQL;0.232;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_repositorio;test_pa14_reemplazar_y_listar_detecciones[sqlite];SQLite;0.138;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_repositorio;test_pa14_reemplazar_y_listar_detecciones[postgres];PostgreSQL;0.234;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_repositorio;test_pa15_reanalizar_reemplaza_sin_acumular[sqlite];SQLite;0.111;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_repositorio;test_pa15_reanalizar_reemplaza_sin_acumular[postgres];PostgreSQL;0.287;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_repositorio;test_pa16_marcar_fallida_guarda_motivo_y_quita_resultados[sqlite];SQLite;0.137;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_repositorio;test_pa16_marcar_fallida_guarda_motivo_y_quita_resultados[postgres];PostgreSQL;0.352;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_repositorio;test_pa17_tipo_desconocido_no_cambia_nada[sqlite];SQLite;0.098;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_repositorio;test_pa17_tipo_desconocido_no_cambia_nada[postgres];PostgreSQL;0.256;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_repositorio;test_pa18_coordenadas_nulas[sqlite];SQLite;0.106;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_repositorio;test_pa18_coordenadas_nulas[postgres];PostgreSQL;0.362;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_repositorio;test_pa19_transaccion_revierte_si_hay_error[sqlite];SQLite;0.165;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_repositorio;test_pa19_transaccion_revierte_si_hay_error[postgres];PostgreSQL;0.434;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_repositorio;test_pa20_persistencia_tras_reinicio[sqlite];SQLite;0.176;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_repositorio;test_pa20_persistencia_tras_reinicio[postgres];PostgreSQL;0.235;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_repositorio;test_pa21_analisis_simultaneos_no_duplican[sqlite];SQLite;0.077;Omitido
+Regresión final 17-12;;Regresión del equipo;test_repositorio;test_pa21_analisis_simultaneos_no_duplican[postgres];PostgreSQL;1.5;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_repositorio;test_pa22_estados_expuestos_en_la_api;;0.003;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_repositorio;test_pa23_carga_registra_el_plano_en_la_base[sqlite];SQLite;0.142;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_repositorio;test_pa23_carga_registra_el_plano_en_la_base[postgres];PostgreSQL;0.243;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_respuesta;test_pd11_sin_detecciones_devuelve_las_tres_claves_en_cero;;0.004;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_respuesta;test_pd12_cuenta_por_categoria;;0.005;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_respuesta;test_pd13_tipo_desconocido_es_error;;0.004;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_respuesta;test_pa24_armar_respuesta_cumple_el_contrato;;0.004;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_respuesta;test_pa25_repositorio_arma_la_respuesta_con_lo_guardado[sqlite];SQLite;0.105;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_respuesta;test_pa25_repositorio_arma_la_respuesta_con_lo_guardado[postgres];PostgreSQL;0.243;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_resultados;test_pa26_proyecto_inexistente_es_404[sqlite];SQLite;0.096;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_resultados;test_pa26_proyecto_inexistente_es_404[postgres];PostgreSQL;0.201;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_resultados;test_pa27_sin_analizar_es_409[sqlite];SQLite;0.126;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_resultados;test_pa27_sin_analizar_es_409[postgres];PostgreSQL;0.267;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_resultados;test_pa28_consulta_igual_al_analisis[sqlite];SQLite;0.199;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_resultados;test_pa28_consulta_igual_al_analisis[postgres];PostgreSQL;0.472;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_resultados;test_pa29_plano_sin_coincidencias_es_200_vacio[sqlite];SQLite;0.198;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_resultados;test_pa29_plano_sin_coincidencias_es_200_vacio[postgres];PostgreSQL;0.521;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_resultados;test_pa30_analisis_fallido_es_409_con_motivo[sqlite];SQLite;0.278;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_resultados;test_pa30_analisis_fallido_es_409_con_motivo[postgres];PostgreSQL;0.392;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_resultados;test_pa31_reanalizar_no_duplica[sqlite];SQLite;0.191;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_resultados;test_pa31_reanalizar_no_duplica[postgres];PostgreSQL;0.423;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_resultados;test_pa32_resultados_sobreviven_a_un_reinicio[sqlite];SQLite;0.195;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_resultados;test_pa32_resultados_sobreviven_a_un_reinicio[postgres];PostgreSQL;0.346;Aprobado
+Regresión final 17-12;RV-I01;Integración;test_revision_api;test_rv_i01_migracion_conserva_datos_y_es_idempotente[sqlite];SQLite;0.198;Aprobado
+Regresión final 17-12;RV-I01;Integración;test_revision_api;test_rv_i01_migracion_conserva_datos_y_es_idempotente[postgres];PostgreSQL;0.448;Aprobado
+Regresión final 17-12;RV-I02;Integración;test_revision_api;test_rv_i02_migracion_fallida_se_revierte[sqlite];SQLite;0.087;Omitido
+Regresión final 17-12;RV-I02;Integración;test_revision_api;test_rv_i02_migracion_fallida_se_revierte[postgres];PostgreSQL;0.282;Aprobado
+Regresión final 17-12;RV-I03;Integración;test_revision_api;test_rv_i03_reclasificar_persiste[sqlite];SQLite;0.174;Aprobado
+Regresión final 17-12;RV-I03;Integración;test_revision_api;test_rv_i03_reclasificar_persiste[postgres];PostgreSQL;0.357;Aprobado
+Regresión final 17-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[sqlite-cuerpo0-422];SQLite;0.194;Aprobado
+Regresión final 17-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[sqlite-cuerpo1-422];SQLite;0.217;Aprobado
+Regresión final 17-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[sqlite-cuerpo2-422];SQLite;0.157;Aprobado
+Regresión final 17-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[sqlite-cuerpo3-422];SQLite;0.289;Aprobado
+Regresión final 17-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[sqlite-cuerpo4-422];SQLite;0.245;Aprobado
+Regresión final 17-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[sqlite-cuerpo5-422];SQLite;0.175;Aprobado
+Regresión final 17-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[sqlite-cuerpo6-422];SQLite;0.169;Aprobado
+Regresión final 17-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[sqlite-cuerpo7-422];SQLite;0.188;Aprobado
+Regresión final 17-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[sqlite-cuerpo8-422];SQLite;0.173;Aprobado
+Regresión final 17-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[sqlite-cuerpo9-422];SQLite;0.154;Aprobado
+Regresión final 17-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[postgres-cuerpo0-422];PostgreSQL;0.329;Aprobado
+Regresión final 17-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[postgres-cuerpo1-422];PostgreSQL;0.313;Aprobado
+Regresión final 17-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[postgres-cuerpo2-422];PostgreSQL;0.307;Aprobado
+Regresión final 17-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[postgres-cuerpo3-422];PostgreSQL;0.331;Aprobado
+Regresión final 17-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[postgres-cuerpo4-422];PostgreSQL;0.324;Aprobado
+Regresión final 17-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[postgres-cuerpo5-422];PostgreSQL;0.296;Aprobado
+Regresión final 17-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[postgres-cuerpo6-422];PostgreSQL;0.3;Aprobado
+Regresión final 17-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[postgres-cuerpo7-422];PostgreSQL;0.348;Aprobado
+Regresión final 17-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[postgres-cuerpo8-422];PostgreSQL;0.332;Aprobado
+Regresión final 17-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[postgres-cuerpo9-422];PostgreSQL;0.29;Aprobado
+Regresión final 17-12;RV-I04;Integración;test_revision_api;test_rv_i04_identificadores[sqlite];SQLite;0.247;Aprobado
+Regresión final 17-12;RV-I04;Integración;test_revision_api;test_rv_i04_identificadores[postgres];PostgreSQL;0.483;Aprobado
+Regresión final 17-12;RV-I05;Integración;test_revision_api;test_rv_i05_excluir_restaurar[sqlite];SQLite;0.273;Aprobado
+Regresión final 17-12;RV-I05;Integración;test_revision_api;test_rv_i05_excluir_restaurar[postgres];PostgreSQL;0.471;Aprobado
+Regresión final 17-12;RV-I05;Integración;test_revision_api;test_rv_i05_excluir_todo_deja_ceros[sqlite];SQLite;0.446;Aprobado
+Regresión final 17-12;RV-I05;Integración;test_revision_api;test_rv_i05_excluir_todo_deja_ceros[postgres];PostgreSQL;0.772;Aprobado
+Regresión final 17-12;RV-I06;Integración;test_revision_api;test_rv_i06_agregar_en_plano_sin_detecciones[sqlite];SQLite;0.252;Aprobado
+Regresión final 17-12;RV-I06;Integración;test_revision_api;test_rv_i06_agregar_en_plano_sin_detecciones[postgres];PostgreSQL;0.634;Aprobado
+Regresión final 17-12;RV-I07;Integración;test_revision_api;test_rv_i07_doble_envio_no_duplica[sqlite];SQLite;0.208;Aprobado
+Regresión final 17-12;RV-I07;Integración;test_revision_api;test_rv_i07_doble_envio_no_duplica[postgres];PostgreSQL;0.358;Aprobado
+Regresión final 17-12;RV-I08;Integración;test_revision_api;test_rv_i08_version_desactualizada_no_pisa[sqlite];SQLite;0.192;Aprobado
+Regresión final 17-12;RV-I08;Integración;test_revision_api;test_rv_i08_version_desactualizada_no_pisa[postgres];PostgreSQL;0.425;Aprobado
+Regresión final 17-12;RV-I09;Integración;test_revision_api;test_rv_i09_escenario_s03_confirmar[sqlite];SQLite;0.522;Aprobado
+Regresión final 17-12;RV-I09;Integración;test_revision_api;test_rv_i09_escenario_s03_confirmar[postgres];PostgreSQL;0.914;Aprobado
+Regresión final 17-12;RV-I10;Integración;test_revision_api;test_rv_i10_no_se_confirma_sin_analisis_vigente[sqlite];SQLite;0.143;Aprobado
+Regresión final 17-12;RV-I10;Integración;test_revision_api;test_rv_i10_no_se_confirma_sin_analisis_vigente[postgres];PostgreSQL;0.268;Aprobado
+Regresión final 17-12;RV-I11;Integración;test_revision_api;test_rv_i11_rollback_conserva_la_copia[sqlite];SQLite;0.115;Aprobado
+Regresión final 17-12;RV-I11;Integración;test_revision_api;test_rv_i11_rollback_conserva_la_copia[postgres];PostgreSQL;0.271;Aprobado
+Regresión final 17-12;RV-I12;Integración;test_revision_api;test_rv_i12_limpieza_fallida_y_reintento[sqlite];SQLite;0.197;Aprobado
+Regresión final 17-12;RV-I12;Integración;test_revision_api;test_rv_i12_limpieza_fallida_y_reintento[postgres];PostgreSQL;0.554;Aprobado
+Regresión final 17-12;RV-I13;Integración;test_revision_api;test_rv_i13_cancelar[sqlite];SQLite;0.226;Aprobado
+Regresión final 17-12;RV-I13;Integración;test_revision_api;test_rv_i13_cancelar[postgres];PostgreSQL;0.41;Aprobado
+Regresión final 17-12;RV-I14;Integración;test_revision_api;test_rv_i14_reanalisis_no_borra_correcciones_en_silencio[sqlite];SQLite;0.247;Aprobado
+Regresión final 17-12;RV-I14;Integración;test_revision_api;test_rv_i14_reanalisis_no_borra_correcciones_en_silencio[postgres];PostgreSQL;0.602;Aprobado
+Regresión final 17-12;RV-I15;Integración;test_revision_api;test_rv_i15_original_fuera_de_la_carpeta[sqlite];SQLite;0.177;Aprobado
+Regresión final 17-12;RV-I15;Integración;test_revision_api;test_rv_i15_original_fuera_de_la_carpeta[postgres];PostgreSQL;0.287;Aprobado
+Regresión final 17-12;RV-I16;Integración;test_revision_api;test_rv_i16_dos_confirmaciones_simultaneas[sqlite];SQLite;0.081;Omitido
+Regresión final 17-12;RV-I16;Integración;test_revision_api;test_rv_i16_dos_confirmaciones_simultaneas[postgres];PostgreSQL;0.344;Aprobado
+Regresión final 17-12;RV-U01;Componentes;test_revision_unidad;test_rv_u01_tipo_valido[luminaria];;0.004;Aprobado
+Regresión final 17-12;RV-U01;Componentes;test_revision_unidad;test_rv_u01_tipo_valido[enchufe];;0.002;Aprobado
+Regresión final 17-12;RV-U01;Componentes;test_revision_unidad;test_rv_u01_tipo_valido[interruptor];;0.002;Aprobado
+Regresión final 17-12;RV-U01;Componentes;test_revision_unidad;test_rv_u01_tipo_invalido[mueble];;0.002;Aprobado
+Regresión final 17-12;RV-U01;Componentes;test_revision_unidad;test_rv_u01_tipo_invalido[];;0.002;Aprobado
+Regresión final 17-12;RV-U01;Componentes;test_revision_unidad;test_rv_u01_tipo_invalido[Luminaria];;0.002;Aprobado
+Regresión final 17-12;RV-U01;Componentes;test_revision_unidad;test_rv_u01_tipo_invalido[ enchufe];;0.002;Aprobado
+Regresión final 17-12;RV-U01;Componentes;test_revision_unidad;test_rv_u01_tipo_invalido[None];;0.002;Aprobado
+Regresión final 17-12;RV-U01;Componentes;test_revision_unidad;test_rv_u01_tipo_invalido[1];;0.002;Aprobado
+Regresión final 17-12;RV-U01;Componentes;test_revision_unidad;test_rv_u01_tipo_invalido[tipo6];;0.002;Aprobado
+Regresión final 17-12;RV-U02;Componentes;test_revision_unidad;test_rv_u02_punto_en_el_limite_o_dentro[0-0];;0.002;Aprobado
+Regresión final 17-12;RV-U02;Componentes;test_revision_unidad;test_rv_u02_punto_en_el_limite_o_dentro[100-50];;0.002;Aprobado
+Regresión final 17-12;RV-U02;Componentes;test_revision_unidad;test_rv_u02_punto_en_el_limite_o_dentro[0-50];;0.002;Aprobado
+Regresión final 17-12;RV-U02;Componentes;test_revision_unidad;test_rv_u02_punto_en_el_limite_o_dentro[100-0];;0.002;Aprobado
+Regresión final 17-12;RV-U02;Componentes;test_revision_unidad;test_rv_u02_punto_en_el_limite_o_dentro[50-25];;0.002;Aprobado
+Regresión final 17-12;RV-U02;Componentes;test_revision_unidad;test_rv_u02_punto_en_el_limite_o_dentro[0.001-49.999];;0.002;Aprobado
+Regresión final 17-12;RV-U02;Componentes;test_revision_unidad;test_rv_u02_punto_fuera_o_no_numerico[-0.001-0];;0.002;Aprobado
+Regresión final 17-12;RV-U02;Componentes;test_revision_unidad;test_rv_u02_punto_fuera_o_no_numerico[100.001-25];;0.002;Aprobado
+Regresión final 17-12;RV-U02;Componentes;test_revision_unidad;test_rv_u02_punto_fuera_o_no_numerico[50--1];;0.002;Aprobado
+Regresión final 17-12;RV-U02;Componentes;test_revision_unidad;test_rv_u02_punto_fuera_o_no_numerico[50-50.5];;0.002;Aprobado
+Regresión final 17-12;RV-U02;Componentes;test_revision_unidad;test_rv_u02_punto_fuera_o_no_numerico[nan-1];;0.002;Aprobado
+Regresión final 17-12;RV-U02;Componentes;test_revision_unidad;test_rv_u02_punto_fuera_o_no_numerico[1-inf];;0.002;Aprobado
+Regresión final 17-12;RV-U02;Componentes;test_revision_unidad;test_rv_u02_punto_fuera_o_no_numerico[-inf-0];;0.002;Aprobado
+Regresión final 17-12;RV-U02;Componentes;test_revision_unidad;test_rv_u02_punto_fuera_o_no_numerico[True-1];;0.002;Aprobado
+Regresión final 17-12;RV-U02;Componentes;test_revision_unidad;test_rv_u02_sin_plano_no_se_puede_ubicar;;0.001;Aprobado
+Regresión final 17-12;RV-U03;Componentes;test_revision_unidad;test_rv_u03_estado_editable;;0.002;Aprobado
+Regresión final 17-12;RV-U03;Componentes;test_revision_unidad;test_rv_u03_estados_no_editables[PENDIENTE_ANALISIS-Analiza el plano];;0.002;Aprobado
+Regresión final 17-12;RV-U03;Componentes;test_revision_unidad;test_rv_u03_estados_no_editables[FALLIDA-fall\xf3];;0.002;Aprobado
+Regresión final 17-12;RV-U03;Componentes;test_revision_unidad;test_rv_u03_estados_no_editables[REVISADA-solo lectura];;0.002;Aprobado
+Regresión final 17-12;RV-U03;Componentes;test_revision_unidad;test_rv_u03_estados_no_editables[CANCELADA-cancelada];;0.002;Aprobado
+Regresión final 17-12;RV-U04;Componentes;test_revision_unidad;test_rv_u04_version;;0.002;Aprobado
+Regresión final 17-12;RV-U05;Componentes;test_revision_unidad;test_rv_u05_excluidas_no_cuentan;;0.001;Aprobado
+Regresión final 17-12;RV-U05;Componentes;test_revision_unidad;test_rv_u05_colecciones_vacias_y_todas_excluidas;;0.002;Aprobado
+Regresión final 17-12;RV-U05;Componentes;test_revision_unidad;test_rv_u05_revisada_usa_los_items_confirmados;;0.001;Aprobado
+Regresión final 17-12;RV-U06;Componentes;test_revision_unidad;test_rv_u06_correcciones;;0.001;Aprobado
+Regresión final 17-12;RV-U07;Componentes;test_revision_unidad;test_rv_u07_reclasificar_conserva_id_y_coordenadas;;0.002;Aprobado
+Regresión final 17-12;RV-U07;Componentes;test_revision_unidad;test_rv_u07_mismo_tipo_no_es_cambio;;0.002;Aprobado
+Regresión final 17-12;RV-U07;Componentes;test_revision_unidad;test_rv_u07_excluir_dos_veces_resta_una_vez;;0.003;Aprobado
+Regresión final 17-12;RV-U07;Componentes;test_revision_unidad;test_rv_u07_no_se_reclasifica_una_excluida;;0.003;Aprobado
+Regresión final 17-12;RV-U07;Componentes;test_revision_unidad;test_rv_u07_errores_de_identificacion;;0.002;Aprobado
+Regresión final 17-12;RV-U07;Componentes;test_revision_unidad;test_rv_u07_agregar_y_la_falla_no_deja_cambios;;0.002;Aprobado
+Regresión final 17-12;RV-U08;Componentes;test_revision_unidad;test_rv_u08_confirmar_guarda_totales_y_retira_la_copia;;0.003;Aprobado
+Regresión final 17-12;RV-U08;Componentes;test_revision_unidad;test_rv_u08_no_se_confirma_sin_analizar;;0.002;Aprobado
+Regresión final 17-12;RV-U08;Componentes;test_revision_unidad;test_rv_u08_cancelar;;0.002;Aprobado
+Regresión final 17-12;RV-U09;Componentes;test_revision_unidad;test_rv_u09_falla_al_retirar_y_reintento;;0.003;Aprobado
+Regresión final 17-12;RV-U09;Componentes;test_revision_unidad;test_rv_u09_nunca_retira_la_copia_de_un_proyecto_en_revision;;0.002;Aprobado
+Regresión final 17-12;RV-U09;Componentes;test_revision_unidad;test_rv_u09_servicio_planos_real_no_borra_fuera_de_la_carpeta;;0.055;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_salud;test_health_responde_ok;;0.028;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_salud;test_cors_permite_el_frontend;;0.022;Aprobado
+Regresión final 17-12;EX-S01;Sistema;test_sistema_exportacion;test_ex_s01_exportar_reiniciar_y_reexportar;;24.638;Aprobado
+Regresión final 17-12;EX-S02;Sistema;test_sistema_exportacion;test_ex_s02_catalogo_con_el_modelo_real;;17.056;Aprobado
+Regresión final 17-12;EX-S03;Sistema;test_sistema_exportacion;test_ex_s03_excel_lee_lo_mismo;;0.001;Omitido
+Regresión final 17-12;EX-S04;Sistema;test_sistema_exportacion;test_ex_s04_a_s08_navegador;;36.081;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_sistema_ml;test_limites_http;;18.076;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_sistema_ml;test_sistema_cpu_postgres;PostgreSQL;38.91;Aprobado
+Regresión final 17-12;;Regresión del equipo;test_sistema_ml;test_visor;;76.206;Aprobado
+Regresión final 17-12;RV-S07;Sistema;test_sistema_revision;test_rv_s07_revision_http_y_reinicio;;27.663;Aprobado
+Regresión final 17-12;RV-S01;Sistema;test_sistema_revision;test_rv_s01_a_s06_navegador;;35.844;Aprobado
+Regresión final 17-12;;Regresión del equipo;DetectorTests;test_category_mapping_and_thresholds;;0.039;Aprobado
+Regresión final 17-12;;Regresión del equipo;DetectorTests;test_exclusive_coverage_including_last_tile;;0.016;Aprobado
+Regresión final 17-12;;Regresión del equipo;DetectorTests;test_global_nms_between_categories_and_nearby_distinct_symbols;;0.009;Aprobado
+Regresión final 17-12;;Regresión del equipo;DetectorTests;test_invalid_empty_missing_and_disguised_files;;0.033;Aprobado
+Regresión final 17-12;;Regresión del equipo;DetectorTests;test_jpeg_and_transparent_png;;0.034;Aprobado
+Regresión final 17-12;;Regresión del equipo;DetectorTests;test_missing_and_wrong_weights_never_call_loader;;0.028;Aprobado
+Regresión final 17-12;;Regresión del equipo;DetectorTests;test_model_is_loaded_once_even_with_concurrent_calls;;0.028;Aprobado
+Regresión final 17-12;;Regresión del equipo;DetectorTests;test_overlapping_tiles_restore_coordinates_and_remove_duplicate;;0.044;Aprobado
+Regresión final 17-12;;Regresión del equipo;DetectorTests;test_padding_does_not_emit_outside_image_and_boxes_are_clipped;;0.031;Aprobado
+Regresión final 17-12;;Regresión del equipo;DetectorTests;test_pdf_dxf_and_animated_png_are_not_claimed_as_supported;;0.02;Aprobado
+Regresión final 17-12;;Regresión del equipo;DetectorTests;test_pixel_limit_prevents_large_decode;;0.012;Aprobado
+Regresión final 17-12;;Regresión del equipo;DetectorTests;test_singleton_contract_reuses_instance;;0.03;Aprobado
+Regresión final 17-12;;Regresión del equipo;MLFixtureTests;test_duplicate_and_wrong_class_are_not_counted_as_extra_true_positives;;0.002;Aprobado
+Regresión final 17-12;;Regresión del equipo;MLFixtureTests;test_five_cases_have_exact_ground_truth_and_readable_images;;0.016;Aprobado
+Regresión final 17-12;;Regresión del equipo;MLFixtureTests;test_generator_is_reproducible_without_external_assets;;0.332;Aprobado
+Regresión final 17-12;;Regresión del equipo;MLFixtureTests;test_saved_results_match_ground_truth_contract_and_summary;;0.02;Aprobado

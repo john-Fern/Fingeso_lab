@@ -1,0 +1,98 @@
+{
+  "version": "16.0",
+  "archivos": [
+    {
+      "archivo": "excel-sencilla.xlsx",
+      "hojas": [
+        "Cubicación",
+        "Detalle"
+      ],
+      "proyecto": "EX-S Casa sencilla",
+      "proyecto_tiene_formula": false,
+      "numero": 1,
+      "revisada": "17-12-2026 07:36",
+      "partidas": [
+        [
+          "Luminaria",
+          2
+        ],
+        [
+          "Enchufe",
+          2
+        ],
+        [
+          "Interruptor",
+          2
+        ],
+        [
+          "Total",
+          6
+        ]
+      ],
+      "cantidades_son_numeros": true,
+      "filas_detalle": 6
+    },
+    {
+      "archivo": "excel-corregida.xlsx",
+      "hojas": [
+        "Cubicación",
+        "Detalle"
+      ],
+      "proyecto": "EX-S Casa corregida",
+      "proyecto_tiene_formula": false,
+      "numero": 2,
+      "revisada": "17-12-2026 07:36",
+      "partidas": [
+        [
+          "Luminaria",
+          1
+        ],
+        [
+          "Enchufe",
+          2
+        ],
+        [
+          "Interruptor",
+          3
+        ],
+        [
+          "Total",
+          6
+        ]
+      ],
+      "cantidades_son_numeros": true,
+      "filas_detalle": 7
+    },
+    {
+      "archivo": "excel-vacia.xlsx",
+      "hojas": [
+        "Cubicación",
+        "Detalle"
+      ],
+      "proyecto": "EX-S Plano vacío",
+      "proyecto_tiene_formula": false,
+      "numero": 3,
+      "revisada": "17-12-2026 07:36",
+      "partidas": [
+        [
+          "Luminaria",
+          0
+        ],
+        [
+          "Enchufe",
+          0
+        ],
+        [
+          "Interruptor",
+          0
+        ],
+        [
+          "Total",
+          0
+        ]
+      ],
+      "cantidades_son_numeros": true,
+      "filas_detalle": 0
+    }
+  ]
+}
