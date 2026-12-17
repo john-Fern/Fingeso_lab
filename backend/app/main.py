@@ -12,9 +12,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.config import obtener_config
-from app.database import crear_tablas
+from app.database import abrir_sesion, crear_tablas
+from app.database.repositorio import RepositorioCubicaciones
 from app.dependencies import repositorio_en_memoria
-from app.routers import analisis, carga, resultados
+from app.routers import analisis, carga, resultados, revision
+from app.services.servicio_cubicacion import ServicioCubicacion
+from app.services.servicio_planos import ServicioPlanos
 
 logger = logging.getLogger(__name__)
 
@@ -27,11 +30,23 @@ async def ciclo_de_vida(_app: FastAPI):
     petición que use el repositorio, y mientras tanto esas peticiones responden 503.
     """
     if not repositorio_en_memoria():
+        config = obtener_config()
         try:
-            crear_tablas(obtener_config().database_url)
+            crear_tablas(config.database_url)
+            _reintentar_limpieza(config)
         except SQLAlchemyError as error:
             logger.warning("PostgreSQL no disponible al iniciar; se reintentará en la primera petición: %s", error)
     yield
+
+
+def _reintentar_limpieza(config) -> None:
+    """LAB6 · T11. Retira las copias temporales que una confirmación no alcanzó a borrar."""
+    with abrir_sesion(config.database_url) as sesion:
+        retiradas = ServicioCubicacion(
+            RepositorioCubicaciones(sesion), ServicioPlanos(config.upload_dir)
+        ).limpiar_pendientes()
+    if retiradas:
+        logger.info("Se retiraron %s copias temporales pendientes.", retiradas)
 
 
 def crear_app() -> FastAPI:
@@ -39,7 +54,7 @@ def crear_app() -> FastAPI:
 
     app = FastAPI(
         title="API Cubicación de planos eléctricos",
-        description="FISO · LAB5 · Implementación parcial",
+        description="FISO · LAB6 · Revisión, confirmación y pruebas",
         version="0.1.0",
         lifespan=ciclo_de_vida,
     )
@@ -54,6 +69,7 @@ def crear_app() -> FastAPI:
     app.include_router(carga.router)
     app.include_router(analisis.router)
     app.include_router(resultados.router)
+    app.include_router(revision.router)
 
     @app.get("/api/health", tags=["salud"])
     def health() -> dict[str, str]:

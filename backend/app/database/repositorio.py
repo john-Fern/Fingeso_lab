@@ -3,20 +3,28 @@
 Es lo único que escribe SQL. Los routers lo reciben por inyección (app/dependencies.py)
 y trabajan con diccionarios simples, sin conocer SQLAlchemy.
 
-Lo usan las tres funcionalidades:
+Lo usan las funcionalidades:
 - Cargar: crear_plano.
 - Analizar: transaccion, buscar_cubicacion, reemplazar_detecciones, marcar_fallida y armar_respuesta.
 - Resultados: buscar_cubicacion y armar_respuesta (que lee listar_detecciones).
+- Revisar (LAB6 · T05 a T11): buscar_deteccion, actualizar_deteccion, agregar_deteccion_manual,
+  confirmar, cancelar, quitar_ruta_temporal, pendientes_de_limpieza e items_confirmados.
+  Las reglas (qué se puede editar y cuándo) están en ServicioCubicacion; aquí solo se guarda.
+  Cada cambio aumenta `version` para detectar ediciones concurrentes.
 """
 
 from collections.abc import Iterable, Iterator
 from contextlib import contextmanager
+from datetime import datetime
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models import CATEGORIAS, Cubicacion, Deteccion, EstadoCubicacion, Plano
-from app.services.respuesta import armar_respuesta
+from app.models import (
+    CATEGORIAS, ORIGEN_API, Cubicacion, Deteccion, EstadoCubicacion, ItemCubicacion,
+    OrigenDeteccion, Plano,
+)
+from app.services.respuesta import armar_respuesta, contar_correcciones
 
 
 class ProyectoNoEncontrado(LookupError):
@@ -86,11 +94,27 @@ class RepositorioCubicaciones:
             tipo=tipo,
             x=None if x is None else float(x),
             y=None if y is None else float(y),
+            origen=OrigenDeteccion.AUTOMATICO.value,
+            tipo_original=tipo,
+            excluida=False,
         )
 
     @staticmethod
     def _simbolo(deteccion: Deteccion) -> dict:
-        return {"id": deteccion.id, "type": deteccion.tipo, "x": deteccion.x, "y": deteccion.y}
+        return {
+            "id": deteccion.id, "type": deteccion.tipo, "x": deteccion.x, "y": deteccion.y,
+            "origin": ORIGEN_API[OrigenDeteccion(deteccion.origen)],
+            "excluded": bool(deteccion.excluida),
+            "original_type": deteccion.tipo_original,
+        }
+
+    def _deteccion(self, cubicacion: Cubicacion, deteccion_id: int) -> Deteccion | None:
+        """La detección solo se encuentra si pertenece a esa cubicación (no a otro proyecto)."""
+        return next((d for d in cubicacion.detecciones if d.id == deteccion_id), None)
+
+    @staticmethod
+    def _nueva_version(cubicacion: Cubicacion) -> None:
+        cubicacion.version = (cubicacion.version or 1) + 1
 
     # ---------- operaciones del repositorio ----------
 
@@ -120,6 +144,9 @@ class RepositorioCubicaciones:
             "ruta_temporal": plano.ruta_temporal,
             "estado": cubicacion.estado.value,
             "motivo": cubicacion.motivo_error,
+            "version": cubicacion.version or 1,
+            "fecha_revision": cubicacion.fecha_revision,
+            "correcciones": contar_correcciones([self._simbolo(d) for d in cubicacion.detecciones]),
         }
 
     def reemplazar_detecciones(self, project_id: int, detecciones: Iterable[dict]) -> None:
@@ -136,6 +163,7 @@ class RepositorioCubicaciones:
         cubicacion.detecciones.extend(nuevas)
         cubicacion.estado = EstadoCubicacion.PENDIENTE_REVISION
         cubicacion.motivo_error = None
+        self._nueva_version(cubicacion)
         self._guardar()
 
     def listar_detecciones(self, project_id: int) -> list[dict]:
@@ -150,6 +178,7 @@ class RepositorioCubicaciones:
         cubicacion.detecciones.clear()
         cubicacion.estado = EstadoCubicacion.FALLIDA
         cubicacion.motivo_error = motivo
+        self._nueva_version(cubicacion)
         self._guardar()
 
     def armar_respuesta(self, project_id: int) -> dict:
@@ -161,4 +190,87 @@ class RepositorioCubicaciones:
         cubicacion = self.buscar_cubicacion(project_id)
         if cubicacion is None:
             raise ProyectoNoEncontrado(f"No existe el proyecto {project_id}.")
-        return armar_respuesta(cubicacion, self.listar_detecciones(project_id))
+        items = None
+        if cubicacion["estado"] == EstadoCubicacion.REVISADA.value:
+            items = self.items_confirmados(project_id)
+        return armar_respuesta(cubicacion, self.listar_detecciones(project_id), items)
+
+    # ---------- revisión (LAB6 · T05 a T11) ----------
+
+    def buscar_deteccion(self, project_id: int, deteccion_id: int) -> dict | None:
+        """La detección con ese ID dentro del proyecto, o None si no existe o es de otro proyecto."""
+        deteccion = self._deteccion(self._exigir(project_id), deteccion_id)
+        return None if deteccion is None else self._simbolo(deteccion)
+
+    def actualizar_deteccion(self, project_id: int, deteccion_id: int, *,
+                             tipo: str | None = None, excluida: bool | None = None) -> None:
+        """Reclasifica (RF-08) o excluye/restaura (RF-09). Conserva ID, coordenadas y origen."""
+        cubicacion = self._exigir(project_id)
+        deteccion = self._deteccion(cubicacion, deteccion_id)
+        if deteccion is None:
+            raise LookupError(f"No existe la detección {deteccion_id} en el proyecto {project_id}.")
+        if tipo is not None:
+            if tipo not in CATEGORIAS:
+                raise ValueError(f"Tipo de símbolo desconocido: {tipo!r}.")
+            deteccion.tipo = tipo
+        if excluida is not None:
+            deteccion.excluida = excluida
+        self._nueva_version(cubicacion)
+        self._guardar()
+
+    def agregar_deteccion_manual(self, project_id: int, tipo: str, x: float, y: float) -> int:
+        """RF-10. Agrega un símbolo que el modelo omitió, con origen MANUAL. Devuelve su ID."""
+        cubicacion = self._exigir(project_id)
+        if tipo not in CATEGORIAS:
+            raise ValueError(f"Tipo de símbolo desconocido: {tipo!r}.")
+        deteccion = Deteccion(tipo=tipo, x=float(x), y=float(y),
+                              origen=OrigenDeteccion.MANUAL.value, tipo_original=None, excluida=False)
+        cubicacion.detecciones.append(deteccion)
+        self._nueva_version(cubicacion)
+        self._sesion.flush()
+        nuevo_id = deteccion.id
+        self._guardar()
+        return nuevo_id
+
+    def confirmar(self, project_id: int, totales: dict[str, int], fecha: datetime) -> None:
+        """RF-11. Deja la cubicación REVISADA con sus ítems finales, en la misma transacción."""
+        cubicacion = self._exigir(project_id)
+        cubicacion.items.clear()
+        self._sesion.flush()
+        cubicacion.items.extend(
+            ItemCubicacion(categoria=categoria, cantidad=int(totales.get(categoria, 0)))
+            for categoria in CATEGORIAS
+        )
+        cubicacion.estado = EstadoCubicacion.REVISADA
+        cubicacion.fecha_revision = fecha
+        self._nueva_version(cubicacion)
+        self._guardar()
+
+    def cancelar(self, project_id: int) -> None:
+        """Descarta la cubicación: queda CANCELADA y sin más ediciones."""
+        cubicacion = self._exigir(project_id)
+        cubicacion.estado = EstadoCubicacion.CANCELADA
+        self._nueva_version(cubicacion)
+        self._guardar()
+
+    def items_confirmados(self, project_id: int) -> dict[str, int]:
+        """Totales guardados al confirmar: {categoria: cantidad}. Vacío si no se ha confirmado."""
+        cubicacion = self._exigir(project_id)
+        return {item.categoria: item.cantidad for item in cubicacion.items}
+
+    def quitar_ruta_temporal(self, project_id: int) -> None:
+        """T11. Olvida la copia de trabajo una vez retirada. No es un cambio visible: no sube la versión."""
+        cubicacion = self._exigir(project_id)
+        cubicacion.plano.ruta_temporal = None
+        self._guardar()
+
+    def pendientes_de_limpieza(self) -> list[int]:
+        """Proyectos revisados o cancelados que todavía apuntan a una copia temporal (reintento de T11)."""
+        consulta = (
+            select(Plano.id)
+            .join(Cubicacion, Cubicacion.plano_id == Plano.id)
+            .where(Cubicacion.estado.in_([EstadoCubicacion.REVISADA, EstadoCubicacion.CANCELADA]))
+            .where(Plano.ruta_temporal.is_not(None))
+            .order_by(Plano.id)
+        )
+        return list(self._sesion.scalars(consulta))

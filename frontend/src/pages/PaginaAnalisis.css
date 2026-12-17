@@ -58,3 +58,47 @@
 
 .lista-simbolos { max-height: 360px; overflow: auto; }
 .lista-simbolos__vacia { color: var(--color-texto-suave); }
+
+/* ---------- LAB6 · Revisión (T06 a T10) ---------- */
+.estado--reviewed { background: var(--color-exito-suave); color: var(--color-exito); }
+.estado--cancelled { background: var(--color-borde); color: var(--color-texto-suave); }
+.analisis__resultados--cerrada { max-width: 720px; }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.revision { display: grid; gap: 10px; border-left: 4px solid var(--color-aviso); }
+.revision h2 { font-size: 1rem; }
+.revision__resumen, .revision__ayuda { color: var(--color-texto-suave); }
+.revision__agregar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.revision__tipo {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: 999px;
+  padding: 3px 10px 3px 4px;
+  font: inherit;
+  cursor: pointer;
+}
+.revision__tipo[aria-pressed="true"] { border-color: var(--color-primario); background: var(--color-primario-suave); box-shadow: 0 0 0 2px var(--color-primario); }
+.revision__tipo:disabled { opacity: 0.5; cursor: not-allowed; }
+.revision__acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.enlace-accion { background: none; border: none; padding: 2px 4px; color: var(--color-primario); font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; }
+.enlace-accion:disabled { color: var(--color-texto-tenue); cursor: not-allowed; }
+
+.lista-simbolos__tipo { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.lista-simbolos select { font: inherit; padding: 3px 4px; border: 1px solid var(--color-borde-fuerte); border-radius: 6px; background: var(--color-superficie); }
+.lista-simbolos tr.fila-excluida td { color: var(--color-texto-tenue); }
+.lista-simbolos tr.fila-excluida .categoria { text-decoration: line-through; }
+.marca { font-size: 0.72rem; font-weight: 700; padding: 1px 6px; border-radius: 999px; }
+.marca--manual { background: var(--color-primario-suave); color: var(--color-primario); }
+.marca--excluida { background: var(--color-borde); color: var(--color-texto-suave); }
+.marca--cambio { background: var(--color-aviso-suave); color: var(--color-aviso); font-weight: 600; }
+
+.dialogo__fondo { position: fixed; inset: 0; background: rgb(17 24 39 / 0.45); display: grid; place-items: center; padding: 16px; z-index: 20; }
+.dialogo { width: min(460px, 100%); padding: 20px; display: grid; gap: 14px; box-shadow: 0 10px 30px rgb(0 0 0 / 0.2); }
+.dialogo__titulo { font-size: 1.15rem; }
+.dialogo__cuerpo { display: grid; gap: 10px; font-size: 14px; }
+.dialogo__nota { color: var(--color-texto-suave); }
+.dialogo__acciones { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.dialogo table { border-collapse: collapse; width: 100%; }
+.dialogo th, .dialogo td { padding: 6px 4px; border-bottom: 1px solid var(--color-borde); text-align: left; }
+.dialogo .numero { text-align: right; }

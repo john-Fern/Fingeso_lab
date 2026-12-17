@@ -51,17 +51,25 @@ TEST_DATABASE_URL=postgresql+psycopg://fiso:fiso@localhost:5432/fiso_test pytest
 | `tests/test_repositorio.py` | Repositorio, persistencia y concurrencia (PA-11 a PA-23) | P2-01 |
 | `tests/test_respuesta.py` | Conteo y armado de la respuesta (PD-11 a PD-13, PA-24, PA-25) | P2-03 |
 | `tests/test_resultados.py` | `GET /results`: 404, 409 y 200, flujo completo con PostgreSQL (PA-26 a PA-32) | P2-04 |
+| `app/routers/revision.py` | Reclasificar, excluir, agregar faltante, confirmar y cancelar | LAB6 T06–T11 |
+| `app/services/servicio_cubicacion.py` | ServicioCubicacion: reglas y modelo de estados de la revisión | LAB6 T05–T11 |
+| `app/database/migraciones.py` | Migraciones versionadas (M001) sobre bases con datos | LAB6 T05 |
+| `tests/test_revision_unidad.py`, `test_revision_api.py`, `test_sistema_revision.py` | Pruebas RV-U, RV-I y RV-S de la revisión | LAB6 |
 
 ## Base de datos (P2-01)
 
 | Tabla | Columnas | Modelo LAB4 |
 | --- | --- | --- |
 | `plano` | `id` (es el `project_id` de la API), `nombre`, `archivo_original`, `ruta_temporal` | Plano |
-| `cubicacion` | `id`, `plano_id`, `estado`, `motivo_error` | Cubicacion |
-| `deteccion` | `id` (ID del símbolo), `cubicacion_id`, `tipo`, `x`, `y` | Deteccion |
+| `cubicacion` | `id`, `plano_id`, `estado`, `motivo_error`, `version`, `fecha_revision` | Cubicacion |
+| `deteccion` | `id` (ID del símbolo), `cubicacion_id`, `tipo`, `x`, `y`, `origen`, `tipo_original`, `excluida` | Deteccion |
+| `item_cubicacion` | `id`, `cubicacion_id`, `categoria`, `cantidad` (totales confirmados) | ItemCubicacion |
+| `esquema_version` | `id` de cada migración aplicada | — |
 
 Estados de la cubicación y su nombre en la API: `PENDIENTE_ANALISIS` → `uploaded`,
-`PENDIENTE_REVISION` → `analyzed`, `FALLIDA` → `failed`.
+`PENDIENTE_REVISION` → `analyzed`, `FALLIDA` → `failed`, `REVISADA` → `reviewed` y
+`CANCELADA` → `cancelled`. Las columnas de LAB6 se agregan con la migración M001 al iniciar
+la API, sin borrar filas ([detalle](../docs/lab6/revision/README.md)).
 
 `RepositorioCubicaciones` ofrece `crear_plano`, `buscar_cubicacion`, `reemplazar_detecciones`
 y `listar_detecciones` (más `transaccion` y `marcar_fallida` para el análisis). Dentro de

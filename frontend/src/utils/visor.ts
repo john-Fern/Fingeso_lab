@@ -20,3 +20,21 @@ export function encuadre(area: Medidas, imagen: Medidas, zoom: number, centro: P
     }),
   };
 }
+
+/**
+ * LAB6 · T08 (RF-10). Punto del clic en píxeles del plano original, o null si cae fuera de la imagen.
+ * Usa la misma escala y desplazamiento que los marcadores, pero sin limitar al borde:
+ * un clic fuera del plano no debe convertirse en un símbolo pegado al borde.
+ */
+export function puntoEnPlano(
+  vista: { escala: number; estilo: { left: number; top: number } },
+  imagen: Medidas,
+  px: number,
+  py: number,
+): Punto | null {
+  const x = (px - vista.estilo.left) / vista.escala;
+  const y = (py - vista.estilo.top) / vista.escala;
+  if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+  if (x < 0 || y < 0 || x > imagen.ancho || y > imagen.alto) return null;
+  return { x, y };
+}

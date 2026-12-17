@@ -2,7 +2,7 @@
 from contextlib import AbstractContextManager
 from typing import Protocol
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from app.dependencies import obtener_repositorio
 from p3_detector_ml import (
     detect, PlanoIlegibleError, ModeloNoDisponibleError,
@@ -21,9 +21,14 @@ class RepositorioAnalisis(Protocol):
     def armar_respuesta(self, project_id: int) -> dict: ...
 
 
+# LAB6 · T06 (Jon): un reanálisis no puede pisar una revisión en silencio.
+FINALES = {"REVISADA": "ya fue confirmada", "CANCELADA": "fue cancelada"}
+
+
 @router.post("/{project_id}/analyze")
 def analizar_proyecto(
     project_id: int,
+    discard_changes: bool = Query(False, description="Confirma que se descartan las correcciones manuales."),
     repositorio: RepositorioAnalisis = Depends(obtener_repositorio),
 ) -> dict:
     # Ruta síncrona: FastAPI la ejecuta en su pool; no bloquea el bucle async.
@@ -32,6 +37,13 @@ def analizar_proyecto(
         proyecto = repositorio.buscar_cubicacion(project_id)
         if proyecto is None:
             raise HTTPException(404, "El proyecto no existe.")
+        if proyecto["estado"] in FINALES:
+            raise HTTPException(409, f"La cubicación {FINALES[proyecto['estado']]} y no se puede volver a analizar.")
+        correcciones = proyecto.get("correcciones", 0)
+        if correcciones and not discard_changes:
+            raise HTTPException(
+                409, f"La cubicación tiene {correcciones} correcciones manuales. "
+                "Volver a analizar las descarta; confírmalo para continuar.")
         try:
             detecciones = detect(proyecto["ruta_temporal"])
         except PlanoIlegibleError as error:
