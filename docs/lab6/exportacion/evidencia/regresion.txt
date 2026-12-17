@@ -1,0 +1,66 @@
+LAB6 · Exportación, historial y catálogo (Boris) · Registro de ejecución · 17-12-2026
+Rama feature/lab6-boris sobre main 8fa28f2 (merge del PR #30, revisión T05–T11 de Jon)
+
+Ambiente
+  Windows 11 x64, Python 3.12.7, PostgreSQL 16.16 en Docker (127.0.0.1:55436, bases lab6_pytest y lab6_local)
+  ultralytics 8.4.222, PyTorch 2.15.0+cpu, YOLO11n en CPU, pesos del repositorio (p3_detector_ml/models)
+  FastAPI 0.165.1, SQLAlchemy 2.1.9, openpyxl 3.1.5
+  Node 24.14.0, Vite 8.4.1, Playwright con Microsoft Edge 159.0.4402.55 (LAB6_CHROME) y Chromium de Playwright
+  Microsoft Excel 16.0 (EX-S03)
+  Variables: TEST_DATABASE_URL=lab6_pytest (tools/lab6.py), LAB6_BROWSER_PYTHON, LAB6_CHROME y LAB6_EXCEL=1 donde se indica
+
+1) Ejecución 1 · regresión del equipo después de agregar las rutas y el filtro del catálogo, antes de mis pruebas
+   pytest backend/tests (SQLite)
+   139 passed, 58 skipped  → nada del equipo se rompió. Las omitidas son las variantes PostgreSQL.
+
+2) Ejecución 2 · unitarias
+   pytest backend/tests/test_exportacion_unidad.py
+   62 passed
+
+3) Ejecución 3 · integración, primera corrida (SQLite)
+   pytest backend/tests/test_exportacion_api.py
+   EX-I08 falló: el caso esperaba que buscar «l_» no encontrara nada, pero «Local_2» contiene «l_» literalmente.
+   La API respondió ['Local_2'], que es lo correcto (el «_» se trata como texto). Error del caso de prueba, no
+   del sistema: se cambió la entrada por «o_a», que solo coincidiría con «oca» si «_» fuera comodín.
+   Nueva corrida: 20 passed, 20 skipped (variantes PostgreSQL)
+
+4) Ejecución 4 · sistema, primera corrida (PostgreSQL, YOLO en CPU, Edge y Excel)
+   pytest backend/tests/test_sistema_exportacion.py -x
+   1 failed, 3 passed in 105.85s
+   - EX-S01, EX-S02 y EX-S03 (Excel 16) aprobados. Excel leyó 2/2/2/6, 1/2/3/6 y 0/0/0/0 como números
+     y el nombre como texto (excel.json).
+   - EX-S04 y EX-S05 aprobados; EX-S08 falló en la Pantalla 04 → defecto D11 (detalle en D11_antes.txt)
+
+5) Ejecución 5 · navegador tras corregir D11
+   pytest backend/tests/test_sistema_exportacion.py -k navegador
+   1 passed in 33.89s  (EX-S04 a EX-S08; 375 px en las Pantallas 03, 04 y 05)
+
+6) Ejecución 6 · regresión completa (toda la suite del equipo + exportación)
+   python tools/lab6.py test  →  pytest backend/tests tests -q -rs --junitxml=.runtime/lab6.xml
+   2 failed, 314 passed, 3 skipped in 321.70s
+   - tests/test_visor (Bryan): el intérprete del navegador no tenía el Chromium de Playwright. Ambiente:
+     se instaló con «playwright install chromium».
+   - EX-S03: Excel rechazó la llamada Quit (0x800AC472) y el script terminó con error → defecto D12.
+
+7) Diagnóstico de D12
+   El script ahora reintenta las llamadas mientras Excel está ocupado, nunca falla al cerrar y la prueba
+   muestra el error de Excel. Aun así, en tres intentos Excel rechazó las llamadas desde el inicio
+   (0x80010001) durante más de 60 s. No hubo alertas en el registro de Office. Se deja abierto como
+   problema del equipo de prueba; la ejecución 4 aprobada queda como evidencia de RNF-06.
+
+8) Ejecución 7 · regresión final sobre el código entregado
+   python tools/lab6.py test  (sin LAB6_EXCEL)
+   315 passed, 4 skipped, 1 warning in 357.84s
+   - Omitidas: 3 casos que solo aplican a PostgreSQL, en su variante SQLite, y EX-S03 (sin LAB6_EXCEL).
+   - Incluye los recorridos del navegador de Bryan (visor), Jon (revisión) y míos (exportación).
+   - Advertencia: StarletteDeprecationWarning (D04).
+   - Por nivel en mis archivos: 62 unitarias, 40 de integración (20 SQLite + 20 PostgreSQL), 3 de sistema
+     aprobadas y 1 omitida.
+
+9) Frontend
+   node --test frontend/tests/visor.test.mjs frontend/tests/revision.test.mjs frontend/tests/exportacion.test.mjs
+   27 pass, 0 fail (14 de exportacion.test.mjs: EX-U13 y EX-U14)
+   npm run build (tsc -b y Vite) → correcto, 51 módulos
+
+Detalle por caso de la ejecución 7: pruebas.csv (separador ;). Navegador: navegador.json y capturas 08 a 13.
+Sistema HTTP: sistema.json y las planillas sencilla.xlsx, corregida.xlsx y vacia.xlsx. Excel: excel.json.

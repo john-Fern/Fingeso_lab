@@ -50,6 +50,15 @@ T05 a T11 · RF-08 a RF-11 · CU-03. Casos RV-U01 a RV-U10 (componentes), RV-I01
 priorizados por riesgo y con su ciclo de defectos en
 [docs/lab6/revision/PLAN-PRUEBAS.md](../lab6/revision/PLAN-PRUEBAS.md).
 
+## Funcionalidad Exportar, historial y catálogo (Persona 2, LAB 6)
+
+T12 a T15 · RF-12, RF-13, «Consultar historial» y «Reexportar cubicación» del informe de cambios.
+Casos EX-U01 a EX-U14 (componentes, pytest y Node), EX-I01 a EX-I12 (integración en SQLite y
+PostgreSQL) y EX-S01 a EX-S08 (sistema por HTTP, en Excel y en el navegador), priorizados por
+riesgo y con su ciclo de defectos en
+[docs/lab6/exportacion/PLAN-PRUEBAS.md](../lab6/exportacion/PLAN-PRUEBAS.md). El plan de todo el
+equipo para el LAB6 está en [docs/lab6/PLAN-PRUEBAS.md](../lab6/PLAN-PRUEBAS.md).
+
 ## Funcionalidad Analizar (Persona 3)
 
 T01 · Regresión de análisis en LAB 6. [Ejecución y evidencias T00–T04](../lab6/incremento-1/README.md). Todas las entradas son imágenes excepto los rechazos explícitos.

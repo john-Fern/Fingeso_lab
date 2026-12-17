@@ -11,15 +11,18 @@ Lo usan las funcionalidades:
   confirmar, cancelar, quitar_ruta_temporal, pendientes_de_limpieza e items_confirmados.
   Las reglas (qué se puede editar y cuándo) están en ServicioCubicacion; aquí solo se guarda.
   Cada cambio aumenta `version` para detectar ediciones concurrentes.
+- Exportar e historial (LAB6 · T12 a T14): items_confirmados y listar_revisadas. Solo leen.
+- Catálogo (LAB6 · T15): catalogo() entrega RepositorioCatalogo con la misma sesión.
 """
 
 from collections.abc import Iterable, Iterator
 from contextlib import contextmanager
 from datetime import datetime
 
-from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session, selectinload
 
+from app.database.repositorio_catalogo import RepositorioCatalogo
 from app.models import (
     CATEGORIAS, ORIGEN_API, Cubicacion, Deteccion, EstadoCubicacion, ItemCubicacion,
     OrigenDeteccion, Plano,
@@ -274,3 +277,40 @@ class RepositorioCubicaciones:
             .order_by(Plano.id)
         )
         return list(self._sesion.scalars(consulta))
+
+    # ---------- historial (LAB6 · T14) ----------
+
+    def listar_revisadas(self, filtro: str | None = None, limite: int = 100) -> list[dict]:
+        """Cubicaciones confirmadas, la más reciente primero (informe de cambios: «Consultar historial»).
+
+        `filtro` busca el texto dentro del nombre del proyecto sin distinguir mayúsculas. Los
+        caracteres % y _ se buscan tal cual, no como comodines de SQL. Cada elemento trae los
+        ítems confirmados: el historial no necesita el plano ni vuelve a contar detecciones.
+        """
+        consulta = (
+            select(Cubicacion)
+            .join(Plano, Cubicacion.plano_id == Plano.id)
+            .where(Cubicacion.estado == EstadoCubicacion.REVISADA)
+            .options(selectinload(Cubicacion.items), selectinload(Cubicacion.detecciones))
+            .order_by(Cubicacion.fecha_revision.desc(), Plano.id.desc())
+            .limit(limite)
+        )
+        if filtro:
+            consulta = consulta.where(func.lower(Plano.nombre).contains(filtro.lower(), autoescape=True))
+        return [
+            {
+                "project_id": c.plano.id,
+                "nombre": c.plano.nombre,
+                "archivo_original": c.plano.archivo_original,
+                "fecha_revision": c.fecha_revision,
+                "items": {item.categoria: item.cantidad for item in c.items},
+                "correcciones": contar_correcciones([self._simbolo(d) for d in c.detecciones]),
+            }
+            for c in self._sesion.scalars(consulta)
+        ]
+
+    # ---------- catálogo (LAB6 · T15) ----------
+
+    def catalogo(self) -> RepositorioCatalogo:
+        """Acceso al catálogo con la misma sesión (y la misma transacción) de este repositorio."""
+        return RepositorioCatalogo(self._sesion, en_transaccion=lambda: self._en_transaccion)

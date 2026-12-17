@@ -54,6 +54,36 @@ export interface ResultadoAnalisis {
   created_id?: number;
 }
 
+/** LAB6 · T14. Una cubicación confirmada en GET /api/history (cantidades = ítems guardados). */
+export interface ResumenHistorial {
+  project_id: number;
+  name: string;
+  file_name: string;
+  reviewed_at: string | null;
+  counts: Record<TipoSimbolo, number>;
+  total: number;
+  corrections: number;
+}
+
+/** LAB6 · T15. Una categoría del catálogo de componentes (RF-13). */
+export interface CategoriaCatalogo {
+  key: TipoSimbolo;
+  name: string;
+  enabled: boolean;
+}
+
+/** Respuesta de GET y PUT /api/catalog. */
+export interface EstadoCatalogo {
+  categories: CategoriaCatalogo[];
+  enabled: TipoSimbolo[];
+}
+
+/** LAB6 · T13. Planilla descargada: el archivo y el nombre que propone la API. */
+export interface ArchivoDescargado {
+  blob: Blob;
+  nombre: string;
+}
+
 /** Respuesta 201 de POST /api/projects. */
 export interface ProyectoCreado {
   project_id: number;

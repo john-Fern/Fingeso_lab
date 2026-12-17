@@ -2,8 +2,8 @@ import { NavLink } from 'react-router-dom';
 import { USE_MOCK } from '../../services/api';
 
 /**
- * Encabezado común (AppHeader del wireframe). Historial y Catálogo aparecen
- * desactivados porque quedan fuera del alcance del LAB5.
+ * Encabezado común (AppHeader del wireframe). Desde LAB6 · T14 y T15 se activan Historial
+ * (Pantalla 04) y Catálogo de componentes (Pantalla 05), que en el LAB5 quedaron fuera de alcance.
  */
 export function Encabezado() {
   return (
@@ -18,12 +18,12 @@ export function Encabezado() {
         <NavLink to="/cargar" className="encabezado__enlace">
           Nueva cubicación
         </NavLink>
-        <span className="encabezado__enlace encabezado__enlace--inactivo" title="Fuera del alcance del LAB5">
+        <NavLink to="/historial" className="encabezado__enlace">
           Historial
-        </span>
-        <span className="encabezado__enlace encabezado__enlace--inactivo" title="Fuera del alcance del LAB5">
+        </NavLink>
+        <NavLink to="/catalogo" className="encabezado__enlace">
           Catálogo de componentes
-        </span>
+        </NavLink>
       </nav>
       {USE_MOCK && <span className="encabezado__modo">Modo simulado</span>}
     </header>

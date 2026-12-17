@@ -1,5 +1,7 @@
-import { ORDEN_CATEGORIAS } from '../constants/categorias';
-import type { EstadoProyecto, ResultadoAnalisis, Simbolo, TipoSimbolo } from '../types';
+import { CATEGORIAS, ORDEN_CATEGORIAS } from '../constants/categorias';
+import type {
+  EstadoCatalogo, EstadoProyecto, ResultadoAnalisis, ResumenHistorial, Simbolo, TipoSimbolo,
+} from '../types';
 
 /**
  * JSON de ejemplo del contrato. Coincide con plano_conocido.dxf (P3-02):
@@ -58,5 +60,41 @@ export const simularRevision = {
   terminar(id: number, estado: EstadoProyecto) {
     const r = memoria.get(id) ?? resultadoEjemplo(id);
     return recalcular({ ...r, status: estado, reviewed_at: estado === 'reviewed' ? new Date().toISOString() : null });
+  },
+  /** LAB6 · T14. Las revisadas de esta sesión simulada, la más reciente primero. */
+  historial(filtro: string): ResumenHistorial[] {
+    const texto = filtro.trim().toLowerCase();
+    return [...memoria.values()]
+      .filter((r) => r.status === 'reviewed')
+      .map((r) => ({
+        project_id: r.project_id, name: `Proyecto #${r.project_id}`, file_name: 'plano_conocido.png',
+        reviewed_at: r.reviewed_at ?? null, counts: r.counts, total: r.total, corrections: r.corrections ?? 0,
+      }))
+      .filter((r) => !texto || r.name.toLowerCase().includes(texto))
+      .sort((a, b) => (b.reviewed_at ?? '').localeCompare(a.reviewed_at ?? ''));
+  },
+};
+
+/** LAB6 · T15. Catálogo simulado: empieza con las tres categorías habilitadas. */
+let catalogo: TipoSimbolo[] = [...ORDEN_CATEGORIAS];
+
+export const simularCatalogo = {
+  actual(): EstadoCatalogo {
+    return {
+      categories: ORDEN_CATEGORIAS.map((key) => ({ key, name: CATEGORIAS[key].nombre, enabled: catalogo.includes(key) })),
+      enabled: [...catalogo],
+    };
+  },
+  guardar(habilitadas: TipoSimbolo[]): EstadoCatalogo {
+    catalogo = ORDEN_CATEGORIAS.filter((t) => habilitadas.includes(t));
+    return simularCatalogo.actual();
+  },
+  /** Igual que la API: el análisis solo registra las categorías habilitadas. */
+  aplicar(r: ResultadoAnalisis): ResultadoAnalisis {
+    const symbols = r.symbols.filter((s) => catalogo.includes(s.type));
+    const counts = Object.fromEntries(
+      ORDEN_CATEGORIAS.map((t) => [t, symbols.filter((s) => s.type === t).length]),
+    ) as Record<TipoSimbolo, number>;
+    return { ...r, symbols, counts, total: symbols.length };
   },
 };

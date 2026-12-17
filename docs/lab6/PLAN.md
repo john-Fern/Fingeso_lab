@@ -32,6 +32,19 @@ El enunciado evalúa el plan y su ejecución, la documentación integrada y la c
 
 S03 quedó ejecutada y aprobada (RV-I09, RV-S01 y RV-S07). Defectos nuevos D07, D09 y D10 corregidos y D08 abierto por ambiente. T12 y siguientes continúan fuera de este incremento.
 
+## Estado al cierre de T15 · exportación, historial y catálogo (Boris)
+
+[Qué se hizo y por qué](exportacion/README.md) · [Plan de pruebas y defectos](exportacion/PLAN-PRUEBAS.md) · rama `feature/lab6-boris`.
+
+| Tarea | Estado | Evidencia de cierre |
+|---|---|---|
+| T12 | Completada | ExportadorXLSX con proyecto, plano, fechas en hora de Chile, partida, descripción, unidad, cantidad y total; hoja Detalle. Cantidades enteras sin fórmulas, nombre como texto. EX-U01–U07, EX-I12 |
+| T13 | Completada | `GET /export` solo para REVISADA (409 con motivo en los otros cuatro estados), mismos valores que `/results`, error de red recuperable en la Pantalla 03. Excel 16 lee lo mismo. EX-U08/U09/U13, EX-I01–I06, EX-S03–S05 |
+| T14 | Completada | Pantalla 04: solo confirmadas, la más reciente primero, búsqueda por nombre, solo lectura y reexportación idéntica tras borrar el plano y reiniciar. EX-U12, EX-I05/I07/I08, EX-S01/S06 |
+| T15 | Completada | Tabla `categoria`, ServicioCatalogo y Pantalla 05: al menos una, Cancelar no guarda, el análisis registra solo las habilitadas y lo confirmado no cambia. EX-U10/U11/U14, EX-I09–I11, EX-S02/S07 |
+
+S04 quedó ejecutada con Excel (EX-S03 y EX-S04) y S05 aprobada (EX-S01 y EX-S06). La parte de LibreOffice Calc de S04 no se ejecutó porque no estaba instalado. Defecto nuevo D11 corregido. T16 y T17 no se abordaron (extensiones fuera de la ruta crítica); T18 y T19 corresponden al área del modelo.
+
 ## Orden y estimación
 
 P0 indica integridad, riesgo de pérdida o evidencia indispensable. P1 cubre el flujo principal, P2 mejoras y P3 exploración. El orden respeta dependencias aunque un paso de soporte preceda a otro de prioridad superior. S estima hasta media jornada, M entre media y una jornada, L entre una y dos jornadas por persona. Son estimaciones iniciales, no fechas comprometidas. U = unitaria, I = integración, S = sistema. Rutas abreviadas desde backend/app y frontend/src. Los módulos aún inexistentes son propuestas.
@@ -74,8 +87,8 @@ El [CSV](evidencia/pruebas.csv) conserva nombres parametrizados, duración y res
 | S01 | Alto · RF-01/04–07, RNF-03 | Chromium, sencillo y vacío. Analizar, F5 y reanalizar | 2/2/2 y 0/0/0, detalle coherente | Aprobado, [navegador](evidencia/navegador.json) |
 | S02 | Medio · RNF-03 | PF-06 a 375 px | Sin desbordamiento de documento | Fallido, D01 |
 | S03 | Alto · RF-03/08–11 | Sobre 2/2/2 cambiar una luminaria a enchufe, excluir otro enchufe, añadir interruptor, confirmar | 1/2/3 y 6 vigentes. Persisten tras F5 | Aprobado 16/12, [RV-S01](revision/PLAN-PRUEBAS.md) |
-| S04 | Crítico · RF-12, RNF-04/06 | Intentar exportar pendiente y comparar tres revisadas en Excel y Calc | Bloqueo previo. 2/2/2, 1/2/3 y 0/0/0 idénticos en pantalla y XLSX | Pendiente T13 |
-| S05 | Alto · historial, RNF-02/04 | Confirmar, limpiar temporales, reiniciar, filtrar y reexportar | Mismos ítems, sin depender de plano ni modelo | Pendiente T14 |
+| S04 | Crítico · RF-12, RNF-04/06 | Intentar exportar pendiente y comparar tres revisadas en Excel y Calc | Bloqueo previo. 2/2/2, 1/2/3 y 0/0/0 idénticos en pantalla y XLSX | Aprobado 17/12 en Excel 16, [EX-S01/S03/S05](exportacion/PLAN-PRUEBAS.md). Calc no ejecutado |
+| S05 | Alto · historial, RNF-02/04 | Confirmar, limpiar temporales, reiniciar, filtrar y reexportar | Mismos ítems, sin depender de plano ni modelo | Aprobado 17/12, [EX-S01/S06](exportacion/PLAN-PRUEBAS.md) |
 
 ## Registro inicial de defectos, decisiones y nuevas ejecuciones
 
@@ -90,6 +103,7 @@ El [CSV](evidencia/pruebas.csv) conserva nombres parametrizados, duración y res
 | D08 | test_ml_fixtures compara bytes de PNG; en Linux difieren, también en main | Baja, ambiente | Abierto. Pasa en Windows |
 | D09 | reviewed_at con y sin zona horaria entre /confirm y /results | Alta, RNF-04. Normalizar a UTC | Corregido 16/12. RV-I09 aprobado en SQLite y PostgreSQL |
 | D10 | El visor saltaba a 2× al agregar y la fecha mostraba «p. m..» | Baja, usabilidad | Corregido 16/12. RV-S01–S06 repetidos |
+| D11 | EX-S08: la Pantalla 04 medía 682 px de ancho en un teléfono de 375 px. El texto oculto para lectores de pantalla de la tabla escapaba del panel con desplazamiento | Media, RNF-03 | Corregido 17/12 con `position: relative` en el panel. EX-S04–S08 repetidos |
 
 Al corregir, agregar una fila por ejecución con fecha, hash del código, versión del modelo, datos, pasos, resultado esperado y real, evidencia, responsable y estado. Vincular al defecto y conservar el registro inicial. Si falla, reabrir y repetir el caso afectado y la regresión relacionada. Las funcionalidades pendientes no cuentan como pruebas aprobadas ni como regresiones.
 
