@@ -30,6 +30,8 @@ Cada nivel tiene casos de **validación** (uso normal, sacado de los casos de us
 
 **Criterio de término.** Todos los casos críticos y altos aprobados en PostgreSQL, ningún defecto de severidad media o alta abierto, y la regresión completa del equipo aprobada sobre el código final.
 
+**Estado del criterio al integrar ML.** El criterio de término sigue pendiente. ML01 conserva severidad alta para las cantidades. RV-S01 verifica la corrección manual y ML-F05 mide los errores de detección. Estas pruebas documentan la mitigación y el riesgo residual. Además, la regresión integrada omitió EX-S03, un caso crítico con evidencia previa en Excel 16. Para acreditar el cumplimiento íntegro se debe resolver ML01 y repetir la regresión con EX-S03 habilitada en un equipo con Excel. EX-C01 aporta evidencia independiente de Calc.
+
 ## 2. Priorización por riesgo
 
 Ordenamos por el daño que haría la falla (semana 14). Los críticos se ejecutaron primero y se repiten en cada regresión.
@@ -119,7 +121,7 @@ Las cuatro omitidas son tres casos que solo aplican a PostgreSQL (bloqueo `FOR U
 | S01 | Cargar, analizar, F5 y reanalizar sencillo y vacío: 2/2/2 y 0/0/0 | Aprobado | S01, CP-07/08 |
 | S02 | Pantallas sin desborde a 375 px | Aprobado (D01 y D11 corregidos) | S02, RV-S06, EX-S08 |
 | S03 | Corregir 2/2/2 a 1/2/3 y confirmar; persiste tras F5 | Aprobado | RV-I09, RV-S01, RV-S07 |
-| S04 | Bloquear la exportación pendiente y comparar tres revisadas en Excel y Calc | Aprobado en Excel 16; Calc no disponible | EX-I04, EX-S01, EX-S03, EX-S05 |
+| S04 | Bloquear la exportación pendiente y comparar tres revisadas en Excel y Calc | Excel 16 aprobado en la ejecución histórica. Calc no estaba disponible en esa etapa y se verificó después en EX-C01. EX-S03 se omitió en la regresión integrada | EX-I04, EX-S01, EX-S03, EX-S05, EX-C01 |
 | S05 | Confirmar, limpiar temporales, reiniciar, filtrar y reexportar | Aprobado | EX-S01, EX-S06 |
 
 ## 5. Defectos y ciclo de corrección

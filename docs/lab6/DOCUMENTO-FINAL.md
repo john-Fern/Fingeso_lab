@@ -341,7 +341,7 @@ El plan completo, con los casos de todo el equipo, está en el [plan de pruebas 
 
 **Regresión integrada de 4e226ce.** En Windows con PostgreSQL 16.16 y el detector publicado pasaron 376 pruebas Python, 52 subpruebas y 27 pruebas Node. Hubo cuatro omisiones y cero fallos. La compilación finalizó correctamente. Se verificaron las tres planillas en Calc. El [plan consolidado](PLAN-PRUEBAS.md) distingue esta ejecución de la evidencia histórica de Excel.
 
-**Ejecución anterior del equipo.** La regresión del 17-12-2026 previa a integrar ML terminó con **315 pruebas aprobadas, 4 omitidas y 0 fallidas** en pytest (357,84 s, con PostgreSQL 16.16 y YOLO en CPU), y 27 de 27 en Node. Las omitidas son tres casos que solo aplican a PostgreSQL en su variante SQLite, y la verificación en Excel (EX-S03), que se aprobó en una ejecución anterior y después quedó bloqueada por el equipo de prueba (D12). Los cinco escenarios de sistema de la línea base quedaron aprobados; en S04 falta la parte de LibreOffice Calc.
+**Ejecución anterior del equipo.** La regresión del 17-12-2026 previa a integrar ML terminó con **315 pruebas aprobadas, 4 omitidas y 0 fallidas** en pytest (357,84 s, con PostgreSQL 16.16 y YOLO en CPU), y 27 de 27 en Node. Las omitidas son tres casos que solo aplican a PostgreSQL en su variante SQLite, y la verificación en Excel (EX-S03), que se aprobó en una ejecución anterior y después quedó bloqueada por el equipo de prueba (D12). En esa ejecución quedó pendiente la comprobación de S04 en LibreOffice Calc. La prueba posterior EX-C01 verificó las tres planillas en Calc. La evidencia de Excel 16 corresponde a EX-S03 en el entorno anterior.
 
 | Parte | Aprobadas | Omitidas | Fallidas |
 |---|---|---|---|
@@ -350,7 +350,7 @@ El plan completo, con los casos de todo el equipo, está en el [plan de pruebas 
 | Exportación, historial y catálogo (Boris) | 105 | 1 | 0 |
 | Frontend en Node | 27 | 0 | 0 |
 
-**Defectos.** Durante el LAB6 se registraron D01 a D12 y ML01. Todos los de severidad media o alta se corrigieron y se volvieron a ejecutar. Quedan abiertos D04 (aviso de deprecación, bajo), D08 (bytes de PNG en Linux, ambiente), D12 (automatización de Excel bloqueada en el equipo de prueba, ambiente) y ML01 (omisiones del modelo, mitigado con la revisión). El ciclo completo está en la sección 5 del [plan consolidado](PLAN-PRUEBAS.md#5-defectos-y-ciclo-de-corrección).
+**Defectos y riesgo residual.** Durante el LAB 6 se registraron D01 a D12, ML01 y ML02. Se corrigieron y volvieron a probar los defectos de severidad media o alta de D01 a D12 y el error del evaluador ML02. Siguen abiertos D04 (aviso de obsolescencia), D08 (diferencias de bytes en PNG en Linux) y D12 (automatización de Excel en el entorno de prueba). ML01 sigue abierto con severidad alta para las cantidades. La revisión manual permite corregir omisiones y falsos positivos antes de confirmar. El detector conserva sus limitaciones y el criterio de término del plan sigue pendiente. El ciclo completo está en la sección 5 del [plan consolidado](PLAN-PRUEBAS.md#5-defectos-y-ciclo-de-corrección).
 
 ## 7. Recorridos de éxito y de falla
 
@@ -381,7 +381,7 @@ El plan completo, con los casos de todo el equipo, está en el [plan de pruebas 
 | Falla el guardado al confirmar | Rollback: sigue pendiente y la copia del plano no se borra | Correcto | RV-I11 |
 | Un proyecto se llama `=HYPERLINK(...)` | La planilla lo muestra como texto, no como fórmula | Correcto | EX-U04, EX-I12 |
 | El administrador deja el catálogo vacío | Guardar se desactiva y la API responde 422 | Correcto | EX-I09, EX-S07 |
-| El modelo omite símbolos (ML01) | El proyectista los agrega a mano antes de confirmar | Mitigado | RV-S01 |
+| El modelo omite símbolos o propone falsos positivos (ML01) | El proyectista compara el listado con el plano, agrega faltantes y excluye errores antes de confirmar | Abierto, con mitigación manual | RV-S01, ML-F05 |
 
 ![Error de red al descargar, con reintento](exportacion/evidencia/09_descarga_sin_conexion.png)
 

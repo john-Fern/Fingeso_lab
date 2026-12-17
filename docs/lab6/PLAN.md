@@ -55,7 +55,7 @@ S03 quedó ejecutada y aprobada (RV-I09, RV-S01 y RV-S07). Defectos nuevos D07, 
 | T14 | Completada | Pantalla 04: solo confirmadas, la más reciente primero, búsqueda por nombre, solo lectura y reexportación idéntica tras borrar el plano y reiniciar. EX-U12, EX-I05/I07/I08, EX-S01/S06 |
 | T15 | Completada | Tabla `categoria`, ServicioCatalogo y Pantalla 05: al menos una, Cancelar no guarda, el análisis registra solo las habilitadas y lo confirmado no cambia. EX-U10/U11/U14, EX-I09–I11, EX-S02/S07 |
 
-S04 quedó ejecutada con Excel (EX-S03 y EX-S04) y S05 aprobada (EX-S01 y EX-S06). La parte de LibreOffice Calc de S04 no se ejecutó porque no estaba instalado. Defecto nuevo D11 corregido. T16 y T17 no se abordaron (extensiones fuera de la ruta crítica); T18 y T19 corresponden al área del modelo.
+S04 quedó ejecutada con Excel (EX-S03 y EX-S04) y S05 aprobada (EX-S01 y EX-S06). En este incremento faltaba LibreOffice Calc. La verificación posterior de S04 en Calc se registró como EX-C01 en el [plan consolidado](PLAN-PRUEBAS.md). Defecto nuevo D11 corregido. T16 y T17 no se abordaron (extensiones fuera de la ruta crítica); T18 y T19 corresponden al área del modelo.
 
 ## Orden y estimación
 
@@ -99,7 +99,7 @@ El [CSV](evidencia/pruebas.csv) conserva nombres parametrizados, duración y res
 | S01 | Alto · RF-01/04–07, RNF-03 | Chromium, sencillo y vacío. Analizar, F5 y reanalizar | 2/2/2 y 0/0/0, detalle coherente | Aprobado, [navegador](evidencia/navegador.json) |
 | S02 | Medio · RNF-03 | PF-06 a 375 px | Sin desbordamiento de documento | Fallido, D01 |
 | S03 | Alto · RF-03/08–11 | Sobre 2/2/2 cambiar una luminaria a enchufe, excluir otro enchufe, añadir interruptor, confirmar | 1/2/3 y 6 vigentes. Persisten tras F5 | Aprobado 16/12, [RV-S01](revision/PLAN-PRUEBAS.md) |
-| S04 | Crítico · RF-12, RNF-04/06 | Intentar exportar pendiente y comparar tres revisadas en Excel y Calc | Bloqueo previo. 2/2/2, 1/2/3 y 0/0/0 idénticos en pantalla y XLSX | Aprobado 17/12 en Excel 16, [EX-S01/S03/S05](exportacion/PLAN-PRUEBAS.md). Calc no ejecutado |
+| S04 | Crítico · RF-12, RNF-04/06 | Intentar exportar pendiente y comparar tres revisadas en Excel y Calc | Bloqueo previo. 2/2/2, 1/2/3 y 0/0/0 idénticos en pantalla y XLSX | Aprobado 17/12 en Excel 16, [EX-S01/S03/S05](exportacion/PLAN-PRUEBAS.md). Calc verificado posteriormente en [EX-C01](PLAN-PRUEBAS.md). La repetición de EX-S03 sigue pendiente |
 | S05 | Alto · historial, RNF-02/04 | Confirmar, limpiar temporales, reiniciar, filtrar y reexportar | Mismos ítems, sin depender de plano ni modelo | Aprobado 17/12, [EX-S01/S06](exportacion/PLAN-PRUEBAS.md) |
 
 ## Registro inicial de defectos, decisiones y nuevas ejecuciones
@@ -110,7 +110,7 @@ El [CSV](evidencia/pruebas.csv) conserva nombres parametrizados, duración y res
 | D02 | Configuración de ejemplo admite DXF y la UI ofrece PNG/JPG. El lanzador ML y CORS exigen ajustes coordinados | Alta en instalación limpia. T00 unificar arranque. La sesión aislada funciona con configuración explícita | Mitigación local verificada en S01. Falta corregir valores predeterminados y repetir en clon limpio |
 | D03 | Falta la sección de análisis en docs/lab5/plan-pruebas.md. El archivo casos-carga.md cubre validadores DXF históricos | Alta para trazabilidad. T01 asociar evidencias del modo de entrega y diferenciar dobles de flujos reales | Propuesta en esta matriz. Pendiente revisión del equipo |
 | D04 | Advertencia StarletteDeprecationWarning sobre httpx en TestClient | Baja. Verificar compatibilidad en mantenimiento antes de cambiar dependencias | Sin cambio. Repetir suite tras actualizar |
-| ML01 | Intermedio 11/12 y planta de iluminación sin los cuatro interruptores. No hay cambio respecto de LAB 5 | Alta para cantidades definitivas. T04–10 revisión humana y T18 evaluación independiente | Mitigado con T05–T11: el proyectista puede agregar los faltantes y corregir antes de confirmar. El detector no cambia |
+| ML01 | Intermedio 11/12 y planta de iluminación sin los cuatro interruptores. No hay cambio respecto de LAB 5 | Alta para cantidades definitivas. T04–10 revisión humana y T18 evaluación independiente | Abierto. T05–T11 permiten agregar faltantes y excluir falsas detecciones antes de confirmar. Se conserva el detector publicado |
 | D07 | Ampliar el contrato rompió 8 pruebas que exigían las claves exactas de LAB 5 | Media. Ajustar aserciones al contrato nuevo, sin relajarlas | Corregido 16/12. Regresión 209 aprobadas |
 | D08 | test_ml_fixtures compara bytes de PNG; en Linux difieren, también en main | Baja, ambiente | Abierto. Pasa en Windows |
 | D09 | reviewed_at con y sin zona horaria entre /confirm y /results | Alta, RNF-04. Normalizar a UTC | Corregido 16/12. RV-I09 aprobado en SQLite y PostgreSQL |
