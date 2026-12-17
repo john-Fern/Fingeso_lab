@@ -1,0 +1,6 @@
+16-12-2026 · Ejecución 1 de RV-I09 (SQLite) antes de la corrección de D09
+backend/tests/test_revision_api.py::test_rv_i09_escenario_s03_confirmar[sqlite] FAILED
+>       assert cliente.get(f"{ruta(r)}/results").json() == datos
+E       Differing items:
+E       {'reviewed_at': '2026-12-17T00:09:10.925681'} != {'reviewed_at': '2026-12-17T00:09:10.925681+00:00'}
+1 failed, 37 passed, 1 skipped

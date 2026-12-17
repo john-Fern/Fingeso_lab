@@ -10,6 +10,7 @@ $py = ".\.venv\Scripts\python.exe"
 npm --prefix frontend ci
 & $py tools/lab6.py db
 & $py tools/lab6.py test
+node --test frontend/tests/visor.test.mjs frontend/tests/revision.test.mjs
 .\tools\run_local_backend.ps1 -Python $py
 ```
 
@@ -19,6 +20,8 @@ El comando db prepara una contraseña aleatoria en `.runtime/postgres.env` y arr
 
 El lanzador local fija PostgreSQL, PNG/JPEG, 10 MiB y los puertos de LAB 6. La aplicación usa lab6_local. El comando test crea lab6_pytest si falta y recrea sus tablas. El modo heredado de carga se activa solo en pruebas específicas. Para desarrollo manual consultar .env.example. El simulador de Pages no verifica la integración.
 
+Después de analizar se puede revisar la cubicación (LAB6 · T05 a T11): cambiar el tipo de un símbolo en la lista, excluirlo o restaurarlo, agregar uno que falte con «Agregar faltante» y un clic en el plano, y confirmar. Al confirmar queda de solo lectura y se borra la copia temporal. La primera vez que la API inicia con esta versión aplica la migración M001 a la base existente, sin borrar datos. [Revisión: qué se hizo y pruebas](docs/lab6/revision/README.md).
+
 Tras subir la imagen, usa + y − para cambiar el zoom y arrastra el plano ampliado. Selecciona un ID después de analizar para centrar su marcador. Ajustar recupera la vista completa. Al recargar se conserva el análisis mientras exista el proyecto y se recupera el plano si su copia sigue disponible.
 
-[Visor, pruebas unitarias y recorrido opcional con Chromium](docs/lab6/incremento-1/README.md) · [Diagnóstico y pruebas](docs/lab6/README.md) · [Requisitos](docs/lab6/REQUISITOS.md) · [Plan](docs/lab6/PLAN.md).
+[Revisión y confirmación](docs/lab6/revision/README.md) · [Visor, pruebas unitarias y recorrido opcional con Chromium](docs/lab6/incremento-1/README.md) · [Diagnóstico y pruebas](docs/lab6/README.md) · [Requisitos](docs/lab6/REQUISITOS.md) · [Plan](docs/lab6/PLAN.md).

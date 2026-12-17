@@ -1,0 +1,216 @@
+ejecucion;caso;nivel;archivo;prueba;base;segundos;resultado
+Regresión completa 16-12;;Regresión del equipo;test_aislamiento;test_rechaza_destinos_ajenos[postgresql://localhost:55436/aplicacion];PostgreSQL;0.001;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_aislamiento;test_rechaza_destinos_ajenos[postgresql://otro:55436/lab6_pytest];PostgreSQL;0.0;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_aislamiento;test_rechaza_destinos_ajenos[postgresql://localhost:5432/lab6_pytest];PostgreSQL;0.0;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_aislamiento;test_rechaza_destinos_ajenos[postgresql://localhost:55436/lab6_pytest?dbname=otra];PostgreSQL;0.0;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_aislamiento;test_rechaza_base_compartida_y_acepta_aislada;;0.0;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_analisis_ml;test_cpu_matches_saved_predictions_and_contract[01_sencillo];;14.26;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_analisis_ml;test_cpu_matches_saved_predictions_and_contract[02_intermedio];;0.313;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_analisis_ml;test_cpu_matches_saved_predictions_and_contract[03_muchos_componentes];;0.4;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_analisis_ml;test_cpu_matches_saved_predictions_and_contract[04_sin_componentes];;0.089;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_analisis_ml;test_cpu_matches_saved_predictions_and_contract[05_distractores];;0.148;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_analisis_ml;test_reanalysis_replaces_and_reuses_model;;0.229;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_analisis_ml;test_jpeg_is_decoded_and_analyzed_by_real_model;;0.185;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_analisis_ml;test_missing_project_is_404;;0.015;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_analisis_ml;test_invalid_upload_leaves_no_project_or_file[bad.png-invalid image-422];;0.158;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_analisis_ml;test_invalid_upload_leaves_no_project_or_file[empty.jpg--422];;0.013;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_analisis_ml;test_invalid_upload_leaves_no_project_or_file[plan.dxf-not an image-422];;0.013;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_analisis_ml;test_invalid_upload_leaves_no_project_or_file[plan.pdf-%PDF-422];;0.011;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_analisis_ml;test_invalid_upload_leaves_no_project_or_file[huge.png-data4-413];;0.014;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_analisis_ml;test_content_extension_mismatch_rejected;;0.011;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_analisis_ml;test_corrupt_after_upload_marks_failed_and_clears_stale_result;;0.293;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_analisis_ml;test_missing_weights_is_server_error_not_invalid_upload;;0.018;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_analisis_ml;test_demo_is_opt_in;;0.47;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_carga;test_pp01_cero_bytes_es_archivo_vacio;;0.0;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_carga;test_pp02_un_byte_pasa_el_control_de_tamano;;0.0;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_carga;test_pp03_l_bytes_pasa_el_control_de_tamano;;0.0;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_carga;test_pp04_l_mas_uno_es_demasiado_grande;;0.0;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_carga;test_pp05_plano_conocido_es_aceptado;;0.011;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_carga;test_pp06_png_no_es_formato_admitido;;0.001;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_carga;test_pp07_dxf_corrupto_es_ilegible_y_no_deja_archivo;;0.002;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_carga;test_pp08_el_orden_de_validacion_revisa_vacio_antes_que_extension;;0.001;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_carga;test_pp09_la_extension_no_distingue_mayusculas;;0.005;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_carga;test_pa01_crear_proyecto_responde_201;;0.012;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_carga;test_pa02_png_responde_422;;0.005;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_carga;test_pa03_archivo_vacio_responde_422;;0.005;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_carga;test_pa04_archivo_mayor_que_l_responde_413;;0.005;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_carga;test_pa05_archivo_de_l_bytes_pasa_el_tamano;;0.005;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_carga;test_pa06_dxf_corrupto_responde_422_y_no_registra;;0.007;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_carga;test_pa07_nombre_vacio_responde_422;;0.005;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_imagen;test_imagen_original_antes_y_despues[sqlite-PNG-png];SQLite;0.121;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_imagen;test_imagen_original_antes_y_despues[sqlite-JPEG-jpg];SQLite;0.119;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_imagen;test_imagen_original_antes_y_despues[postgres-PNG-png];PostgreSQL;0.209;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_imagen;test_imagen_original_antes_y_despues[postgres-JPEG-jpg];PostgreSQL;0.146;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_imagen;test_imagen_no_disponible[sqlite];SQLite;0.067;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_imagen;test_imagen_no_disponible[postgres];PostgreSQL;0.092;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_repositorio;test_pa11_tablas_con_nombres_acordados[sqlite];SQLite;0.011;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_repositorio;test_pa11_tablas_con_nombres_acordados[postgres];PostgreSQL;0.198;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_repositorio;test_pa12_crear_plano_deja_cubicacion_pendiente_de_analisis[sqlite];SQLite;0.015;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_repositorio;test_pa12_crear_plano_deja_cubicacion_pendiente_de_analisis[postgres];PostgreSQL;0.033;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_repositorio;test_pa13_proyecto_inexistente[sqlite];SQLite;0.012;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_repositorio;test_pa13_proyecto_inexistente[postgres];PostgreSQL;0.029;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_repositorio;test_pa14_reemplazar_y_listar_detecciones[sqlite];SQLite;0.019;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_repositorio;test_pa14_reemplazar_y_listar_detecciones[postgres];PostgreSQL;0.043;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_repositorio;test_pa15_reanalizar_reemplaza_sin_acumular[sqlite];SQLite;0.021;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_repositorio;test_pa15_reanalizar_reemplaza_sin_acumular[postgres];PostgreSQL;0.051;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_repositorio;test_pa16_marcar_fallida_guarda_motivo_y_quita_resultados[sqlite];SQLite;0.026;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_repositorio;test_pa16_marcar_fallida_guarda_motivo_y_quita_resultados[postgres];PostgreSQL;0.053;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_repositorio;test_pa17_tipo_desconocido_no_cambia_nada[sqlite];SQLite;0.024;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_repositorio;test_pa17_tipo_desconocido_no_cambia_nada[postgres];PostgreSQL;0.043;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_repositorio;test_pa18_coordenadas_nulas[sqlite];SQLite;0.017;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_repositorio;test_pa18_coordenadas_nulas[postgres];PostgreSQL;0.04;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_repositorio;test_pa19_transaccion_revierte_si_hay_error[sqlite];SQLite;0.021;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_repositorio;test_pa19_transaccion_revierte_si_hay_error[postgres];PostgreSQL;0.041;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_repositorio;test_pa20_persistencia_tras_reinicio[sqlite];SQLite;0.019;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_repositorio;test_pa20_persistencia_tras_reinicio[postgres];PostgreSQL;0.041;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_repositorio;test_pa21_analisis_simultaneos_no_duplican[sqlite];SQLite;0.01;Omitido
+Regresión completa 16-12;;Regresión del equipo;test_repositorio;test_pa21_analisis_simultaneos_no_duplican[postgres];PostgreSQL;1.258;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_repositorio;test_pa22_estados_expuestos_en_la_api;;0.001;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_repositorio;test_pa23_carga_registra_el_plano_en_la_base[sqlite];SQLite;0.03;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_repositorio;test_pa23_carga_registra_el_plano_en_la_base[postgres];PostgreSQL;0.05;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_respuesta;test_pd11_sin_detecciones_devuelve_las_tres_claves_en_cero;;0.0;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_respuesta;test_pd12_cuenta_por_categoria;;0.001;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_respuesta;test_pd13_tipo_desconocido_es_error;;0.0;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_respuesta;test_pa24_armar_respuesta_cumple_el_contrato;;0.001;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_respuesta;test_pa25_repositorio_arma_la_respuesta_con_lo_guardado[sqlite];SQLite;0.02;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_respuesta;test_pa25_repositorio_arma_la_respuesta_con_lo_guardado[postgres];PostgreSQL;0.043;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_resultados;test_pa26_proyecto_inexistente_es_404[sqlite];SQLite;0.018;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_resultados;test_pa26_proyecto_inexistente_es_404[postgres];PostgreSQL;0.034;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_resultados;test_pa27_sin_analizar_es_409[sqlite];SQLite;0.03;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_resultados;test_pa27_sin_analizar_es_409[postgres];PostgreSQL;0.053;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_resultados;test_pa28_consulta_igual_al_analisis[sqlite];SQLite;0.049;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_resultados;test_pa28_consulta_igual_al_analisis[postgres];PostgreSQL;0.073;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_resultados;test_pa29_plano_sin_coincidencias_es_200_vacio[sqlite];SQLite;0.041;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_resultados;test_pa29_plano_sin_coincidencias_es_200_vacio[postgres];PostgreSQL;0.066;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_resultados;test_pa30_analisis_fallido_es_409_con_motivo[sqlite];SQLite;0.049;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_resultados;test_pa30_analisis_fallido_es_409_con_motivo[postgres];PostgreSQL;0.083;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_resultados;test_pa31_reanalizar_no_duplica[sqlite];SQLite;0.052;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_resultados;test_pa31_reanalizar_no_duplica[postgres];PostgreSQL;0.09;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_resultados;test_pa32_resultados_sobreviven_a_un_reinicio[sqlite];SQLite;0.042;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_resultados;test_pa32_resultados_sobreviven_a_un_reinicio[postgres];PostgreSQL;0.074;Aprobado
+Regresión completa 16-12;RV-I01;Integración;test_revision_api;test_rv_i01_migracion_conserva_datos_y_es_idempotente[sqlite];SQLite;0.033;Aprobado
+Regresión completa 16-12;RV-I01;Integración;test_revision_api;test_rv_i01_migracion_conserva_datos_y_es_idempotente[postgres];PostgreSQL;0.073;Aprobado
+Regresión completa 16-12;RV-I02;Integración;test_revision_api;test_rv_i02_migracion_fallida_se_revierte[sqlite];SQLite;0.012;Omitido
+Regresión completa 16-12;RV-I02;Integración;test_revision_api;test_rv_i02_migracion_fallida_se_revierte[postgres];PostgreSQL;0.047;Aprobado
+Regresión completa 16-12;RV-I03;Integración;test_revision_api;test_rv_i03_reclasificar_persiste[sqlite];SQLite;0.055;Aprobado
+Regresión completa 16-12;RV-I03;Integración;test_revision_api;test_rv_i03_reclasificar_persiste[postgres];PostgreSQL;0.079;Aprobado
+Regresión completa 16-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[sqlite-cuerpo0-422];SQLite;0.045;Aprobado
+Regresión completa 16-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[sqlite-cuerpo1-422];SQLite;0.044;Aprobado
+Regresión completa 16-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[sqlite-cuerpo2-422];SQLite;0.043;Aprobado
+Regresión completa 16-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[sqlite-cuerpo3-422];SQLite;0.048;Aprobado
+Regresión completa 16-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[sqlite-cuerpo4-422];SQLite;0.323;Aprobado
+Regresión completa 16-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[sqlite-cuerpo5-422];SQLite;0.043;Aprobado
+Regresión completa 16-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[sqlite-cuerpo6-422];SQLite;0.037;Aprobado
+Regresión completa 16-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[sqlite-cuerpo7-422];SQLite;0.036;Aprobado
+Regresión completa 16-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[sqlite-cuerpo8-422];SQLite;0.036;Aprobado
+Regresión completa 16-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[sqlite-cuerpo9-422];SQLite;0.035;Aprobado
+Regresión completa 16-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[postgres-cuerpo0-422];PostgreSQL;0.058;Aprobado
+Regresión completa 16-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[postgres-cuerpo1-422];PostgreSQL;0.063;Aprobado
+Regresión completa 16-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[postgres-cuerpo2-422];PostgreSQL;0.06;Aprobado
+Regresión completa 16-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[postgres-cuerpo3-422];PostgreSQL;0.06;Aprobado
+Regresión completa 16-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[postgres-cuerpo4-422];PostgreSQL;0.06;Aprobado
+Regresión completa 16-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[postgres-cuerpo5-422];PostgreSQL;0.053;Aprobado
+Regresión completa 16-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[postgres-cuerpo6-422];PostgreSQL;0.058;Aprobado
+Regresión completa 16-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[postgres-cuerpo7-422];PostgreSQL;0.055;Aprobado
+Regresión completa 16-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[postgres-cuerpo8-422];PostgreSQL;0.052;Aprobado
+Regresión completa 16-12;RV-I04;Integración;test_revision_api;test_rv_i04_cuerpos_invalidos[postgres-cuerpo9-422];PostgreSQL;0.053;Aprobado
+Regresión completa 16-12;RV-I04;Integración;test_revision_api;test_rv_i04_identificadores[sqlite];SQLite;0.076;Aprobado
+Regresión completa 16-12;RV-I04;Integración;test_revision_api;test_rv_i04_identificadores[postgres];PostgreSQL;0.117;Aprobado
+Regresión completa 16-12;RV-I05;Integración;test_revision_api;test_rv_i05_excluir_restaurar[sqlite];SQLite;0.058;Aprobado
+Regresión completa 16-12;RV-I05;Integración;test_revision_api;test_rv_i05_excluir_restaurar[postgres];PostgreSQL;0.088;Aprobado
+Regresión completa 16-12;RV-I05;Integración;test_revision_api;test_rv_i05_excluir_todo_deja_ceros[sqlite];SQLite;0.096;Aprobado
+Regresión completa 16-12;RV-I05;Integración;test_revision_api;test_rv_i05_excluir_todo_deja_ceros[postgres];PostgreSQL;0.128;Aprobado
+Regresión completa 16-12;RV-I06;Integración;test_revision_api;test_rv_i06_agregar_en_plano_sin_detecciones[sqlite];SQLite;0.053;Aprobado
+Regresión completa 16-12;RV-I06;Integración;test_revision_api;test_rv_i06_agregar_en_plano_sin_detecciones[postgres];PostgreSQL;0.071;Aprobado
+Regresión completa 16-12;RV-I07;Integración;test_revision_api;test_rv_i07_doble_envio_no_duplica[sqlite];SQLite;0.041;Aprobado
+Regresión completa 16-12;RV-I07;Integración;test_revision_api;test_rv_i07_doble_envio_no_duplica[postgres];PostgreSQL;0.059;Aprobado
+Regresión completa 16-12;RV-I08;Integración;test_revision_api;test_rv_i08_version_desactualizada_no_pisa[sqlite];SQLite;0.044;Aprobado
+Regresión completa 16-12;RV-I08;Integración;test_revision_api;test_rv_i08_version_desactualizada_no_pisa[postgres];PostgreSQL;0.063;Aprobado
+Regresión completa 16-12;RV-I09;Integración;test_revision_api;test_rv_i09_escenario_s03_confirmar[sqlite];SQLite;0.09;Aprobado
+Regresión completa 16-12;RV-I09;Integración;test_revision_api;test_rv_i09_escenario_s03_confirmar[postgres];PostgreSQL;0.131;Aprobado
+Regresión completa 16-12;RV-I10;Integración;test_revision_api;test_rv_i10_no_se_confirma_sin_analisis_vigente[sqlite];SQLite;0.026;Aprobado
+Regresión completa 16-12;RV-I10;Integración;test_revision_api;test_rv_i10_no_se_confirma_sin_analisis_vigente[postgres];PostgreSQL;0.042;Aprobado
+Regresión completa 16-12;RV-I11;Integración;test_revision_api;test_rv_i11_rollback_conserva_la_copia[sqlite];SQLite;0.023;Aprobado
+Regresión completa 16-12;RV-I11;Integración;test_revision_api;test_rv_i11_rollback_conserva_la_copia[postgres];PostgreSQL;0.049;Aprobado
+Regresión completa 16-12;RV-I12;Integración;test_revision_api;test_rv_i12_limpieza_fallida_y_reintento[sqlite];SQLite;0.05;Aprobado
+Regresión completa 16-12;RV-I12;Integración;test_revision_api;test_rv_i12_limpieza_fallida_y_reintento[postgres];PostgreSQL;0.07;Aprobado
+Regresión completa 16-12;RV-I13;Integración;test_revision_api;test_rv_i13_cancelar[sqlite];SQLite;0.052;Aprobado
+Regresión completa 16-12;RV-I13;Integración;test_revision_api;test_rv_i13_cancelar[postgres];PostgreSQL;0.076;Aprobado
+Regresión completa 16-12;RV-I14;Integración;test_revision_api;test_rv_i14_reanalisis_no_borra_correcciones_en_silencio[sqlite];SQLite;0.067;Aprobado
+Regresión completa 16-12;RV-I14;Integración;test_revision_api;test_rv_i14_reanalisis_no_borra_correcciones_en_silencio[postgres];PostgreSQL;0.1;Aprobado
+Regresión completa 16-12;RV-I15;Integración;test_revision_api;test_rv_i15_original_fuera_de_la_carpeta[sqlite];SQLite;0.024;Aprobado
+Regresión completa 16-12;RV-I15;Integración;test_revision_api;test_rv_i15_original_fuera_de_la_carpeta[postgres];PostgreSQL;0.056;Aprobado
+Regresión completa 16-12;RV-I16;Integración;test_revision_api;test_rv_i16_dos_confirmaciones_simultaneas[sqlite];SQLite;0.01;Omitido
+Regresión completa 16-12;RV-I16;Integración;test_revision_api;test_rv_i16_dos_confirmaciones_simultaneas[postgres];PostgreSQL;0.058;Aprobado
+Regresión completa 16-12;RV-U01;Unitaria;test_revision_unidad;test_rv_u01_tipo_valido[luminaria];;0.001;Aprobado
+Regresión completa 16-12;RV-U01;Unitaria;test_revision_unidad;test_rv_u01_tipo_valido[enchufe];;0.001;Aprobado
+Regresión completa 16-12;RV-U01;Unitaria;test_revision_unidad;test_rv_u01_tipo_valido[interruptor];;0.0;Aprobado
+Regresión completa 16-12;RV-U01;Unitaria;test_revision_unidad;test_rv_u01_tipo_invalido[mueble];;0.0;Aprobado
+Regresión completa 16-12;RV-U01;Unitaria;test_revision_unidad;test_rv_u01_tipo_invalido[];;0.0;Aprobado
+Regresión completa 16-12;RV-U01;Unitaria;test_revision_unidad;test_rv_u01_tipo_invalido[Luminaria];;0.001;Aprobado
+Regresión completa 16-12;RV-U01;Unitaria;test_revision_unidad;test_rv_u01_tipo_invalido[ enchufe];;0.0;Aprobado
+Regresión completa 16-12;RV-U01;Unitaria;test_revision_unidad;test_rv_u01_tipo_invalido[None];;0.0;Aprobado
+Regresión completa 16-12;RV-U01;Unitaria;test_revision_unidad;test_rv_u01_tipo_invalido[1];;0.0;Aprobado
+Regresión completa 16-12;RV-U01;Unitaria;test_revision_unidad;test_rv_u01_tipo_invalido[tipo6];;0.0;Aprobado
+Regresión completa 16-12;RV-U02;Unitaria;test_revision_unidad;test_rv_u02_punto_en_el_limite_o_dentro[0-0];;0.0;Aprobado
+Regresión completa 16-12;RV-U02;Unitaria;test_revision_unidad;test_rv_u02_punto_en_el_limite_o_dentro[100-50];;0.0;Aprobado
+Regresión completa 16-12;RV-U02;Unitaria;test_revision_unidad;test_rv_u02_punto_en_el_limite_o_dentro[0-50];;0.0;Aprobado
+Regresión completa 16-12;RV-U02;Unitaria;test_revision_unidad;test_rv_u02_punto_en_el_limite_o_dentro[100-0];;0.001;Aprobado
+Regresión completa 16-12;RV-U02;Unitaria;test_revision_unidad;test_rv_u02_punto_en_el_limite_o_dentro[50-25];;0.0;Aprobado
+Regresión completa 16-12;RV-U02;Unitaria;test_revision_unidad;test_rv_u02_punto_en_el_limite_o_dentro[0.001-49.999];;0.0;Aprobado
+Regresión completa 16-12;RV-U02;Unitaria;test_revision_unidad;test_rv_u02_punto_fuera_o_no_numerico[-0.001-0];;0.0;Aprobado
+Regresión completa 16-12;RV-U02;Unitaria;test_revision_unidad;test_rv_u02_punto_fuera_o_no_numerico[100.001-25];;0.0;Aprobado
+Regresión completa 16-12;RV-U02;Unitaria;test_revision_unidad;test_rv_u02_punto_fuera_o_no_numerico[50--1];;0.0;Aprobado
+Regresión completa 16-12;RV-U02;Unitaria;test_revision_unidad;test_rv_u02_punto_fuera_o_no_numerico[50-50.5];;0.0;Aprobado
+Regresión completa 16-12;RV-U02;Unitaria;test_revision_unidad;test_rv_u02_punto_fuera_o_no_numerico[nan-1];;0.001;Aprobado
+Regresión completa 16-12;RV-U02;Unitaria;test_revision_unidad;test_rv_u02_punto_fuera_o_no_numerico[1-inf];;0.0;Aprobado
+Regresión completa 16-12;RV-U02;Unitaria;test_revision_unidad;test_rv_u02_punto_fuera_o_no_numerico[-inf-0];;0.0;Aprobado
+Regresión completa 16-12;RV-U02;Unitaria;test_revision_unidad;test_rv_u02_punto_fuera_o_no_numerico[True-1];;0.0;Aprobado
+Regresión completa 16-12;RV-U02;Unitaria;test_revision_unidad;test_rv_u02_sin_plano_no_se_puede_ubicar;;0.0;Aprobado
+Regresión completa 16-12;RV-U03;Unitaria;test_revision_unidad;test_rv_u03_estado_editable;;0.0;Aprobado
+Regresión completa 16-12;RV-U03;Unitaria;test_revision_unidad;test_rv_u03_estados_no_editables[PENDIENTE_ANALISIS-Analiza el plano];;0.001;Aprobado
+Regresión completa 16-12;RV-U03;Unitaria;test_revision_unidad;test_rv_u03_estados_no_editables[FALLIDA-fall\xf3];;0.001;Aprobado
+Regresión completa 16-12;RV-U03;Unitaria;test_revision_unidad;test_rv_u03_estados_no_editables[REVISADA-solo lectura];;0.001;Aprobado
+Regresión completa 16-12;RV-U03;Unitaria;test_revision_unidad;test_rv_u03_estados_no_editables[CANCELADA-cancelada];;0.001;Aprobado
+Regresión completa 16-12;RV-U04;Unitaria;test_revision_unidad;test_rv_u04_version;;0.0;Aprobado
+Regresión completa 16-12;RV-U05;Unitaria;test_revision_unidad;test_rv_u05_excluidas_no_cuentan;;0.0;Aprobado
+Regresión completa 16-12;RV-U05;Unitaria;test_revision_unidad;test_rv_u05_colecciones_vacias_y_todas_excluidas;;0.0;Aprobado
+Regresión completa 16-12;RV-U05;Unitaria;test_revision_unidad;test_rv_u05_revisada_usa_los_items_confirmados;;0.0;Aprobado
+Regresión completa 16-12;RV-U06;Unitaria;test_revision_unidad;test_rv_u06_correcciones;;0.0;Aprobado
+Regresión completa 16-12;RV-U07;Unitaria;test_revision_unidad;test_rv_u07_reclasificar_conserva_id_y_coordenadas;;0.001;Aprobado
+Regresión completa 16-12;RV-U07;Unitaria;test_revision_unidad;test_rv_u07_mismo_tipo_no_es_cambio;;0.001;Aprobado
+Regresión completa 16-12;RV-U07;Unitaria;test_revision_unidad;test_rv_u07_excluir_dos_veces_resta_una_vez;;0.001;Aprobado
+Regresión completa 16-12;RV-U07;Unitaria;test_revision_unidad;test_rv_u07_no_se_reclasifica_una_excluida;;0.001;Aprobado
+Regresión completa 16-12;RV-U07;Unitaria;test_revision_unidad;test_rv_u07_errores_de_identificacion;;0.001;Aprobado
+Regresión completa 16-12;RV-U07;Unitaria;test_revision_unidad;test_rv_u07_agregar_y_la_falla_no_deja_cambios;;0.001;Aprobado
+Regresión completa 16-12;RV-U08;Unitaria;test_revision_unidad;test_rv_u08_confirmar_guarda_totales_y_retira_la_copia;;0.001;Aprobado
+Regresión completa 16-12;RV-U08;Unitaria;test_revision_unidad;test_rv_u08_no_se_confirma_sin_analizar;;0.0;Aprobado
+Regresión completa 16-12;RV-U08;Unitaria;test_revision_unidad;test_rv_u08_cancelar;;0.001;Aprobado
+Regresión completa 16-12;RV-U09;Unitaria;test_revision_unidad;test_rv_u09_falla_al_retirar_y_reintento;;0.001;Aprobado
+Regresión completa 16-12;RV-U09;Unitaria;test_revision_unidad;test_rv_u09_nunca_retira_la_copia_de_un_proyecto_en_revision;;0.0;Aprobado
+Regresión completa 16-12;RV-U09;Unitaria;test_revision_unidad;test_rv_u09_servicio_planos_real_no_borra_fuera_de_la_carpeta;;0.001;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_salud;test_health_responde_ok;;0.006;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_salud;test_cors_permite_el_frontend;;0.003;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_sistema_ml;test_limites_http;;9.388;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_sistema_ml;test_sistema_cpu_postgres;;19.86;Aprobado
+Regresión completa 16-12;;Regresión del equipo;test_sistema_ml;test_visor;;20.509;Aprobado
+Regresión completa 16-12;RV-S07;Sistema;test_sistema_revision;test_rv_s07_revision_http_y_reinicio;PostgreSQL;12.164;Aprobado
+Regresión completa 16-12;RV-S01;Sistema;test_sistema_revision;test_rv_s01_a_s06_navegador;PostgreSQL;16.819;Aprobado
+Regresión completa 16-12;;Regresión del equipo;DetectorTests;test_category_mapping_and_thresholds;;0.014;Aprobado
+Regresión completa 16-12;;Regresión del equipo;DetectorTests;test_exclusive_coverage_including_last_tile;;0.007;Aprobado
+Regresión completa 16-12;;Regresión del equipo;DetectorTests;test_global_nms_between_categories_and_nearby_distinct_symbols;;0.005;Aprobado
+Regresión completa 16-12;;Regresión del equipo;DetectorTests;test_invalid_empty_missing_and_disguised_files;;0.006;Aprobado
+Regresión completa 16-12;;Regresión del equipo;DetectorTests;test_jpeg_and_transparent_png;;0.005;Aprobado
+Regresión completa 16-12;;Regresión del equipo;DetectorTests;test_missing_and_wrong_weights_never_call_loader;;0.007;Aprobado
+Regresión completa 16-12;;Regresión del equipo;DetectorTests;test_model_is_loaded_once_even_with_concurrent_calls;;0.015;Aprobado
+Regresión completa 16-12;;Regresión del equipo;DetectorTests;test_overlapping_tiles_restore_coordinates_and_remove_duplicate;;0.016;Aprobado
+Regresión completa 16-12;;Regresión del equipo;DetectorTests;test_padding_does_not_emit_outside_image_and_boxes_are_clipped;;0.008;Aprobado
+Regresión completa 16-12;;Regresión del equipo;DetectorTests;test_pdf_dxf_and_animated_png_are_not_claimed_as_supported;;0.005;Aprobado
+Regresión completa 16-12;;Regresión del equipo;DetectorTests;test_pixel_limit_prevents_large_decode;;0.004;Aprobado
+Regresión completa 16-12;;Regresión del equipo;DetectorTests;test_singleton_contract_reuses_instance;;0.013;Aprobado
+Regresión completa 16-12;;Regresión del equipo;MLFixtureTests;test_duplicate_and_wrong_class_are_not_counted_as_extra_true_positives;;0.001;Aprobado
+Regresión completa 16-12;;Regresión del equipo;MLFixtureTests;test_five_cases_have_exact_ground_truth_and_readable_images;;0.002;Aprobado
+Regresión completa 16-12;;Regresión del equipo;MLFixtureTests;test_generator_is_reproducible_without_external_assets;;0.1;Fallido
+Regresión completa 16-12;;Regresión del equipo;MLFixtureTests;test_saved_results_match_ground_truth_contract_and_summary;;0.003;Aprobado
+Sistema tras D10 16-12;RV-S07;Sistema;test_sistema_revision;test_rv_s07_revision_http_y_reinicio;PostgreSQL;12.298;Aprobado
+Sistema tras D10 16-12;RV-S01;Sistema;test_sistema_revision;test_rv_s01_a_s06_navegador;PostgreSQL;14.743;Aprobado
