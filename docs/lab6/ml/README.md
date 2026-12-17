@@ -1,5 +1,7 @@
 # LAB 6 · Detección de componentes eléctricos mediante ML
 
+17/12/2026 · [Entrenamiento combinado, escalas y finalistas de desarrollo](combinado/README.md)
+
 16/12/2026 · Rama local feature/lab6-ml · [Protocolo, fuentes y umbrales previos](protocolo.md) · [Resultados por recorte](casos.csv) · [Tiempos CPU](cpu.csv)
 
 **Se conserva el detector de la aplicación.** El candidato de ocho épocas cumple los mínimos relativos fijados en el protocolo para pasar a revisión. La decisión de adoptarlo queda abierta. En el conjunto externo sigue produciendo 83 falsas alarmas frente a 42 aciertos. El conteo requiere comprobación humana.

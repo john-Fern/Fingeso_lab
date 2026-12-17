@@ -1,0 +1,14 @@
+{
+  "seconds": 1862.63,
+  "peak_bytes": 1273842688,
+  "reserved_bytes": 1660944384,
+  "gpu": "NVIDIA GeForce GTX 1650",
+  "torch": "2.7.1+cu126",
+  "ultralytics": "8.4.222",
+  "base": "bc09ad0f924ca3793fdee55f261634001d75dbabc4f4e02bb08b64e5d834c6f8",
+  "manifest": "90ea26f9b287e2c937ee9f53b47829be9151e6c33273332f26a8e4319ffbcc6e",
+  "weights": {
+    "best": "03f749c294605e5a681c66c2ed1e1540a515b600bf7ecef905007938392515b0",
+    "last": "c9e5f56dcced9f6f3e0b424a1c7a669fe71b6997b13a28ed56042e3048acbc3c"
+  }
+}

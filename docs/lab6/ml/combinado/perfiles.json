@@ -1,0 +1,119 @@
+{
+  "inicial": [
+    "combinado",
+    "original",
+    [
+      0.35,
+      0.35,
+      0.25
+    ]
+  ],
+  "ajustado": [
+    "combinado",
+    "original",
+    [
+      0.35,
+      0.35,
+      0.6
+    ]
+  ],
+  "pequenos": [
+    "combinado",
+    "segmento_512",
+    [
+      0.35,
+      0.35,
+      0.6
+    ]
+  ],
+  "multiescala": [
+    "combinado-multi",
+    "segmento_512",
+    [
+      0.35,
+      0.35,
+      0.6
+    ]
+  ],
+  "publicado": [
+    "publicado",
+    "original",
+    [
+      0.35,
+      0.35,
+      0.25
+    ]
+  ],
+  "anterior": [
+    "last",
+    "segmento_768",
+    [
+      0.6,
+      0.5,
+      0.35
+    ]
+  ],
+  "contexto-A": [
+    "contexto-A",
+    "segmento_512",
+    [
+      0.45,
+      0.6,
+      0.6
+    ]
+  ],
+  "contexto-B": [
+    "contexto-B",
+    "segmento_512",
+    [
+      0.3,
+      0.6,
+      0.6
+    ]
+  ],
+  "especialistas": [
+    "especialistas",
+    "segmento_512",
+    [
+      0.45,
+      0.5,
+      0.35
+    ]
+  ],
+  "especialistas-I": [
+    "especialistas-I",
+    "segmento_512",
+    [
+      0.45,
+      0.5,
+      0.6
+    ]
+  ],
+  "especialistas-LI": [
+    "especialistas-LI",
+    "segmento_512",
+    [
+      0.35,
+      0.5,
+      0.6
+    ]
+  ],
+  "por-clase": [
+    "combinado-clase",
+    "segmento_512",
+    [
+      0.35,
+      0.35,
+      0.6
+    ]
+  ],
+  "por-clase-768": [
+    "combinado-768",
+    "segmento_512",
+    [
+      0.35,
+      0.5,
+      0.6
+    ]
+  ]
+}
