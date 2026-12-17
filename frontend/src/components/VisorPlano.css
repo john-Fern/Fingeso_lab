@@ -29,3 +29,6 @@
   .visor__area { height: 45vh; }
   .visor__pie { gap: 10px; }
 }
+/* LAB6 · T08: modo Agregar faltante. */
+.visor__area[data-agregando="true"] { cursor: crosshair; }
+.visor__ayuda { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; color: var(--color-texto); font-weight: 600; }

@@ -8,13 +8,20 @@
  */
 
 import { EXTENSIONES_PERMITIDAS, MAX_UPLOAD_BYTES, MAX_UPLOAD_MB } from '../constants/archivo';
-import type { ErrorApi, ProyectoCreado, ResultadoAnalisis } from '../types';
-import { resultadoEjemplo } from './datosEjemplo';
+import type { ErrorApi, ProyectoCreado, ResultadoAnalisis, TipoSimbolo } from '../types';
+import { resultadoEjemplo, simularRevision } from './datosEjemplo';
 
 export interface ClienteApi {
   crearProyecto(nombre: string, archivo: File): Promise<ProyectoCreado>;
-  analizar(id: number): Promise<ResultadoAnalisis>;
+  /** `descartar` confirma que se pierden las correcciones manuales (409 si hay y no se confirma). */
+  analizar(id: number, descartar?: boolean): Promise<ResultadoAnalisis>;
   obtenerResultados(id: number): Promise<ResultadoAnalisis>;
+  /** LAB6 · T06 a T11. Todas reciben la versión que se está viendo y devuelven la cubicación completa. */
+  reclasificar(id: number, simbolo: number, tipo: TipoSimbolo, version: number): Promise<ResultadoAnalisis>;
+  cambiarExclusion(id: number, simbolo: number, excluida: boolean, version: number): Promise<ResultadoAnalisis>;
+  agregarSimbolo(id: number, tipo: TipoSimbolo, x: number, y: number, version: number): Promise<ResultadoAnalisis>;
+  confirmar(id: number, version: number): Promise<ResultadoAnalisis>;
+  cancelar(id: number, version: number): Promise<ResultadoAnalisis>;
 }
 
 export const API_URL = (import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8006').replace(/\/$/, '');
@@ -69,13 +76,37 @@ const clienteHttp: ClienteApi = {
     // Sin Content-Type: el navegador arma el multipart con su boundary.
     return pedir<ProyectoCreado>('/api/projects', { method: 'POST', body: formulario });
   },
-  analizar(id) {
-    return pedir<ResultadoAnalisis>(`/api/projects/${id}/analyze`, { method: 'POST' });
+  analizar(id, descartar = false) {
+    const consulta = descartar ? '?discard_changes=true' : '';
+    return pedir<ResultadoAnalisis>(`/api/projects/${id}/analyze${consulta}`, { method: 'POST' });
   },
   obtenerResultados(id) {
     return pedir<ResultadoAnalisis>(`/api/projects/${id}/results`, { method: 'GET' });
   },
+  reclasificar(id, simbolo, tipo, version) {
+    return enviarJson('PATCH', `/api/projects/${id}/symbols/${simbolo}`, { type: tipo, version });
+  },
+  cambiarExclusion(id, simbolo, excluida, version) {
+    return enviarJson('PATCH', `/api/projects/${id}/symbols/${simbolo}`, { excluded: excluida, version });
+  },
+  agregarSimbolo(id, tipo, x, y, version) {
+    return enviarJson('POST', `/api/projects/${id}/symbols`, { type: tipo, x, y, version });
+  },
+  confirmar(id, version) {
+    return enviarJson('POST', `/api/projects/${id}/confirm`, { version });
+  },
+  cancelar(id, version) {
+    return enviarJson('POST', `/api/projects/${id}/cancel`, { version });
+  },
 };
+
+function enviarJson(metodo: 'POST' | 'PATCH', ruta: string, cuerpo: object): Promise<ResultadoAnalisis> {
+  return pedir<ResultadoAnalisis>(ruta, {
+    method: metodo,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(cuerpo),
+  });
+}
 
 const esperar = (ms: number) => new Promise((resolver) => setTimeout(resolver, ms));
 
@@ -95,11 +126,31 @@ const clienteSimulado: ClienteApi = {
   },
   async analizar(id) {
     await esperar(800);
-    return resultadoEjemplo(id);
+    return simularRevision.reiniciar(resultadoEjemplo(id));
   },
   async obtenerResultados(id) {
     await esperar(300);
-    return resultadoEjemplo(id);
+    return simularRevision.actual(id) ?? resultadoEjemplo(id);
+  },
+  async reclasificar(id, simbolo, tipo) {
+    await esperar(200);
+    return simularRevision.aplicar(id, (s) => (s.id === simbolo ? { ...s, type: tipo } : s));
+  },
+  async cambiarExclusion(id, simbolo, excluida) {
+    await esperar(200);
+    return simularRevision.aplicar(id, (s) => (s.id === simbolo ? { ...s, excluded: excluida } : s));
+  },
+  async agregarSimbolo(id, tipo, x, y) {
+    await esperar(200);
+    return simularRevision.agregar(id, tipo, x, y);
+  },
+  async confirmar(id) {
+    await esperar(300);
+    return simularRevision.terminar(id, 'reviewed');
+  },
+  async cancelar(id) {
+    await esperar(300);
+    return simularRevision.terminar(id, 'cancelled');
   },
 };
 
@@ -107,5 +158,13 @@ const cliente: ClienteApi = USE_MOCK ? clienteSimulado : clienteHttp;
 
 export const urlImagen = (id: number) => `${API_URL}/api/projects/${id}/image`;
 export const crearProyecto = (nombre: string, archivo: File) => cliente.crearProyecto(nombre, archivo);
-export const analizar = (id: number) => cliente.analizar(id);
+export const analizar = (id: number, descartar = false) => cliente.analizar(id, descartar);
 export const obtenerResultados = (id: number) => cliente.obtenerResultados(id);
+export const reclasificar = (id: number, simbolo: number, tipo: TipoSimbolo, version: number) =>
+  cliente.reclasificar(id, simbolo, tipo, version);
+export const cambiarExclusion = (id: number, simbolo: number, excluida: boolean, version: number) =>
+  cliente.cambiarExclusion(id, simbolo, excluida, version);
+export const agregarSimbolo = (id: number, tipo: TipoSimbolo, x: number, y: number, version: number) =>
+  cliente.agregarSimbolo(id, tipo, x, y, version);
+export const confirmar = (id: number, version: number) => cliente.confirmar(id, version);
+export const cancelar = (id: number, version: number) => cliente.cancelar(id, version);
