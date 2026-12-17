@@ -12,6 +12,9 @@ from tools.ml6.inference import ROOT, MODELS
 from tools.ml6.evaluate import verify
 
 
+MANIFEST = "90ea26f9b287e2c937ee9f53b47829be9151e6c33273332f26a8e4319ffbcc6e"
+
+
 def prepare():
     target = ROOT/".runtime/fusion/combinado"
     if target.exists():
@@ -20,7 +23,6 @@ def prepare():
     recipe = yaml.safe_load((ROOT/"tools/ml6/proximo.yaml").read_text(encoding="utf8"))
     weights, fingerprint = MODELS["last"]
     verify(weights, fingerprint)
-    expected_manifest = "90ea26f9b287e2c937ee9f53b47829be9151e6c33273332f26a8e4319ffbcc6e"
     seen = set()
     manifest = []
     with TemporaryDirectory(dir=target.parent) as tmp:
@@ -45,7 +47,7 @@ def prepare():
                     copyfile(label,stage/"labels"/group/(name+".txt"))
                     manifest.append([group,name,digest,sha256(label.read_bytes()).hexdigest()])
         encoded = json.dumps(manifest).encode("ascii")
-        if sha256(encoded).hexdigest() != expected_manifest:
+        if sha256(encoded).hexdigest() != MANIFEST:
             raise ValueError("El conjunto o sus etiquetas difieren del inventario aprobado")
         (stage/"manifest.json").write_bytes(encoded)
         (stage/"data.yaml").write_text(yaml.safe_dump(dict(path=target.as_posix(),
