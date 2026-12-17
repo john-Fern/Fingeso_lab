@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { BotonDescarga } from '../components/BotonDescarga';
 import { Boton, Dialogo, Mensaje } from '../components/comunes';
 import { VisorPlano } from '../components/VisorPlano';
 import { ListaSimbolos } from '../components/ListaSimbolos';
@@ -7,10 +8,11 @@ import { EtiquetaCategoria, TablaResultados } from '../components/TablaResultado
 import { CATEGORIAS, ORDEN_CATEGORIAS } from '../constants/categorias';
 import { ETIQUETA_ANALIZANDO, ETIQUETA_ESTADO } from '../constants/estados';
 import {
-  agregarSimbolo, analizar, cambiarExclusion, cancelar, confirmar, esErrorApi, obtenerResultados,
+  agregarSimbolo, analizar, cambiarExclusion, cancelar, confirmar, esErrorApi, obtenerCatalogo, obtenerResultados,
   reclasificar, USE_MOCK,
 } from '../services/api';
 import type { ErrorApi, EstadoProyecto, ResultadoAnalisis, Simbolo, TipoSimbolo } from '../types';
+import { formatearFecha } from '../utils/fecha';
 import './PaginaAnalisis.css';
 
 /**
@@ -19,6 +21,8 @@ import './PaginaAnalisis.css';
  * P2-05: tabla de cantidades, listado de símbolos y estado con el vocabulario del wireframe.
  * LAB6 · T06 a T10 (Jon): reclasificar, excluir y restaurar, agregar faltantes en el plano,
  * confirmar con resumen previo y cancelar. Al confirmar, la pantalla queda de solo lectura.
+ * LAB6 · T13 y T15 (Boris): descargar la planilla XLSX de la revisada y avisar qué categorías
+ * dejó fuera el catálogo.
  */
 export function PaginaAnalisis() {
   const { id } = useParams();
@@ -39,11 +43,6 @@ const ERRORES_DE_ANALISIS = new Set([422, 500, 503]);
 
 type Dialogos = 'confirmar' | 'cancelar' | 'reanalizar';
 
-function formatearFecha(iso: string | null | undefined): string {
-  if (!iso) return '';
-  return new Date(iso).toLocaleString('es-CL', { dateStyle: 'medium', timeStyle: 'short' });
-}
-
 function AnalisisProyecto({ projectId }: { projectId: number }) {
   const [resultado, setResultado] = useState<ResultadoAnalisis | null>(null);
   const [estado, setEstado] = useState<EstadoProyecto | null>(null);
@@ -60,7 +59,19 @@ function AnalisisProyecto({ projectId }: { projectId: number }) {
   const [errorRevision, setErrorRevision] = useState<string | null>(null);
   const [tipoAgregar, setTipoAgregar] = useState<TipoSimbolo | null>(null);
   const [dialogo, setDialogo] = useState<Dialogos | null>(null);
+  // LAB6 · T15: categorías que el catálogo deja fuera de los análisis (solo para avisar).
+  const [fueraDelCatalogo, setFueraDelCatalogo] = useState<TipoSimbolo[]>([]);
   const peticionActiva = useRef(false);
+
+  useEffect(() => {
+    let activo = true;
+    obtenerCatalogo()
+      .then((catalogo) => {
+        if (activo) setFueraDelCatalogo(ORDEN_CATEGORIAS.filter((t) => !catalogo.enabled.includes(t)));
+      })
+      .catch(() => { /* el aviso es opcional: sin catálogo la pantalla funciona igual */ });
+    return () => { activo = false; };
+  }, []);
 
   useEffect(() => {
     let activo = true;
@@ -209,9 +220,18 @@ function AnalisisProyecto({ projectId }: { projectId: number }) {
         </Mensaje>
       )}
       {estado === 'reviewed' && resultado && (
-        <Mensaje tipo="exito" titulo="Cubicación revisada">
+        <Mensaje tipo="exito" titulo="Cubicación revisada" acciones={<>
+          <BotonDescarga projectId={projectId} />
+          <Link to="/historial" className="mensaje__enlace">Ver historial</Link>
+        </>}>
           Las cantidades quedaron guardadas y ya no se pueden editar (confirmada el{' '}
           {formatearFecha(resultado.reviewed_at)}). La copia temporal del plano se eliminó.
+        </Mensaje>
+      )}
+      {!cerrada && fueraDelCatalogo.length > 0 && (
+        <Mensaje titulo="Catálogo con categorías deshabilitadas">
+          Los análisis no registran {fueraDelCatalogo.map((t) => CATEGORIAS[t].nombre.toLowerCase()).join(' ni ')}.
+          {' '}<Link to="/catalogo">Cambiar el catálogo</Link>
         </Mensaje>
       )}
       {estado === 'cancelled' && (

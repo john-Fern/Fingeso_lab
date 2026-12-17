@@ -1,0 +1,150 @@
+/* LAB6 · Pantallas 04 (Historial) y 05 (Catálogo), y botón de descarga de la planilla. */
+
+.historial,
+.catalogo {
+  gap: 12px;
+}
+
+.historial__buscar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.historial__buscar .campo__entrada {
+  flex: 1 1 240px;
+  max-width: 420px;
+}
+
+/* La tabla se desplaza dentro de su tarjeta en pantallas angostas, no la página (RNF-03).
+   position: relative corrige el defecto D11: el texto .solo-lector (position: absolute) de la
+   última columna tomaba como referencia la página, escapaba del desplazamiento y ensanchaba
+   el documento a 755 px en un teléfono de 375 px. */
+.historial__panel {
+  position: relative;
+  padding: 16px;
+  overflow-x: auto;
+  min-width: 0;
+}
+
+.historial__tabla {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  text-align: left;
+}
+
+.historial__tabla caption {
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: 10px;
+}
+
+.historial__tabla th,
+.historial__tabla td {
+  padding: 9px 6px;
+  border-bottom: 1px solid var(--color-borde);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.historial__tabla thead th {
+  color: var(--color-texto-suave);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.historial__tabla tbody th {
+  font-weight: 600;
+}
+
+.historial__tabla tbody th small {
+  display: block;
+  margin-top: 2px;
+  color: var(--color-texto-tenue);
+  font-weight: 400;
+  font-size: 0.8rem;
+}
+
+.historial__tabla .numero {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.historial__tabla .boton {
+  min-height: 32px;
+  padding: 4px 12px;
+}
+
+/* Pantalla 03: la descarga y el enlace al historial van en las acciones del mensaje de éxito. */
+.mensaje__acciones {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.mensaje__enlace {
+  font-size: 14px;
+}
+
+/* Botón de descarga con su error al lado. */
+.descarga {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.descarga__error {
+  color: var(--color-peligro);
+  font-size: 13px;
+  white-space: normal;
+}
+
+/* Catálogo */
+.catalogo__panel {
+  display: grid;
+  gap: 14px;
+  max-width: 640px;
+}
+
+.catalogo__opciones {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.catalogo__opciones legend {
+  margin-bottom: 6px;
+}
+
+.catalogo__opcion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.catalogo__opcion input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primario);
+}
+
+.catalogo__nota {
+  color: var(--color-texto-suave);
+  font-size: 13px;
+}
+
+.catalogo__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

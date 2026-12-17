@@ -8,8 +8,11 @@
  */
 
 import { EXTENSIONES_PERMITIDAS, MAX_UPLOAD_BYTES, MAX_UPLOAD_MB } from '../constants/archivo';
-import type { ErrorApi, ProyectoCreado, ResultadoAnalisis, TipoSimbolo } from '../types';
-import { resultadoEjemplo, simularRevision } from './datosEjemplo';
+import type {
+  ArchivoDescargado, ErrorApi, EstadoCatalogo, ProyectoCreado, ResultadoAnalisis, ResumenHistorial, TipoSimbolo,
+} from '../types';
+import { nombreDesdeContentDisposition } from '../utils/descarga';
+import { resultadoEjemplo, simularCatalogo, simularRevision } from './datosEjemplo';
 
 export interface ClienteApi {
   crearProyecto(nombre: string, archivo: File): Promise<ProyectoCreado>;
@@ -22,7 +25,17 @@ export interface ClienteApi {
   agregarSimbolo(id: number, tipo: TipoSimbolo, x: number, y: number, version: number): Promise<ResultadoAnalisis>;
   confirmar(id: number, version: number): Promise<ResultadoAnalisis>;
   cancelar(id: number, version: number): Promise<ResultadoAnalisis>;
+  /** LAB6 · T12 a T15 (Persona 2): planilla, historial y catálogo. */
+  descargarPlanilla(id: number): Promise<ArchivoDescargado>;
+  obtenerHistorial(filtro: string): Promise<ResumenHistorial[]>;
+  obtenerCatalogo(): Promise<EstadoCatalogo>;
+  guardarCatalogo(habilitadas: TipoSimbolo[]): Promise<EstadoCatalogo>;
 }
+
+const ERROR_CONEXION: ErrorApi = {
+  status: 0,
+  detail: 'No se pudo conectar con el servidor. Revisa que la API esté en ejecución.',
+};
 
 export const API_URL = (import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8006').replace(/\/$/, '');
 export const USE_MOCK = import.meta.env.VITE_USE_MOCK === 'true';
@@ -98,6 +111,35 @@ const clienteHttp: ClienteApi = {
   cancelar(id, version) {
     return enviarJson('POST', `/api/projects/${id}/cancel`, { version });
   },
+  async descargarPlanilla(id) {
+    let respuesta: Response;
+    try {
+      respuesta = await fetch(`${API_URL}/api/projects/${id}/export`, { method: 'GET' });
+    } catch {
+      throw ERROR_CONEXION;
+    }
+    if (!respuesta.ok) {
+      const error: ErrorApi = { status: respuesta.status, detail: await leerDetalle(respuesta) };
+      throw error;
+    }
+    const nombre = nombreDesdeContentDisposition(respuesta.headers.get('Content-Disposition'), `cubicacion-${id}.xlsx`);
+    return { blob: await respuesta.blob(), nombre };
+  },
+  async obtenerHistorial(filtro) {
+    const consulta = filtro.trim() ? `?q=${encodeURIComponent(filtro.trim())}` : '';
+    const datos = await pedir<{ items: ResumenHistorial[] }>(`/api/history${consulta}`, { method: 'GET' });
+    return datos.items;
+  },
+  obtenerCatalogo() {
+    return pedir<EstadoCatalogo>('/api/catalog', { method: 'GET' });
+  },
+  guardarCatalogo(habilitadas) {
+    return pedir<EstadoCatalogo>('/api/catalog', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ enabled: habilitadas }),
+    });
+  },
 };
 
 function enviarJson(metodo: 'POST' | 'PATCH', ruta: string, cuerpo: object): Promise<ResultadoAnalisis> {
@@ -126,7 +168,7 @@ const clienteSimulado: ClienteApi = {
   },
   async analizar(id) {
     await esperar(800);
-    return simularRevision.reiniciar(resultadoEjemplo(id));
+    return simularRevision.reiniciar(simularCatalogo.aplicar(resultadoEjemplo(id)));
   },
   async obtenerResultados(id) {
     await esperar(300);
@@ -152,6 +194,28 @@ const clienteSimulado: ClienteApi = {
     await esperar(300);
     return simularRevision.terminar(id, 'cancelled');
   },
+  async descargarPlanilla() {
+    await esperar(200);
+    throw {
+      status: 501,
+      detail: 'La planilla la genera la API. En el modo simulado no se descarga un archivo.',
+    } satisfies ErrorApi;
+  },
+  async obtenerHistorial(filtro) {
+    await esperar(300);
+    return simularRevision.historial(filtro);
+  },
+  async obtenerCatalogo() {
+    await esperar(200);
+    return simularCatalogo.actual();
+  },
+  async guardarCatalogo(habilitadas) {
+    await esperar(300);
+    if (habilitadas.length === 0) {
+      throw { status: 422, detail: 'Habilita al menos una categoría para poder analizar planos.' } satisfies ErrorApi;
+    }
+    return simularCatalogo.guardar(habilitadas);
+  },
 };
 
 const cliente: ClienteApi = USE_MOCK ? clienteSimulado : clienteHttp;
@@ -168,3 +232,7 @@ export const agregarSimbolo = (id: number, tipo: TipoSimbolo, x: number, y: numb
   cliente.agregarSimbolo(id, tipo, x, y, version);
 export const confirmar = (id: number, version: number) => cliente.confirmar(id, version);
 export const cancelar = (id: number, version: number) => cliente.cancelar(id, version);
+export const descargarPlanilla = (id: number) => cliente.descargarPlanilla(id);
+export const obtenerHistorial = (filtro = '') => cliente.obtenerHistorial(filtro);
+export const obtenerCatalogo = () => cliente.obtenerCatalogo();
+export const guardarCatalogo = (habilitadas: TipoSimbolo[]) => cliente.guardarCatalogo(habilitadas);
