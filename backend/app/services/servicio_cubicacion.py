@@ -1,8 +1,9 @@
 """ServicioCubicacion (LAB4, §3): revisión de la cubicación por el proyectista. LAB6 · T05 a T11.
 
 En el LAB4 se separó el antiguo ServicioCubicacion en tres servicios. Este es el que
-"reclasifica, excluye, agrega faltantes, recalcula, confirma o cancela". La API solo recibe
-la petición y delega aquí; el repositorio solo guarda.
+"reclasifica, excluye, agrega faltantes, recalcula, confirma o cancela" y "exporta
+cubicaciones revisadas" (exportar, LAB6 · T12 a T14). La API solo recibe la petición y
+delega aquí; el repositorio solo guarda.
 
 Modelo de estados (LAB3, EstadoCubicacion):
 
@@ -27,6 +28,7 @@ from typing import Protocol
 
 from app.detection.counter import count_components
 from app.models import CATEGORIAS, EstadoCubicacion
+from app.services.exportador_xlsx import DatosPlanilla, ExportadorXLSX, Planilla, nombre_archivo
 from app.services.respuesta import vigentes
 from app.services.servicio_planos import ServicioPlanos
 
@@ -40,6 +42,14 @@ MENSAJE_NO_EDITABLE = {
     EstadoCubicacion.FALLIDA.value: "El último análisis falló. Vuelve a analizar el plano antes de revisarlo.",
     EstadoCubicacion.REVISADA.value: "La cubicación ya fue confirmada y es de solo lectura.",
     EstadoCubicacion.CANCELADA.value: "La cubicación fue cancelada y ya no se puede modificar.",
+}
+
+# LAB6 · T13 (Boris). RF-12 y la secuencia del LAB3: solo se exporta una cubicación REVISADA.
+MENSAJE_NO_EXPORTABLE = {
+    EstadoCubicacion.PENDIENTE_ANALISIS.value: "Analiza el plano y confirma la revisión antes de exportar.",
+    EstadoCubicacion.PENDIENTE_REVISION.value: "Confirma la revisión antes de exportar la planilla.",
+    EstadoCubicacion.FALLIDA.value: "El último análisis falló. No hay una cubicación revisada que exportar.",
+    EstadoCubicacion.CANCELADA.value: "La cubicación fue cancelada. No hay cantidades que exportar.",
 }
 
 
@@ -142,14 +152,17 @@ class RepositorioRevision(Protocol):
     def quitar_ruta_temporal(self, project_id: int) -> None: ...
     def pendientes_de_limpieza(self) -> list[int]: ...
     def armar_respuesta(self, project_id: int) -> dict: ...
+    def items_confirmados(self, project_id: int) -> dict[str, int]: ...
 
 
 class ServicioCubicacion:
     def __init__(self, repositorio: RepositorioRevision, planos: ServicioPlanos,
-                 reloj: Callable[[], datetime] = lambda: datetime.now(timezone.utc)):
+                 reloj: Callable[[], datetime] = lambda: datetime.now(timezone.utc),
+                 exportador: ExportadorXLSX | None = None):
         self.repositorio = repositorio
         self.planos = planos
         self.reloj = reloj
+        self.exportador = exportador or ExportadorXLSX()
 
     # ---------- ayuda común ----------
 
@@ -255,3 +268,29 @@ class ServicioCubicacion:
         """Reintento seguro: retira las copias que quedaron tras una limpieza fallida."""
         return sum(1 for project_id in self.repositorio.pendientes_de_limpieza()
                    if self.limpiar_temporal(project_id))
+
+    # ---------- RF-12 · exportar y reexportar (LAB6 · T12 a T14, Boris) ----------
+
+    def exportar(self, project_id: int) -> Planilla:
+        """Planilla XLSX de una cubicación REVISADA. Sirve igual para exportar y para reexportar.
+
+        Solo lee: no cambia el estado ni la versión, así un error al generar o descargar se puede
+        reintentar sin efectos. Las cantidades salen de items_confirmados (RNF-04), no se recalculan
+        desde las detecciones, y no se necesita el plano: su copia temporal ya se retiró al confirmar.
+        """
+        cubicacion = self.repositorio.buscar_cubicacion(project_id)
+        if cubicacion is None:
+            raise ProyectoNoExiste("El proyecto no existe.")
+        if cubicacion["estado"] != EstadoCubicacion.REVISADA.value:
+            raise EstadoNoPermitido(MENSAJE_NO_EXPORTABLE.get(
+                cubicacion["estado"], "Solo se puede exportar una cubicación revisada."))
+        datos = DatosPlanilla(
+            project_id=project_id,
+            nombre=cubicacion["nombre"],
+            archivo_original=cubicacion["archivo_original"],
+            fecha_revision=cubicacion["fecha_revision"],
+            items=self.repositorio.items_confirmados(project_id),
+            detecciones=self.repositorio.listar_detecciones(project_id),
+            generada=self.reloj(),
+        )
+        return Planilla(nombre_archivo(project_id, cubicacion["nombre"]), self.exportador.exportar(datos))

@@ -2,6 +2,7 @@
 
 La API solo recibe las peticiones y delega en los servicios. Hay un router por
 funcionalidad del LAB5: carga (Persona 1), análisis (Persona 3) y resultados (Persona 2).
+En LAB6 se suman revisión (Persona 1) y exportación, historial y catálogo (Persona 2).
 """
 
 import logging
@@ -15,7 +16,7 @@ from app.config import obtener_config
 from app.database import abrir_sesion, crear_tablas
 from app.database.repositorio import RepositorioCubicaciones
 from app.dependencies import repositorio_en_memoria
-from app.routers import analisis, carga, resultados, revision
+from app.routers import analisis, carga, catalogo, exportacion, historial, resultados, revision
 from app.services.servicio_cubicacion import ServicioCubicacion
 from app.services.servicio_planos import ServicioPlanos
 
@@ -54,7 +55,7 @@ def crear_app() -> FastAPI:
 
     app = FastAPI(
         title="API Cubicación de planos eléctricos",
-        description="FISO · LAB6 · Revisión, confirmación y pruebas",
+        description="FISO · LAB6 · Revisión, confirmación, exportación, historial, catálogo y pruebas",
         version="0.1.0",
         lifespan=ciclo_de_vida,
     )
@@ -64,12 +65,17 @@ def crear_app() -> FastAPI:
         allow_origins=config.cors_origins,
         allow_methods=["*"],
         allow_headers=["*"],
+        # LAB6 · T13: el navegador solo deja leer el nombre de la planilla si se expone.
+        expose_headers=["Content-Disposition"],
     )
 
     app.include_router(carga.router)
     app.include_router(analisis.router)
     app.include_router(resultados.router)
     app.include_router(revision.router)
+    app.include_router(exportacion.router)
+    app.include_router(historial.router)
+    app.include_router(catalogo.router)
 
     @app.get("/api/health", tags=["salud"])
     def health() -> dict[str, str]:

@@ -14,6 +14,7 @@ from copy import deepcopy
 from functools import lru_cache
 from threading import RLock
 
+from app.database.repositorio_catalogo import CatalogoMemoria
 from app.models import CATEGORIAS
 from app.services.respuesta import armar_respuesta, contar_correcciones
 
@@ -24,6 +25,7 @@ class RepositorioMemoria:
         self._lock = RLock()
         self._siguiente_plano = 1
         self._siguiente_simbolo = 1
+        self._catalogo = CatalogoMemoria()
 
     def transaccion(self):
         # Serializa análisis, revisión y reemplazo para evitar estados parciales.
@@ -141,6 +143,23 @@ class RepositorioMemoria:
             cubicacion = self.buscar_cubicacion(project_id)
             items = cubicacion["items"] if cubicacion["estado"] == "REVISADA" else None
             return armar_respuesta(cubicacion, deepcopy(cubicacion["symbols"]), items)
+
+    # LAB6 · T14 y T15: historial y catálogo, con el mismo contrato que RepositorioCubicaciones.
+
+    def listar_revisadas(self, filtro=None, limite=100):
+        with self._lock:
+            revisadas = [
+                {"project_id": pid, "nombre": p["nombre"], "archivo_original": p["archivo_original"],
+                 "fecha_revision": p["fecha_revision"], "items": dict(p["items"]),
+                 "correcciones": contar_correcciones(p["symbols"])}
+                for pid, p in self._planos.items()
+                if p["estado"] == "REVISADA" and (not filtro or filtro.lower() in p["nombre"].lower())
+            ]
+        revisadas.sort(key=lambda r: (r["fecha_revision"], r["project_id"]), reverse=True)
+        return revisadas[:limite]
+
+    def catalogo(self):
+        return self._catalogo
 
 
 @lru_cache

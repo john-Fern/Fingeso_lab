@@ -79,3 +79,20 @@ def armar_respuesta(cubicacion: Mapping, detecciones: Sequence[Mapping],
         "reviewed_at": fecha_iso(cubicacion.get("fecha_revision")),
         "corrections": contar_correcciones(detecciones),
     }
+
+
+def armar_resumen_historial(registro: Mapping) -> dict:
+    """LAB6 · T14 (Boris). Una fila de GET /api/history a partir de RepositorioCubicaciones.listar_revisadas.
+
+    Las cantidades son los ítems confirmados, igual que en /results de una revisada y en la planilla.
+    """
+    counts = {categoria: int(registro["items"].get(categoria, 0)) for categoria in CATEGORIAS}
+    return {
+        "project_id": registro["project_id"],
+        "name": registro["nombre"],
+        "file_name": registro["archivo_original"],
+        "reviewed_at": fecha_iso(registro.get("fecha_revision")),
+        "counts": counts,
+        "total": sum(counts.values()),
+        "corrections": int(registro.get("correcciones", 0)),
+    }
