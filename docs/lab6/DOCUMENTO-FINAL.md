@@ -194,7 +194,7 @@ sequenceDiagram
         S->>X: exportar(DatosPlanilla)
         X-->>S: bytes del XLSX
         S-->>A: Planilla (nombre, contenido)
-        A-->>F: 200, attachment; filename="cubicacion-{id}-{nombre}.xlsx"
+        A-->>F: 200 con el archivo cubicacion-{id}-{nombre}.xlsx
         F-->>P: el navegador guarda el archivo
     end
 ```
