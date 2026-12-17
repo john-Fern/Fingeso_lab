@@ -4,6 +4,18 @@
 
 El enunciado evalúa el plan y su ejecución, la documentación integrada y la calidad de la entrega. No exige implementar todas las extensiones enumeradas en el diagnóstico. Conviene iniciar T00–T02 y abrir T20 desde el primer día. Si el equipo aprueba ampliar el producto, la primera entrega vertical útil es poder cotejar una detección con el plano, corregirla, confirmar y exportar. Mantener PDF, DXF y futuros experimentos fuera de esa ruta crítica.
 
+## Cierre local integrado · 17/12/2026
+
+Se integró origin/main ec0564b mediante e272f75. La tabla de tareas original se mantiene como línea base. Prevalece el siguiente estado para la entrega.
+
+| Tareas | Estado actual | Evidencia |
+|---|---|---|
+| T00–T15 | Integradas. La regresión cubrió carga, análisis, revisión, confirmación, exportación, historial y catálogo | [Regresión final](PLAN-PRUEBAS.md) |
+| T16 y T17 | Parciales. Herramientas de rasterización verificadas por separado, sin carga web ni conteo por bloques | [Adaptadores](ml/adaptadores.md) |
+| T18 | Cerrada la evaluación. Cuatro recortes y tres perfiles fijados antes de inferir. El riesgo ML01 persiste | [Protocolo](ml/final/protocolo.md) y [resultados](ml/final/README.md) |
+| T19 | Parcial. Adaptador opcional y comparación disponibles. Pendientes mínimos por clase y aprobación de pesos. Prohibido ajustar con esta reserva | [Alternativa y retorno al publicado](ml/final/README.md) |
+| T20 | Documento y pruebas consolidados localmente. Pendientes revisión del equipo y decisión de publicación | [Documento técnico](DOCUMENTO-FINAL.md) |
+
 ## Estado al cierre de T04
 
 [Resultados, defectos y capturas del incremento 1](incremento-1/README.md). Se conserva el plan inicial debajo para contrastar el diagnóstico con las nuevas ejecuciones.

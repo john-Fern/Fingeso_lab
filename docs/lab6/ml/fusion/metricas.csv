@@ -1,0 +1,261 @@
+profile,level,name,category,macro,tp,fp,fn,precision,recall,f1
+last,grupo,historico,luminaria,,10,9,22,0.5263157894736842,0.3125,0.39215686274509803
+last,grupo,historico,enchufe,,8,1,1,0.8888888888888888,0.8888888888888888,0.8888888888888888
+last,grupo,historico,interruptor,,6,1,2,0.8571428571428571,0.75,0.8
+last,grupo,historico,global,0.693681917211329,24,11,25,0.6857142857142857,0.4897959183673469,0.5714285714285714
+last,proyecto,Casa C,luminaria,,9,0,0,1.0,1.0,1.0
+last,proyecto,Casa C,enchufe,,8,0,1,1.0,0.8888888888888888,0.9411764705882353
+last,proyecto,Casa C,interruptor,,5,1,0,0.8333333333333334,1.0,0.9090909090909091
+last,proyecto,Casa C,global,0.9500891265597148,22,1,1,0.9565217391304348,0.9565217391304348,0.9565217391304348
+last,plano,iluminacion-p1,luminaria,,8,0,0,1.0,1.0,1.0
+last,plano,iluminacion-p1,enchufe,,0,0,0,,,
+last,plano,iluminacion-p1,interruptor,,4,0,0,1.0,1.0,1.0
+last,plano,iluminacion-p1,global,1.0,12,0,0,1.0,1.0,1.0
+last,plano,enchufes-p1,luminaria,,1,0,0,1.0,1.0,1.0
+last,plano,enchufes-p1,enchufe,,8,0,1,1.0,0.8888888888888888,0.9411764705882353
+last,plano,enchufes-p1,interruptor,,1,1,0,0.5,1.0,0.6666666666666666
+last,plano,enchufes-p1,global,0.869281045751634,10,1,1,0.9090909090909091,0.9090909090909091,0.9090909090909091
+last,proyecto,Campo Lindo,luminaria,,1,9,22,0.1,0.043478260869565216,0.06060606060606061
+last,proyecto,Campo Lindo,enchufe,,0,1,0,0.0,,0.0
+last,proyecto,Campo Lindo,interruptor,,1,0,2,1.0,0.3333333333333333,0.5
+last,proyecto,Campo Lindo,global,0.2803030303030303,2,10,24,0.16666666666666666,0.07692307692307693,0.10526315789473684
+last,plano,sector,luminaria,,1,9,22,0.1,0.043478260869565216,0.06060606060606061
+last,plano,sector,enchufe,,0,1,0,0.0,,0.0
+last,plano,sector,interruptor,,1,0,2,1.0,0.3333333333333333,0.5
+last,plano,sector,global,0.2803030303030303,2,10,24,0.16666666666666666,0.07692307692307693,0.10526315789473684
+last,grupo,adicional,luminaria,,0,0,22,,0.0,0.0
+last,grupo,adicional,enchufe,,1,10,13,0.09090909090909091,0.07142857142857142,0.08
+last,grupo,adicional,interruptor,,0,2,0,0.0,,0.0
+last,grupo,adicional,global,0.04,1,12,35,0.07692307692307693,0.027777777777777776,0.04081632653061224
+last,proyecto,USM,luminaria,,0,0,10,,0.0,0.0
+last,proyecto,USM,enchufe,,0,4,0,0.0,,0.0
+last,proyecto,USM,interruptor,,0,1,0,0.0,,0.0
+last,proyecto,USM,global,0.0,0,5,10,0.0,0.0,0.0
+last,plano,bodega,luminaria,,0,0,10,,0.0,0.0
+last,plano,bodega,enchufe,,0,4,0,0.0,,0.0
+last,plano,bodega,interruptor,,0,1,0,0.0,,0.0
+last,plano,bodega,global,0.0,0,5,10,0.0,0.0,0.0
+last,proyecto,La Primavera,luminaria,,0,0,12,,0.0,0.0
+last,proyecto,La Primavera,enchufe,,1,6,13,0.14285714285714285,0.07142857142857142,0.09523809523809523
+last,proyecto,La Primavera,interruptor,,0,1,0,0.0,,0.0
+last,proyecto,La Primavera,global,0.047619047619047616,1,7,25,0.125,0.038461538461538464,0.058823529411764705
+last,plano,sede,luminaria,,0,0,12,,0.0,0.0
+last,plano,sede,enchufe,,0,0,0,,,
+last,plano,sede,interruptor,,0,1,0,0.0,,0.0
+last,plano,sede,global,0.0,0,1,12,0.0,0.0,0.0
+last,plano,tomas,luminaria,,0,0,0,,,
+last,plano,tomas,enchufe,,1,2,13,0.3333333333333333,0.07142857142857142,0.11764705882352941
+last,plano,tomas,interruptor,,0,0,0,,,
+last,plano,tomas,global,0.11764705882352941,1,2,13,0.3333333333333333,0.07142857142857142,0.11764705882352941
+last,plano,arquitectura,luminaria,,0,0,0,,,
+last,plano,arquitectura,enchufe,,0,4,0,0.0,,0.0
+last,plano,arquitectura,interruptor,,0,0,0,,,
+last,plano,arquitectura,global,,0,4,0,0.0,,0.0
+contexto-A,grupo,historico,luminaria,,9,6,23,0.6,0.28125,0.3829787234042553
+contexto-A,grupo,historico,enchufe,,9,2,0,0.8181818181818182,1.0,0.9
+contexto-A,grupo,historico,interruptor,,2,6,6,0.25,0.25,0.25
+contexto-A,grupo,historico,global,0.5109929078014185,20,14,29,0.5882352941176471,0.40816326530612246,0.4819277108433735
+contexto-A,proyecto,Casa C,luminaria,,9,6,0,0.6,1.0,0.75
+contexto-A,proyecto,Casa C,enchufe,,9,2,0,0.8181818181818182,1.0,0.9
+contexto-A,proyecto,Casa C,interruptor,,2,6,3,0.25,0.4,0.3076923076923077
+contexto-A,proyecto,Casa C,global,0.6525641025641026,20,14,3,0.5882352941176471,0.8695652173913043,0.7017543859649122
+contexto-A,plano,iluminacion-p1,luminaria,,8,3,0,0.7272727272727273,1.0,0.8421052631578947
+contexto-A,plano,iluminacion-p1,enchufe,,0,2,0,0.0,,0.0
+contexto-A,plano,iluminacion-p1,interruptor,,2,3,2,0.4,0.5,0.4444444444444444
+contexto-A,plano,iluminacion-p1,global,0.6432748538011696,10,8,2,0.5555555555555556,0.8333333333333334,0.6666666666666666
+contexto-A,plano,enchufes-p1,luminaria,,1,3,0,0.25,1.0,0.4
+contexto-A,plano,enchufes-p1,enchufe,,9,0,0,1.0,1.0,1.0
+contexto-A,plano,enchufes-p1,interruptor,,0,3,1,0.0,0.0,0.0
+contexto-A,plano,enchufes-p1,global,0.4666666666666667,10,6,1,0.625,0.9090909090909091,0.7407407407407407
+contexto-A,proyecto,Campo Lindo,luminaria,,0,0,23,,0.0,0.0
+contexto-A,proyecto,Campo Lindo,enchufe,,0,0,0,,,
+contexto-A,proyecto,Campo Lindo,interruptor,,0,0,3,,0.0,0.0
+contexto-A,proyecto,Campo Lindo,global,0.0,0,0,26,,0.0,0.0
+contexto-A,plano,sector,luminaria,,0,0,23,,0.0,0.0
+contexto-A,plano,sector,enchufe,,0,0,0,,,
+contexto-A,plano,sector,interruptor,,0,0,3,,0.0,0.0
+contexto-A,plano,sector,global,0.0,0,0,26,,0.0,0.0
+contexto-A,grupo,adicional,luminaria,,10,9,12,0.5263157894736842,0.45454545454545453,0.4878048780487805
+contexto-A,grupo,adicional,enchufe,,2,19,12,0.09523809523809523,0.14285714285714285,0.11428571428571428
+contexto-A,grupo,adicional,interruptor,,0,2,0,0.0,,0.0
+contexto-A,grupo,adicional,global,0.3010452961672474,12,30,24,0.2857142857142857,0.3333333333333333,0.3076923076923077
+contexto-A,proyecto,USM,luminaria,,2,0,8,1.0,0.2,0.3333333333333333
+contexto-A,proyecto,USM,enchufe,,0,1,0,0.0,,0.0
+contexto-A,proyecto,USM,interruptor,,0,1,0,0.0,,0.0
+contexto-A,proyecto,USM,global,0.3333333333333333,2,2,8,0.5,0.2,0.2857142857142857
+contexto-A,plano,bodega,luminaria,,2,0,8,1.0,0.2,0.3333333333333333
+contexto-A,plano,bodega,enchufe,,0,1,0,0.0,,0.0
+contexto-A,plano,bodega,interruptor,,0,1,0,0.0,,0.0
+contexto-A,plano,bodega,global,0.3333333333333333,2,2,8,0.5,0.2,0.2857142857142857
+contexto-A,proyecto,La Primavera,luminaria,,8,9,4,0.47058823529411764,0.6666666666666666,0.5517241379310345
+contexto-A,proyecto,La Primavera,enchufe,,2,18,12,0.1,0.14285714285714285,0.11764705882352941
+contexto-A,proyecto,La Primavera,interruptor,,0,1,0,0.0,,0.0
+contexto-A,proyecto,La Primavera,global,0.33468559837728196,10,28,16,0.2631578947368421,0.38461538461538464,0.3125
+contexto-A,plano,sede,luminaria,,8,0,4,1.0,0.6666666666666666,0.8
+contexto-A,plano,sede,enchufe,,0,0,0,,,
+contexto-A,plano,sede,interruptor,,0,0,0,,,
+contexto-A,plano,sede,global,0.8,8,0,4,1.0,0.6666666666666666,0.8
+contexto-A,plano,tomas,luminaria,,0,3,0,0.0,,0.0
+contexto-A,plano,tomas,enchufe,,2,10,12,0.16666666666666666,0.14285714285714285,0.15384615384615385
+contexto-A,plano,tomas,interruptor,,0,0,0,,,
+contexto-A,plano,tomas,global,0.15384615384615385,2,13,12,0.13333333333333333,0.14285714285714285,0.13793103448275862
+contexto-A,plano,arquitectura,luminaria,,0,6,0,0.0,,0.0
+contexto-A,plano,arquitectura,enchufe,,0,8,0,0.0,,0.0
+contexto-A,plano,arquitectura,interruptor,,0,1,0,0.0,,0.0
+contexto-A,plano,arquitectura,global,,0,15,0,0.0,,0.0
+contexto-B,grupo,historico,luminaria,,3,12,29,0.2,0.09375,0.1276595744680851
+contexto-B,grupo,historico,enchufe,,9,0,0,1.0,1.0,1.0
+contexto-B,grupo,historico,interruptor,,1,1,7,0.5,0.125,0.2
+contexto-B,grupo,historico,global,0.4425531914893617,13,13,36,0.5,0.2653061224489796,0.3466666666666667
+contexto-B,proyecto,Casa C,luminaria,,3,10,6,0.23076923076923078,0.3333333333333333,0.2727272727272727
+contexto-B,proyecto,Casa C,enchufe,,9,0,0,1.0,1.0,1.0
+contexto-B,proyecto,Casa C,interruptor,,1,1,4,0.5,0.2,0.2857142857142857
+contexto-B,proyecto,Casa C,global,0.5194805194805194,13,11,10,0.5416666666666666,0.5652173913043478,0.5531914893617021
+contexto-B,plano,iluminacion-p1,luminaria,,3,3,5,0.5,0.375,0.42857142857142855
+contexto-B,plano,iluminacion-p1,enchufe,,0,0,0,,,
+contexto-B,plano,iluminacion-p1,interruptor,,1,1,3,0.5,0.25,0.3333333333333333
+contexto-B,plano,iluminacion-p1,global,0.38095238095238093,4,4,8,0.5,0.3333333333333333,0.4
+contexto-B,plano,enchufes-p1,luminaria,,0,7,1,0.0,0.0,0.0
+contexto-B,plano,enchufes-p1,enchufe,,9,0,0,1.0,1.0,1.0
+contexto-B,plano,enchufes-p1,interruptor,,0,0,1,,0.0,0.0
+contexto-B,plano,enchufes-p1,global,0.3333333333333333,9,7,2,0.5625,0.8181818181818182,0.6666666666666666
+contexto-B,proyecto,Campo Lindo,luminaria,,0,2,23,0.0,0.0,0.0
+contexto-B,proyecto,Campo Lindo,enchufe,,0,0,0,,,
+contexto-B,proyecto,Campo Lindo,interruptor,,0,0,3,,0.0,0.0
+contexto-B,proyecto,Campo Lindo,global,0.0,0,2,26,0.0,0.0,0.0
+contexto-B,plano,sector,luminaria,,0,2,23,0.0,0.0,0.0
+contexto-B,plano,sector,enchufe,,0,0,0,,,
+contexto-B,plano,sector,interruptor,,0,0,3,,0.0,0.0
+contexto-B,plano,sector,global,0.0,0,2,26,0.0,0.0,0.0
+contexto-B,grupo,adicional,luminaria,,10,7,12,0.5882352941176471,0.45454545454545453,0.5128205128205128
+contexto-B,grupo,adicional,enchufe,,2,13,12,0.13333333333333333,0.14285714285714285,0.13793103448275862
+contexto-B,grupo,adicional,interruptor,,0,0,0,,,
+contexto-B,grupo,adicional,global,0.3253757736516357,12,20,24,0.375,0.3333333333333333,0.35294117647058826
+contexto-B,proyecto,USM,luminaria,,1,0,9,1.0,0.1,0.18181818181818182
+contexto-B,proyecto,USM,enchufe,,0,1,0,0.0,,0.0
+contexto-B,proyecto,USM,interruptor,,0,0,0,,,
+contexto-B,proyecto,USM,global,0.18181818181818182,1,1,9,0.5,0.1,0.16666666666666666
+contexto-B,plano,bodega,luminaria,,1,0,9,1.0,0.1,0.18181818181818182
+contexto-B,plano,bodega,enchufe,,0,1,0,0.0,,0.0
+contexto-B,plano,bodega,interruptor,,0,0,0,,,
+contexto-B,plano,bodega,global,0.18181818181818182,1,1,9,0.5,0.1,0.16666666666666666
+contexto-B,proyecto,La Primavera,luminaria,,9,7,3,0.5625,0.75,0.6428571428571429
+contexto-B,proyecto,La Primavera,enchufe,,2,12,12,0.14285714285714285,0.14285714285714285,0.14285714285714285
+contexto-B,proyecto,La Primavera,interruptor,,0,0,0,,,
+contexto-B,proyecto,La Primavera,global,0.3928571428571429,11,19,15,0.36666666666666664,0.4230769230769231,0.39285714285714285
+contexto-B,plano,sede,luminaria,,9,0,3,1.0,0.75,0.8571428571428571
+contexto-B,plano,sede,enchufe,,0,0,0,,,
+contexto-B,plano,sede,interruptor,,0,0,0,,,
+contexto-B,plano,sede,global,0.8571428571428571,9,0,3,1.0,0.75,0.8571428571428571
+contexto-B,plano,tomas,luminaria,,0,2,0,0.0,,0.0
+contexto-B,plano,tomas,enchufe,,2,5,12,0.2857142857142857,0.14285714285714285,0.19047619047619047
+contexto-B,plano,tomas,interruptor,,0,0,0,,,
+contexto-B,plano,tomas,global,0.19047619047619047,2,7,12,0.2222222222222222,0.14285714285714285,0.17391304347826086
+contexto-B,plano,arquitectura,luminaria,,0,5,0,0.0,,0.0
+contexto-B,plano,arquitectura,enchufe,,0,7,0,0.0,,0.0
+contexto-B,plano,arquitectura,interruptor,,0,0,0,,,
+contexto-B,plano,arquitectura,global,,0,12,0,0.0,,0.0
+especialistas,grupo,historico,luminaria,,9,6,23,0.6,0.28125,0.3829787234042553
+especialistas,grupo,historico,enchufe,,8,1,1,0.8888888888888888,0.8888888888888888,0.8888888888888888
+especialistas,grupo,historico,interruptor,,6,1,2,0.8571428571428571,0.75,0.8
+especialistas,grupo,historico,global,0.6906225374310481,23,8,26,0.7419354838709677,0.46938775510204084,0.575
+especialistas,proyecto,Casa C,luminaria,,9,6,0,0.6,1.0,0.75
+especialistas,proyecto,Casa C,enchufe,,8,0,1,1.0,0.8888888888888888,0.9411764705882353
+especialistas,proyecto,Casa C,interruptor,,5,1,0,0.8333333333333334,1.0,0.9090909090909091
+especialistas,proyecto,Casa C,global,0.8667557932263814,22,7,1,0.7586206896551724,0.9565217391304348,0.8461538461538461
+especialistas,plano,iluminacion-p1,luminaria,,8,3,0,0.7272727272727273,1.0,0.8421052631578947
+especialistas,plano,iluminacion-p1,enchufe,,0,0,0,,,
+especialistas,plano,iluminacion-p1,interruptor,,4,0,0,1.0,1.0,1.0
+especialistas,plano,iluminacion-p1,global,0.9210526315789473,12,3,0,0.8,1.0,0.8888888888888888
+especialistas,plano,enchufes-p1,luminaria,,1,3,0,0.25,1.0,0.4
+especialistas,plano,enchufes-p1,enchufe,,8,0,1,1.0,0.8888888888888888,0.9411764705882353
+especialistas,plano,enchufes-p1,interruptor,,1,1,0,0.5,1.0,0.6666666666666666
+especialistas,plano,enchufes-p1,global,0.6692810457516339,10,4,1,0.7142857142857143,0.9090909090909091,0.8
+especialistas,proyecto,Campo Lindo,luminaria,,0,0,23,,0.0,0.0
+especialistas,proyecto,Campo Lindo,enchufe,,0,1,0,0.0,,0.0
+especialistas,proyecto,Campo Lindo,interruptor,,1,0,2,1.0,0.3333333333333333,0.5
+especialistas,proyecto,Campo Lindo,global,0.25,1,1,25,0.5,0.038461538461538464,0.07142857142857142
+especialistas,plano,sector,luminaria,,0,0,23,,0.0,0.0
+especialistas,plano,sector,enchufe,,0,1,0,0.0,,0.0
+especialistas,plano,sector,interruptor,,1,0,2,1.0,0.3333333333333333,0.5
+especialistas,plano,sector,global,0.25,1,1,25,0.5,0.038461538461538464,0.07142857142857142
+especialistas,grupo,adicional,luminaria,,10,8,12,0.5555555555555556,0.45454545454545453,0.5
+especialistas,grupo,adicional,enchufe,,1,10,13,0.09090909090909091,0.07142857142857142,0.08
+especialistas,grupo,adicional,interruptor,,0,1,0,0.0,,0.0
+especialistas,grupo,adicional,global,0.29,11,19,25,0.36666666666666664,0.3055555555555556,0.3333333333333333
+especialistas,proyecto,USM,luminaria,,2,0,8,1.0,0.2,0.3333333333333333
+especialistas,proyecto,USM,enchufe,,0,4,0,0.0,,0.0
+especialistas,proyecto,USM,interruptor,,0,1,0,0.0,,0.0
+especialistas,proyecto,USM,global,0.3333333333333333,2,5,8,0.2857142857142857,0.2,0.23529411764705882
+especialistas,plano,bodega,luminaria,,2,0,8,1.0,0.2,0.3333333333333333
+especialistas,plano,bodega,enchufe,,0,4,0,0.0,,0.0
+especialistas,plano,bodega,interruptor,,0,1,0,0.0,,0.0
+especialistas,plano,bodega,global,0.3333333333333333,2,5,8,0.2857142857142857,0.2,0.23529411764705882
+especialistas,proyecto,La Primavera,luminaria,,8,8,4,0.5,0.6666666666666666,0.5714285714285714
+especialistas,proyecto,La Primavera,enchufe,,1,6,13,0.14285714285714285,0.07142857142857142,0.09523809523809523
+especialistas,proyecto,La Primavera,interruptor,,0,0,0,,,
+especialistas,proyecto,La Primavera,global,0.3333333333333333,9,14,17,0.391304347826087,0.34615384615384615,0.3673469387755102
+especialistas,plano,sede,luminaria,,8,0,4,1.0,0.6666666666666666,0.8
+especialistas,plano,sede,enchufe,,0,0,0,,,
+especialistas,plano,sede,interruptor,,0,0,0,,,
+especialistas,plano,sede,global,0.8,8,0,4,1.0,0.6666666666666666,0.8
+especialistas,plano,tomas,luminaria,,0,3,0,0.0,,0.0
+especialistas,plano,tomas,enchufe,,1,2,13,0.3333333333333333,0.07142857142857142,0.11764705882352941
+especialistas,plano,tomas,interruptor,,0,0,0,,,
+especialistas,plano,tomas,global,0.11764705882352941,1,5,13,0.16666666666666666,0.07142857142857142,0.1
+especialistas,plano,arquitectura,luminaria,,0,5,0,0.0,,0.0
+especialistas,plano,arquitectura,enchufe,,0,4,0,0.0,,0.0
+especialistas,plano,arquitectura,interruptor,,0,0,0,,,
+especialistas,plano,arquitectura,global,,0,9,0,0.0,,0.0
+complemento,grupo,historico,luminaria,,10,15,22,0.4,0.3125,0.3508771929824561
+complemento,grupo,historico,enchufe,,8,1,1,0.8888888888888888,0.8888888888888888,0.8888888888888888
+complemento,grupo,historico,interruptor,,6,1,2,0.8571428571428571,0.75,0.8
+complemento,grupo,historico,global,0.6799220272904484,24,17,25,0.5853658536585366,0.4897959183673469,0.5333333333333333
+complemento,proyecto,Casa C,luminaria,,9,6,0,0.6,1.0,0.75
+complemento,proyecto,Casa C,enchufe,,8,0,1,1.0,0.8888888888888888,0.9411764705882353
+complemento,proyecto,Casa C,interruptor,,5,1,0,0.8333333333333334,1.0,0.9090909090909091
+complemento,proyecto,Casa C,global,0.8667557932263814,22,7,1,0.7586206896551724,0.9565217391304348,0.8461538461538461
+complemento,plano,iluminacion-p1,luminaria,,8,3,0,0.7272727272727273,1.0,0.8421052631578947
+complemento,plano,iluminacion-p1,enchufe,,0,0,0,,,
+complemento,plano,iluminacion-p1,interruptor,,4,0,0,1.0,1.0,1.0
+complemento,plano,iluminacion-p1,global,0.9210526315789473,12,3,0,0.8,1.0,0.8888888888888888
+complemento,plano,enchufes-p1,luminaria,,1,3,0,0.25,1.0,0.4
+complemento,plano,enchufes-p1,enchufe,,8,0,1,1.0,0.8888888888888888,0.9411764705882353
+complemento,plano,enchufes-p1,interruptor,,1,1,0,0.5,1.0,0.6666666666666666
+complemento,plano,enchufes-p1,global,0.6692810457516339,10,4,1,0.7142857142857143,0.9090909090909091,0.8
+complemento,proyecto,Campo Lindo,luminaria,,1,9,22,0.1,0.043478260869565216,0.06060606060606061
+complemento,proyecto,Campo Lindo,enchufe,,0,1,0,0.0,,0.0
+complemento,proyecto,Campo Lindo,interruptor,,1,0,2,1.0,0.3333333333333333,0.5
+complemento,proyecto,Campo Lindo,global,0.2803030303030303,2,10,24,0.16666666666666666,0.07692307692307693,0.10526315789473684
+complemento,plano,sector,luminaria,,1,9,22,0.1,0.043478260869565216,0.06060606060606061
+complemento,plano,sector,enchufe,,0,1,0,0.0,,0.0
+complemento,plano,sector,interruptor,,1,0,2,1.0,0.3333333333333333,0.5
+complemento,plano,sector,global,0.2803030303030303,2,10,24,0.16666666666666666,0.07692307692307693,0.10526315789473684
+complemento,grupo,adicional,luminaria,,9,8,13,0.5294117647058824,0.4090909090909091,0.46153846153846156
+complemento,grupo,adicional,enchufe,,1,10,13,0.09090909090909091,0.07142857142857142,0.08
+complemento,grupo,adicional,interruptor,,0,2,0,0.0,,0.0
+complemento,grupo,adicional,global,0.27076923076923076,10,20,26,0.3333333333333333,0.2777777777777778,0.30303030303030304
+complemento,proyecto,USM,luminaria,,2,0,8,1.0,0.2,0.3333333333333333
+complemento,proyecto,USM,enchufe,,0,4,0,0.0,,0.0
+complemento,proyecto,USM,interruptor,,0,1,0,0.0,,0.0
+complemento,proyecto,USM,global,0.3333333333333333,2,5,8,0.2857142857142857,0.2,0.23529411764705882
+complemento,plano,bodega,luminaria,,2,0,8,1.0,0.2,0.3333333333333333
+complemento,plano,bodega,enchufe,,0,4,0,0.0,,0.0
+complemento,plano,bodega,interruptor,,0,1,0,0.0,,0.0
+complemento,plano,bodega,global,0.3333333333333333,2,5,8,0.2857142857142857,0.2,0.23529411764705882
+complemento,proyecto,La Primavera,luminaria,,7,8,5,0.4666666666666667,0.5833333333333334,0.5185185185185185
+complemento,proyecto,La Primavera,enchufe,,1,6,13,0.14285714285714285,0.07142857142857142,0.09523809523809523
+complemento,proyecto,La Primavera,interruptor,,0,1,0,0.0,,0.0
+complemento,proyecto,La Primavera,global,0.30687830687830686,8,15,18,0.34782608695652173,0.3076923076923077,0.32653061224489793
+complemento,plano,sede,luminaria,,7,0,5,1.0,0.5833333333333334,0.7368421052631579
+complemento,plano,sede,enchufe,,0,0,0,,,
+complemento,plano,sede,interruptor,,0,1,0,0.0,,0.0
+complemento,plano,sede,global,0.7368421052631579,7,1,5,0.875,0.5833333333333334,0.7
+complemento,plano,tomas,luminaria,,0,3,0,0.0,,0.0
+complemento,plano,tomas,enchufe,,1,2,13,0.3333333333333333,0.07142857142857142,0.11764705882352941
+complemento,plano,tomas,interruptor,,0,0,0,,,
+complemento,plano,tomas,global,0.11764705882352941,1,5,13,0.16666666666666666,0.07142857142857142,0.1
+complemento,plano,arquitectura,luminaria,,0,5,0,0.0,,0.0
+complemento,plano,arquitectura,enchufe,,0,4,0,0.0,,0.0
+complemento,plano,arquitectura,interruptor,,0,0,0,,,
+complemento,plano,arquitectura,global,,0,9,0,0.0,,0.0

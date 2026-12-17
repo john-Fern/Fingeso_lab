@@ -26,4 +26,8 @@ Tras subir la imagen, usa + y − para cambiar el zoom y arrastra el plano ampli
 
 Una cubicación confirmada se descarga con «Descargar planilla (XLSX)» (LAB6 · T12 y T13). Historial lista las confirmadas, permite buscarlas por nombre, abrirlas en solo lectura y volver a descargar la planilla sin el plano (T14). Catálogo de componentes elige qué categorías registran los próximos análisis; tiene que quedar al menos una y lo ya confirmado no cambia (T15). [Exportación, historial y catálogo: qué se hizo y pruebas](docs/lab6/exportacion/README.md).
 
+**Detector de la entrega.** La aplicación emplea el YOLO11n publicado. Verifica las propuestas sobre el plano antes de confirmar. Los candidatos y recortes privados quedan fuera del clon. [Evaluación independiente y límites](docs/lab6/ml/final/README.md) · [Adaptadores opcionales de PDF y DXF](docs/lab6/ml/adaptadores.md). El formulario acepta PNG y JPEG.
+
+Para incluir los ensayos de rasterización instala `& $py -m pip install -r tools/ml6/requirements-inputs.txt`. Las pruebas de navegador requieren un Python con Playwright y Chromium instalado, indicado en `LAB6_BROWSER_PYTHON`. Consulta el [plan de ejecución](docs/lab6/PLAN-PRUEBAS.md) para los casos opcionales. Tres verificaciones de ML usan material privado y se omiten en una copia limpia.
+
 **[Documento técnico final del LAB6](docs/lab6/DOCUMENTO-FINAL.md)** · [Plan de pruebas consolidado](docs/lab6/PLAN-PRUEBAS.md) · [Exportación, historial y catálogo](docs/lab6/exportacion/README.md) · [Revisión y confirmación](docs/lab6/revision/README.md) · [Visor, pruebas unitarias y recorrido opcional con Chromium](docs/lab6/incremento-1/README.md) · [Diagnóstico y pruebas](docs/lab6/README.md) · [Requisitos](docs/lab6/REQUISITOS.md) · [Plan](docs/lab6/PLAN.md).

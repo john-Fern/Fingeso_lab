@@ -4,6 +4,10 @@
 
 La necesidad original es reducir el tiempo y los errores de contar símbolos en presupuestos de instalaciones. El proyectista debe poder comprobar el resultado antes de entregarlo. El sistema no calcula precios, presupuestos completos ni cumplimiento normativo. El administrador es un rol funcional. Para esta versión local se asumió un usuario sin autenticación.
 
+## Verificación integrada de ML · 17/12/2026
+
+El [plan consolidado](PLAN-PRUEBAS.md) enlaza RF-04 con la ejecución en CPU (ML-F01), RF-05 con la proyección y persistencia de centros (ML-F02), RF-06 con las cantidades vigentes tras correcciones (ML-F03) y RNF-01 con el tiempo HTTP y la comparación CPU (ML-F04). Una función implementada puede omitir símbolos. La [evaluación independiente](ml/final/README.md) documenta este riesgo y la necesidad de revisión. La decisión de cambiar de pesos sigue pendiente.
+
 ## De la formulación a la entrega
 
 | Fuente local consultada | Aporte y cambio respecto al incremento |
@@ -26,7 +30,7 @@ Los identificadores CP corresponden al informe de LAB 5, los PA, PD y PF al plan
 
 | ID / prioridad ERS | Estado | Caso de uso, diseño y evidencia | Trabajo |
 |---|---|---|---|
-| RF-01 P1 Cargar | Parcial | Pantalla 01 → routers/carga.py → ServicioPlanos. CP-01 PNG y JPG 201. DXF no entra en la ruta ML | T17 |
+| RF-01 P1 Cargar | Parcial | Pantalla 01 → routers/carga.py → ServicioPlanos. CP-01 PNG y JPG 201. [PDF y DXF](ml/adaptadores.md) solo se rasterizan fuera de la aplicación | T16 y T17 parciales |
 | RF-02 P1 Validar | Implementado para imágenes | CP-02/03 y PP-01 a PP-04. Rechazos por tamaño, extensión y contenido. Falta ampliar al admitir formatos nuevos | T16–17 |
 | RF-03 P1 Visualizar | Implementado para PNG/JPEG | CP-04. Miniatura, GET image por ID, visor con zoom, ajuste y desplazamiento, centros y recuperación tras F5. [Evidencia](incremento-1/README.md) | T03–04 completadas |
 | RF-04 P1 Iniciar análisis | Implementado | Pantalla 02 → routers/analisis.py → detector.detect. CP-05 CPU real y CP-14 fallos ensayados con pruebas aisladas | T01 |
@@ -53,7 +57,7 @@ Los identificadores CP corresponden al informe de LAB 5, los PA, PD y PF al plan
 | RNF-03 Usabilidad | Implementado en la versión local. Carga, análisis, revisión, confirmación, descarga, historial y catálogo en el navegador sin consola (RV-S01–S06, EX-S04–S07), sin desborde a 375 px en las cinco pantallas (RV-S06, EX-S08, D11 corregido) | — |
 | RNF-04 Consistencia | Implementado. Las rutas de revisión responden con el mismo armar_respuesta de GET, la versión impide pisar cambios y los totales revisados salen solo de ItemCubicacion (RV-I03/I08/I09, RV-S03/S07). Pantalla, historial y XLSX coinciden celda por celda, también tras reiniciar y cambiar el catálogo (EX-I01/I02/I11, EX-S01/S04) | — |
 | RNF-05 Versionado | Implementado en LAB 5. CP-13, historial y PR acreditados. Material local de LAB 6 aún sin publicar | T00 y T20. Registrar versión exacta de cada nueva ejecución |
-| RNF-06 Compatibilidad | Parcial. Las tres planillas de S04 (2/2/2, 1/2/3 y 0/0/0) se abrieron en Microsoft Excel 16 con las mismas cifras, como números y sin fórmulas (EX-S03). LibreOffice Calc no estaba instalado en el equipo de prueba | Abrir `exportacion/evidencia/*.xlsx` en Calc y contrastar con la tabla 4.3 del plan |
+| RNF-06 Compatibilidad | Verificado en ejecuciones separadas. Las tres planillas de S04 (2/2/2, 1/2/3 y 0/0/0) se abrieron en Microsoft Excel 16 con las mismas cifras, como números y sin fórmulas (EX-S03). Calc 26.8 leyó y regrabó las tres planillas con idénticos totales en EX-C01 | Conservar evidencias por entorno. La repetición Excel COM sigue pendiente en este equipo |
 
 ## Decisiones que evitan pérdida de trabajo
 

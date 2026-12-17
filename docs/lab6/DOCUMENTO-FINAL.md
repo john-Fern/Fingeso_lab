@@ -70,7 +70,7 @@ Los requerimientos son los del LAB2, con los identificadores y prioridades origi
 | RNF-03 | Usabilidad | Recorridos en el navegador sin consola, mensajes con salida, 375 px | Cumple en la versión local |
 | RNF-04 | Consistencia de resultados | Pantalla, historial y planilla iguales; control de versión | Cumple |
 | RNF-05 | Versionado | Git, ramas por persona y PR | Cumple |
-| RNF-06 | Compatibilidad de la planilla con Excel y LibreOffice Calc | Abrir las planillas en ambos programas | Parcial: verificado en Excel 16, Calc no disponible en el equipo de prueba |
+| RNF-06 | Compatibilidad con Excel y LibreOffice Calc | Abrir las tres planillas y contrastar cantidades | Excel 16 en la prueba histórica de Boris y Calc 26.8 en la verificación actual sin interfaz |
 
 ### 2.3 Casos de uso
 
@@ -303,7 +303,7 @@ Trabajamos con ramas por persona y PR a `main`, siguiendo el [plan del LAB6](PLA
 | 3 (Boris) | T12–T15 | Planilla XLSX, descarga, historial, reexportación y catálogo | [exportacion](exportacion/README.md) |
 | Cierre | T20 | Este documento y el [plan de pruebas consolidado](PLAN-PRUEBAS.md) | — |
 
-T16 (PDF), T17 (DXF rasterizado), T18 (calidad del modelo) y T19 (mejora futura) no se hicieron; se explican en la sección 9.
+En T16 y T17 se probaron adaptadores independientes sin cambiar el formulario de carga. T18 cerró con la comparación de reserva y T19 queda pendiente de decisión sobre el despliegue.
 
 ### 5.3 La aplicación funcionando
 
@@ -321,6 +321,16 @@ T16 (PDF), T17 (DXF rasterizado), T18 (calidad del modelo) y T19 (mejora futura)
 
 La planilla `cubicacion-{id}-{nombre}.xlsx` tiene la hoja **Cubicación** (proyecto, N.º, plano, fecha de revisión y de generación en hora de Chile, y la tabla Partida / Descripción / Unidad / Cantidad con Luminaria, Enchufe, Interruptor y Total) y la hoja **Detalle** (cada símbolo con su ID, tipo, posición, origen, estado y tipo original). Hay ejemplos reales en [exportacion/evidencia](exportacion/evidencia/).
 
+### 5.5 Detección y revisión de cantidades
+
+Elegimos YOLO11n por su tamaño, su inferencia local en CPU y la posibilidad de localizar las tres clases en una pasada por segmento. El aprendizaje por transferencia partió de pesos COCO y adaptó el detector a la simbología eléctrica. Se generaron 300 escenas a partir de once referencias de Casa C y se amplió el conjunto a 420 con negativos difíciles. El modelo de LAB5 conservó doce épocas iniciales y seis de continuación. Se mantienen la [procedencia y licencia](../../p3_detector_ml/models/model.json).
+
+El detector publicado recorre segmentos de 640 × 640 con solape de 128 px. Traslada las cajas a las coordenadas del plano, asigna a cada centro una única región y elimina solapamientos redundantes con NMS global a IoU 0,45. Los cortes de luminarias, enchufes e interruptores son 0,35, 0,35 y 0,25. El backend filtra el catálogo y registra los centros. La pantalla de revisión permite cotejar el plano y corregir clase, exclusiones y faltantes. Solo las cantidades confirmadas llegan al historial y al XLSX.
+
+El laboratorio amplió los fondos, escalas, contrastes, grosores y orientaciones. Al candidato de 660 imágenes y ocho épocas siguieron Contexto A y B con 1.536 imágenes y seis y ocho épocas. La combinación mantuvo 2.196 imágenes de entrenamiento y 222 de validación. Se detuvo en la época 22 y conservó la 17. Los [85 símbolos de desarrollo](ml/combinado/README.md) sirvieron para seleccionar los perfiles. Esta integración no entrenó ni recalibró modelos.
+
+En la [evaluación independiente](ml/final/README.md), Especialistas L+I obtuvo F1 micro 0,311 sobre los dos colegios, frente a 0,169 del publicado. Omitió 118 de 157 símbolos. En Casa E, de la familia de Casa C, el combinado individual obtuvo 0,933. Se preparó un adaptador de Especialistas para evaluación local. La versión entregable sigue utilizando el detector publicado y requiere cotejo humano.
+
 ## 6. Pruebas
 
 El plan completo, con los casos de todo el equipo, está en el [plan de pruebas consolidado](PLAN-PRUEBAS.md). Aquí va el resumen.
@@ -329,7 +339,9 @@ El plan completo, con los casos de todo el equipo, está en el [plan de pruebas 
 
 **Prioridad por riesgo.** Primero lo que haría más daño: que la planilla o el historial digan algo distinto de lo que se revisó, que se exporte algo sin revisar o que se pierda una revisión. Después pérdida de datos al migrar, ediciones que se pisan y el borrado del original; luego entradas inválidas y mensajes; al final la presentación.
 
-**Resultados.** La regresión completa del 17-12-2026 sobre el código entregado terminó con **315 pruebas aprobadas, 4 omitidas y 0 fallidas** en pytest (357,84 s, con PostgreSQL 16.16 y YOLO en CPU), y 27 de 27 en Node. Las omitidas son tres casos que solo aplican a PostgreSQL en su variante SQLite, y la verificación en Excel (EX-S03), que se aprobó en una ejecución anterior y después quedó bloqueada por el equipo de prueba (D12). Los cinco escenarios de sistema de la línea base quedaron aprobados; en S04 falta la parte de LibreOffice Calc.
+**Regresión integrada de 4e226ce.** En Windows con PostgreSQL 16.16 y el detector publicado pasaron 376 pruebas Python, 52 subpruebas y 27 pruebas Node. Hubo cuatro omisiones y cero fallos. La compilación finalizó correctamente. Se verificaron las tres planillas en Calc. El [plan consolidado](PLAN-PRUEBAS.md) distingue esta ejecución de la evidencia histórica de Excel.
+
+**Ejecución anterior del equipo.** La regresión del 17-12-2026 previa a integrar ML terminó con **315 pruebas aprobadas, 4 omitidas y 0 fallidas** en pytest (357,84 s, con PostgreSQL 16.16 y YOLO en CPU), y 27 de 27 en Node. Las omitidas son tres casos que solo aplican a PostgreSQL en su variante SQLite, y la verificación en Excel (EX-S03), que se aprobó en una ejecución anterior y después quedó bloqueada por el equipo de prueba (D12). Los cinco escenarios de sistema de la línea base quedaron aprobados; en S04 falta la parte de LibreOffice Calc.
 
 | Parte | Aprobadas | Omitidas | Fallidas |
 |---|---|---|---|
@@ -382,9 +394,9 @@ Cada requerimiento lleva a su diseño, su código y sus pruebas. ✔ = probado y
 | RF-01 | ServicioPlanos, Plano | `routers/carga.py`, `servicio_planos.py` | PP-01–09 | PA-01–07, PA-23 | CP-01, S01 | ✔ |
 | RF-02 | Plano.validar() | `servicio_planos.py`, `utils/archivo.ts` | PP-01–09, U01 | CP-02/03 | S01 | ✔ |
 | RF-03 | PlanoImagen.obtenerImagen() | `GET /image`, `VisorPlano` | visor.test.mjs | CP-04 | T04 (navegador) | ✔ |
-| RF-04 | ServicioAnalisis, Detector | `routers/analisis.py`, `p3_detector_ml` | — | CP-05/14, PA-16/28/30, EX-I10 | S01, CP-15 | ✔ |
-| RF-05 | Deteccion, Cubicacion.agregarDeteccion() | `repositorio.py` | U02, EX-U11 | PA-14/17/18, CP-06 | S01 | ✔ |
-| RF-06 | Cubicacion.calcularTotales() | `respuesta.py`, `counter.py` | PD-11–13, RV-U05 | RV-I05 | CP-07/08 | ✔ |
+| RF-04 | ServicioAnalisis, Detector | `routers/analisis.py`, `p3_detector_ml` | — | CP-05/14, PA-16/28/30, EX-I10 | S01, CP-15, ML-F01 | ✔ |
+| RF-05 | Deteccion, Cubicacion.agregarDeteccion() | `repositorio.py` | U02, EX-U11 | PA-14/17/18, CP-06 | S01, ML-F02 | ✔ |
+| RF-06 | Cubicacion.calcularTotales() | `respuesta.py`, `counter.py` | PD-11–13, RV-U05 | RV-I05 | CP-07/08, ML-F03 | ✔ |
 | RF-07 | ApiRest | `GET /results`, `TablaResultados` | — | PA-24–32, CP-09–11, EX-I07 | PF-01–05, EX-S06 | ✔ |
 | RF-08 | Deteccion.reclasificar() | `ServicioCubicacion.reclasificar` | RV-U07 | RV-I03/I04 | RV-S01/S03 | ✔ |
 | RF-09 | Deteccion.excluir() | `cambiar_exclusion` | RV-U05/U07 | RV-I05 | RV-S01/S02 | ✔ |
@@ -395,18 +407,18 @@ Cada requerimiento lleva a su diseño, su código y sus pruebas. ✔ = probado y
 | RF-14 | DetectorBloquesDXF | — | — | — | — | Descartado |
 | Historial | RepositorioCubicaciones.listar() | `listar_revisadas`, `PaginaHistorial` | EX-U12 | EX-I07/I08 | EX-S01/S06 | ✔ |
 | Reexportar | obtenerPorId(), ExportadorXLSX | `exportar` desde la Pantalla 04 | — | EX-I05/I11 | EX-S01/S06 | ✔ |
-| RNF-01 | Detector en CPU | `p3_detector_ml` | — | — | CP-15 | ✔ (equipo local) |
+| RNF-01 | Detector en CPU | `p3_detector_ml` | — | — | CP-15, ML-F04 | ✔ (equipo local) |
 | RNF-02 | Almacenamiento temporal | `retirar_copia`, `limpiar_pendientes` | RV-U09 | CP-12, RV-I11/I12/I15, EX-I05 | RV-S07, EX-S01 | ✔ |
 | RNF-03 | Wireframe LAB4 | CSS y componentes comunes | — | — | S02, RV-S06, EX-S05/S07/S08 | ✔ |
 | RNF-04 | Ítems como única fuente | `armar_respuesta`, `version`, `exportar` | RV-U04, EX-U09 | PA-19/21, RV-I03/I08/I09, EX-I01/I02/I06/I11 | RV-S03/S07, EX-S01/S04 | ✔ |
 | RNF-05 | Git y PR | Repositorio, ramas por persona | — | Aislamiento T00 | — | ✔ |
-| RNF-06 | XLSX estándar | `exportador_xlsx.py` | EX-U01 | — | EX-S03 (Excel) | ◐ Calc pendiente |
+| RNF-06 | XLSX estándar | `exportador_xlsx.py` | EX-U01 | — | EX-S03 (Excel) | Excel histórico y Calc actual (EX-C01) |
 
 ## 9. Limitaciones y trabajo futuro
 
-- **El modelo no es perfecto (ML01).** Con los planos sintéticos acierta casi siempre, pero en planos reales omite símbolos. La revisión humana lo compensa; medirlo bien (precisión y recall por clase con planos independientes) es T18, y mejorarlo es T19, ambos pendientes y del área del modelo.
-- **Formatos.** Solo PNG y JPEG. PDF (T16) y DXF rasterizado (T17) quedaron fuera de la ruta crítica.
-- **LibreOffice Calc (RNF-06).** La planilla se verificó en Excel 16; en el equipo de prueba no había Calc.
+- **ML01.** En Isabel ningún perfil recuperó los doce interruptores. El conteo refleja las detecciones vigentes y puede diferir de la instalación real. T18 cuantifica el riesgo. T19 requiere aceptación por clase y revisión del equipo antes de sustituir el modelo.
+- **Formatos.** La interfaz admite PNG/JPEG. Los [adaptadores de PDF y DXF](ml/adaptadores.md) rasterizan regiones en local. Siguen pendientes selección y previsualización web, límites del servicio e integración. RF-14 por bloques sigue descartado.
+- **Compatibilidad.** Excel 16 se comprobó anteriormente. Se verificó la lectura y regrabación en Calc 26.8 sin interfaz. Esta prueba no evalúa la apariencia al imprimir.
 - **Sin usuarios ni permisos.** Es una versión local para un puesto; cualquiera puede cambiar el catálogo.
 - **Categorías nuevas.** El catálogo habilita o deshabilita las tres que el modelo conoce. Una categoría nueva exige entrenar el modelo.
 - **Rendimiento medido en un solo equipo.** RNF-01 se cumple con holgura en el equipo local, pero no se repitió en el equipo mínimo de la ERS.
