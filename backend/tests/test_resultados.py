@@ -88,6 +88,9 @@ def test_pa29_plano_sin_coincidencias_es_200_vacio(cliente_bd, planos, detector)
         "symbols": [],
         "counts": {"luminaria": 0, "enchufe": 0, "interruptor": 0},
         "total": 0,
+        "version": 2,  # LAB6 · T05: crear = 1, analizar = 2
+        "reviewed_at": None,
+        "corrections": 0,
     }
 
 

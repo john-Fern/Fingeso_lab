@@ -56,12 +56,17 @@ def test_cpu_matches_saved_predictions_and_contract(demo, case):
     assert response.status_code == 200
     result = response.json()
     expected = json.loads((ROOT / f"docs/p3-02/results/{case}.contract.json").read_text())
-    assert set(result) == {"project_id", "status", "symbols", "counts", "total"}
+    # LAB6 · T05 (D07): claves de LAB5 más version, reviewed_at y corrections.
+    assert set(result) == {"project_id", "status", "symbols", "counts", "total",
+                           "version", "reviewed_at", "corrections"}
+    assert result["corrections"] == 0 and result["reviewed_at"] is None
     assert result["status"] == "analyzed"
     assert result["total"] == len(expected) == sum(result["counts"].values())
     assert set(result["counts"]) == {"luminaria", "enchufe", "interruptor"}
     for actual, reference in zip(result["symbols"], expected, strict=True):
-        assert set(actual) == {"id", "type", "x", "y"}
+        assert set(actual) == {"id", "type", "x", "y", "origin", "excluded", "original_type"}
+        assert actual["origin"] == "auto" and actual["excluded"] is False
+        assert actual["original_type"] == actual["type"]
         assert actual["type"] == reference["type"]
         assert actual["x"] == pytest.approx(reference["x"], abs=.001)
         assert actual["y"] == pytest.approx(reference["y"], abs=.001)
